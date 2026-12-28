@@ -22,6 +22,11 @@ android {
 
     buildFeatures {
         viewBinding true
+        compose true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.3'
     }
 }
 
@@ -31,4 +36,12 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.10.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // COMPOSE - mismas versiones que ya compilan en :feature:resolvr
+    // api = los features que dependan de core:ui ya reciben Compose
+    api platform('androidx.compose:compose-bom:2024.06.00')
+    api 'androidx.compose.ui:ui'
+    api 'androidx.compose.ui:ui-graphics'
+    api 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.9.0'
 }
