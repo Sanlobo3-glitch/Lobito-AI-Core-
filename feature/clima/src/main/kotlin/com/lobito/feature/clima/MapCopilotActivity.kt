@@ -273,12 +273,6 @@ class MapCopilotActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         findViewById<TextView>(R.id.tv_temp_map).text = "${t.temperatura.toInt()}°"
         findViewById<TextView>(R.id.tv_riesgo_map).text = t.riesgo
         
-        findViewById<TextView>(R.id.tv_ai_status_map).parent?.let { _ ->
-            val tvAltitudTop = findViewById<TextView>(R.id.tv_elevation) ?: findViewById<TextView>(R.id.tv_ai_status_map) 
-            if (tvAltitudTop != null && tvAltitudTop.id == R.id.tv_elevation) {
-                tvAltitudTop.text = "${t.elevacion} m.s.n.m"
-            }
-        }
     }
     
     override fun onInit(status: Int) {
