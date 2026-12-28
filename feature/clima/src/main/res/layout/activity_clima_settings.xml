@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050505"
+    android:padding="24dp">
+
+    <RelativeLayout
+        android:id="@+id/header_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageButton
+            android:id="@+id/btn_back_settings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:tint="#00E5FF"
+            android:padding="12dp"/>
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="SICP CORE SETTINGS"
+            android:textColor="#00E5FF" android:textSize="12sp"
+            android:textStyle="bold" android:letterSpacing="0.2"/>
+        <ImageButton
+            android:id="@+id/btn_save_settings"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_bolt"
+            android:tint="#00E5FF" android:padding="12dp"/>
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header_settings"
+        android:layout_marginTop="16dp">
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="INTELIGENCIA DE VOZ" android:textColor="#00E5FF" android:textSize="9sp" android:layout_marginTop="16dp"/>
+            <Switch android:id="@+id/sw_tts" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Alertas Lobito AI" android:textColor="#FFFFFF" android:padding="16dp" android:background="#0D1117"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="UMBRALES DE RIESGO SICP (°C)" android:textColor="#00E5FF" android:textSize="9sp" android:layout_marginTop="24dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:background="#0D1117" android:layout_marginTop="4dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Riesgo Medio:" android:textColor="#FFFFFF"/>
+                <EditText android:id="@+id/et_umbral_medio" android:layout_width="60dp" android:layout_height="wrap_content" android:textColor="#00E5FF" android:gravity="center" android:inputType="numberDecimal" android:background="#1AFFFFFF"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:background="#0D1117" android:layout_marginTop="4dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Riesgo Alto:" android:textColor="#FFFFFF"/>
+                <EditText android:id="@+id/et_umbral_alto" android:layout_width="60dp" android:layout_height="wrap_content" android:textColor="#00E5FF" android:gravity="center" android:inputType="numberDecimal" android:background="#1AFFFFFF"/>
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="MOTOR DE DATOS" android:textColor="#00E5FF" android:textSize="9sp" android:layout_marginTop="24dp"/>
+            <Switch android:id="@+id/sw_units" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Unidades Fahrenheit" android:textColor="#FFFFFF" android:padding="16dp" android:background="#0D1117"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:background="#0D1117" android:layout_marginTop="4dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Refresco GPS (min):" android:textColor="#FFFFFF"/>
+                <EditText android:id="@+id/et_refresh_rate" android:layout_width="60dp" android:layout_height="wrap_content" android:textColor="#00E5FF" android:gravity="center" android:inputType="number" android:background="#1AFFFFFF"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

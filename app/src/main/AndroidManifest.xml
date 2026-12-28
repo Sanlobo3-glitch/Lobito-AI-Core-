@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"
+        tools:replace="android:maxSdkVersion" />
+
+    <application
+        android:name=".LobitoApplication"
+        android:label="Lobito AI"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.LobitoAI"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="false">
+
+        
+        <activity
+            android:name=".ui.ModelDownloadActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LobitoAI"/>
+
+        <activity android:name=".WelcomeActivity" android:exported="true" android:theme="@style/Theme.LobitoAI">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".MainActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".WallpaperGalleryActivity" android:exported="false" />
+        <activity android:name=".ImageAnalysisActivity" android:exported="false" />
+
+        <activity
+            android:name="com.lobito.feature.clima.ClimaActivity"
+            android:exported="false"
+            tools:replace="android:exported" />
+        <activity android:name="com.lobito.feature.clima.MapCopilotActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.lobito.feature.clima.ClimaSettingsActivity" android:exported="false" />
+
+        <activity android:name="com.lobito.feature.chat.AIChatActivity" android:exported="false" />
+        <activity android:name="com.lobito.core.ui.SettingsActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.chat.VoiceCallActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.lobito.feature.chat.AIEngineerActivity" android:exported="false" />
+
+        <activity android:name="com.lobito.feature.web.WebViewActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.SettingsActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.BookmarkActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.TabManagerActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.HistoryActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.NewsActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.DownloadActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.ProtectionManagerActivity" android:exported="false" />
+        <activity android:name="com.lobito.feature.web.ReaderActivity" android:exported="false" />
+
+        <activity android:name="com.lobito.feature.resolvr.ResolvRActivity" android:exported="false" />
+
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+
+        <activity
+            android:name=".AboutContentActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+    </application>
+</manifest>

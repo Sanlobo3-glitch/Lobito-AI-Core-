@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lobito AI Home</title>
+    <style>
+        :root { --bg-color: #00122e; --text-color: #ffffff; --accent-color: #00FFFF; --icon-bg: rgba(255,255,255,0.08); --danger-color: #ff4d4d; }
+        body { margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); font-family: 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; user-select: none; -webkit-user-select: none; }
+        .container { text-align: center; width: 95%; max-width: 500px; }
+        .avatar-container { position: relative; display: inline-block; margin-bottom: 15px; cursor: pointer; }
+        .logo { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--accent-color); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); object-fit: cover; transition: opacity 0.8s ease-in-out; }
+        .fade-in { opacity: 1; } .fade-out { opacity: 0; }
+        h1 { font-size: 1.4rem; font-weight: 300; margin: 10px 0 40px 0; letter-spacing: 1px; }
+        #user-name { font-weight: 600; color: var(--accent-color); cursor: pointer; }
+        .shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 10px; }
+        .shortcut-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: white; transition: all 0.2s; position: relative; -webkit-tap-highlight-color: transparent; }
+        @keyframes shake { 0% { transform: rotate(0deg); } 25% { transform: rotate(-2deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(2deg); } 100% { transform: rotate(0deg); } }
+        .shaking { animation: shake 0.2s infinite; }
+        .shortcut-icon { width: 52px; height: 52px; background-color: var(--icon-bg); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; pointer-events: none; }
+        .shortcut-icon img { width: 28px; height: 28px; object-fit: contain; }
+        .shortcut-item span { font-size: 11px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 60px; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="avatar-container" onclick="LobitoBridge.changeProfilePhoto()">
+            <img src="file:///android_res/drawable/web_lobito.png" alt="Lobito" class="logo" id="main-avatar">
+        </div>
+        <h1 id="welcome-container"><span id="welcome-label">Bienvenido</span>, <span id="user-name" onclick="LobitoBridge.changeProfileName()">...</span></h1>
+        <div class="shortcuts" id="shortcuts-grid"></div>
+    </div>
+    <script>
+        let longPressTimer;
+        let deleteConfirmText = "¿Deseas eliminar este atajo?";
+
+        function setupHome(userName, userPhoto, shortcutsJson, welcomeLabel, deleteText) {
+            if(welcomeLabel) document.getElementById('welcome-label').innerText = welcomeLabel;
+            if(deleteText) deleteConfirmText = deleteText;
+            if(userName) document.getElementById('user-name').innerText = userName;
+            
+            const avatar = document.getElementById('main-avatar');
+            if(userPhoto && userPhoto !== "") {
+                avatar.classList.add('fade-out');
+                setTimeout(() => {
+                    avatar.src = userPhoto;
+                    avatar.classList.remove('fade-out');
+                    avatar.classList.add('fade-in');
+                }, 400);
+            }
+
+            const grid = document.getElementById('shortcuts-grid');
+            const shortcuts = JSON.parse(shortcutsJson);
+            grid.innerHTML = '';
+
+            shortcuts.forEach(item => {
+                const a = document.createElement('a');
+                a.href = "#";
+                a.className = 'shortcut-item';
+                let startTime;
+
+                const iconContent = item.favicon
+                    ? `<img src="data:image/png;base64,${item.favicon}">`
+                    : `<span>${item.title.charAt(0)}</span>`;
+
+                a.innerHTML = `<div class="shortcut-icon">${iconContent}</div><span>${item.title}</span>`;
+
+                a.addEventListener('touchstart', () => { 
+                    startTime = Date.now();
+                    a.classList.add('shaking');
+                    longPressTimer = setTimeout(() => {
+                        if(confirm(`${deleteConfirmText}\n"${item.title}"`)) {
+                            LobitoBridge.deleteTopSite(item.url);
+                        }
+                        a.classList.remove('shaking');
+                    }, 800);
+                });
+
+                a.addEventListener('touchend', () => {
+                    clearTimeout(longPressTimer);
+                    a.classList.remove('shaking');
+                    if (Date.now() - startTime < 800) {
+                        window.location.href = item.url;
+                    }
+                });
+                grid.appendChild(a);
+            });
+        }
+    </script>
+</body>
+</html>

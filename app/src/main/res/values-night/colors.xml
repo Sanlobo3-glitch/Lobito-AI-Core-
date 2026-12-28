@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         🐺 LOBITO DESIGN SYSTEM — values-night/colors.xml (NOCHE)
+         RICHARD: Solo sobreescribimos los tokens que CAMBIAN en modo oscuro.
+         Todo lo que no está aquí (marca, estados, efectos, aliases)
+         se hereda de values/colors.xml sin cambios.
+         ════════════════════════════════════════════════════════════════════ -->
+
+    <!-- ── SUPERFICIES NOCTURNAS ────────────────────────────────────────── -->
+    <color name="lobito_bg">#000000</color>               <!-- Fondo principal noche -->
+    <color name="lobito_surface">#0F172A</color>          <!-- Cards noche -->
+    <color name="lobito_surface_2">#1E293B</color>        <!-- Superficie secundaria noche -->
+
+    <!-- ── TEXTO NOCTURNO ───────────────────────────────────────────────── -->
+    <color name="lobito_text_primary">#F1F5F9</color>     <!-- Texto principal noche -->
+    <color name="lobito_text_secondary">#B0B0B0</color>   <!-- Texto secundario noche -->
+
+    <!-- ── BROWSER NOCTURNO ─────────────────────────────────────────────── -->
+    <color name="lobito_url_bar_bg">#1E293B</color>       <!-- Barra URL noche -->
+    <color name="lobito_search_bar_bg">#0F172A</color>    <!-- Barra búsqueda noche -->
+    <color name="lobito_toolbar_bg">#0D0D0D</color>       <!-- Toolbar noche -->
+
+    <!-- ── ESTADOS NOCTURNOS (variantes más brillantes para contraste) ──── -->
+    <color name="lobito_success">#00E676</color>          <!-- Verde más brillante en negro -->
+    <color name="lobito_error">#FF5252</color>            <!-- Rojo más brillante en negro -->
+    <color name="lobito_info">#90CAF9</color>             <!-- Azul más suave en negro -->
+
+    <!-- ── ALIASES DE COMPATIBILIDAD NOCTURNOS ──────────────────────────── -->
+    <color name="colorPrimary">#000000</color>
+    <color name="text_primary">@color/lobito_text_primary</color>
+    <color name="text_secondary">@color/lobito_text_secondary</color>
+    <color name="black_app">#000000</color>
+    <color name="black_app_light">#0D0D0D</color>
+    <color name="bg_dark">#000000</color>
+    <color name="gray_dark_background">#000000</color>
+    <color name="blue_main">@color/lobito_info</color>
+    <color name="green_progress">@color/lobito_success</color>
+    <color name="red_warning">@color/lobito_error</color>
+    <color name="app_background">@color/lobito_bg</color>
+    <color name="app_text_primary">@color/lobito_text_primary</color>
+    <color name="search_bar_bg">@color/lobito_search_bar_bg</color>
+    <color name="url_bar_bg">@color/lobito_url_bar_bg</color>
+    <color name="toolbar_background">@color/lobito_toolbar_bg</color>
+    <color name="purple_main">@color/lobito_primary_light</color>
+    <color name="bg_dark_incognito">#1E1E1E</color>
+
+</resources>

@@ -1,0 +1,104 @@
+.
+├── app
+│   └── src
+│       └── main
+│           ├── AndroidManifest.xml
+│           ├── kotlin
+│           │   └── com
+│           │       └── lobito
+│           │           └── app
+│           │               └── MainActivity.kt
+│           └── res
+│               ├── layout
+│               │   └── activity_main.xml
+│               └── values
+├── build.gradle
+├── core
+│   ├── database
+│   │   └── src
+│   │       └── main
+│   │           └── kotlin
+│   │               └── com
+│   │                   └── lobito
+│   │                       └── core
+│   │                           └── database
+│   ├── network
+│   │   ├── build.gradle
+│   │   └── src
+│   │       └── main
+│   │           └── kotlin
+│   │               └── com
+│   │                   └── lobito
+│   │                       └── core
+│   │                           └── network
+│   │                               ├── LobitoHttpClient.kt
+│   │                               ├── WeatherApi.kt
+│   │                               └── WebConstants.kt
+│   ├── ui
+│   │   ├── build.gradle
+│   │   └── src
+│   │       └── main
+│   │           ├── kotlin
+│   │           │   └── com
+│   │           │       └── lobito
+│   │           │           └── core
+│   │           │               └── ui
+│   │           │                   ├── BaseActivity.kt
+│   │           │                   └── LobitoAnimations.kt
+│   │           └── res
+│   │               ├── drawable
+│   │               │   ├── ic_camera.xml
+│   │               │   ├── ic_folder.xml
+│   │               │   ├── ic_ia_text.xml
+│   │               │   ├── ic_image.xml
+│   │               │   ├── ic_mic.xml
+│   │               │   ├── ic_news_paper.xml
+│   │               │   ├── ic_notes.xml
+│   │               │   ├── ic_palette.xml
+│   │               │   ├── ic_security.xml
+│   │               │   ├── ic_settings.xml
+│   │               │   ├── ic_tabs.xml
+│   │               │   ├── ic_user.xml
+│   │               │   ├── ic_web.xml
+│   │               │   └── search_bar_bg.xml
+│   │               └── values
+│   │                   ├── colors.xml
+│   │                   ├── strings.xml
+│   │                   └── styles.xml
+│   └── utils
+│       ├── build.gradle
+│       └── src
+│           └── main
+│               └── kotlin
+│                   └── com
+│                       └── lobito
+│                           └── core
+│                               └── utils
+│                                   ├── AppUtils.kt
+│                                   ├── FileUtil.kt
+│                                   ├── LobitoLog.kt
+│                                   ├── LocaleHelper.kt
+│                                   ├── PermissionManager.kt
+│                                   └── UrlUtils.kt
+├── feature
+│   └── chat
+│       └── src
+│           └── main
+│               ├── kotlin
+│               │   └── com
+│               │       └── lobito
+│               │           └── feature
+│               │               └── chat
+│               └── res
+├── gradle
+│   └── wrapper
+│       ├── gradle-8.9-bin.zip
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+├── proyecto_tree.txt
+└── settings.gradle
+
+59 directories, 43 files

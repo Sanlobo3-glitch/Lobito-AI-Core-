@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="search_engine_names">
+        <item>Google</item>
+        <item>DuckDuckGo</item>
+        <item>Bing</item>
+        <item>Brave</item>
+        <item>Yahoo</item>
+    </string-array>
+
+    <string-array name="search_engine_urls">
+        <item>https://www.google.com/search?q=</item>
+        <item>https://duckduckgo.com/?q=</item>
+        <item>https://www.bing.com/search?q=</item>
+        <item>https://search.brave.com/search?q=</item>
+        <item>https://search.yahoo.com/search?p=</item>
+    </string-array>
+
+    <string-array name="ai_models">
+        <item>Gemini 2.5 Flash</item>
+        <item>Gemini 3 Flash Preview</item>
+        <item>Lobito Experimental</item>
+    </string-array>
+
+    <string-array name="ai_model_values">
+        <item>gemini-2.5-flash</item>
+        <item>gemini-3-flash-preview</item>
+        <item>lobito-exp</item>
+    </string-array>
+</resources>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobito AI</title>
+    <style>
+        body { background: #0a0e14; color: #e0e0e0; font-family: 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+        .container { background: rgba(20, 25, 35, 0.9); padding: 40px 30px; border-radius: 30px; border: 1px solid rgba(187, 134, 252, 0.2); max-width: 85%; box-shadow: 0 15px 50px rgba(0,0,0,0.9); }
+        .glasses-icon { font-size: 80px; margin-bottom: 20px; display: inline-block; filter: drop-shadow(0 0 20px #bb86fc); animation: floating 4s infinite ease-in-out; }
+        @keyframes floating { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(-10px); opacity: 1; } }
+        h1 { color: #bb86fc; font-size: 26px; margin: 10px 0; font-weight: 300; letter-spacing: 2px; }
+        p { color: #888; font-size: 14px; margin-bottom: 30px; }
+        .search-box { width: 100%; }
+        input[type="text"] { width: 100%; padding: 15px 25px; background: rgba(255, 255, 255, 0.03); border: 1px solid #333; border-radius: 40px; color: white; font-size: 16px; outline: none; transition: 0.4s; box-sizing: border-box; text-align: center; }
+        input[type="text"]:focus { border-color: #bb86fc; background: rgba(187, 134, 252, 0.05); box-shadow: 0 0 20px rgba(187, 134, 252, 0.2); }
+        .search-btn { margin-top: 20px; background: transparent; color: #bb86fc; border: 1px solid #bb86fc; padding: 12px 30px; border-radius: 40px; font-weight: bold; cursor: pointer; width: 100%; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .search-btn:hover { background: #bb86fc; color: #000; }
+        .shortcuts { margin-top: 40px; display: flex; justify-content: center; gap: 25px; }
+        .shortcut-item { text-decoration: none; transition: 0.3s; }
+        .shortcut-icon { width: 50px; height: 50px; border-radius: 15px; background: rgba(255, 255, 255, 0.03); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .shortcut-icon img, .shortcut-icon svg { width: 24px; height: 24px; opacity: 0.7; transition: 0.3s; }
+        .shortcut-item:hover .shortcut-icon { border-color: #bb86fc; background: rgba(187, 134, 252, 0.1); }
+        .shortcut-item:hover img, .shortcut-item:hover svg { opacity: 1; filter: drop-shadow(0 0 5px #bb86fc); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glasses-icon">🕶️</div>
+        <h1 id="incognito_title">GUARIDA INVISIBLE</h1>
+        <p id="incognito_subtitle">Tu rastro termina aquí.</p>
+        <form class="search-box" onsubmit="doSearch(event)">
+            <input type="text" id="searchInput" placeholder="..." autocomplete="off">
+            <button type="submit" id="incognito_btn" class="search-btn">Olfatear</button>
+        </form>
+        <div class="shortcuts">
+            <a href="https://www.google.com/" class="shortcut-item"><div class="shortcut-icon"><img src="https://www.google.com/favicon.ico"></div></a>
+            <a href="https://m.youtube.com/" class="shortcut-item"><div class="shortcut-icon"><img src="https://www.youtube.com/favicon.ico"></div></a>
+            <a href="https://m.facebook.com/" class="shortcut-item"><div class="shortcut-icon"><img src="https://www.facebook.com/favicon.ico"></div></a>
+            <a href="https://x.com/" class="shortcut-item">
+                <div class="shortcut-icon">
+                    <svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                </div>
+            </a>
+        </div>
+    </div>
+    <script>
+        function doSearch(e) {
+            e.preventDefault();
+            let query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+            if (!query.includes('.') || query.includes(' ')) {
+                query = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+            } else if (!query.startsWith('http')) {
+                query = 'https://' + query;
+            }
+            window.location.href = query;
+        }
+    </script>
+</body>
+</html>

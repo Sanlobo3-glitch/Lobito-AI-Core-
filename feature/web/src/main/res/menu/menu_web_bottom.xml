@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_back"
+        android:icon="@drawable/ic_back"
+        android:title="Atrás" />
+    <item
+        android:id="@+id/nav_forward"
+        android:icon="@drawable/ic_forward"
+        android:title="Adelante" />
+    <item
+        android:id="@+id/nav_ai_chat"
+        android:icon="@drawable/ic_lobito_face"
+        android:title="Chat" />
+    <item
+        android:id="@+id/nav_tabs"
+        android:icon="@drawable/ic_tabs"
+        android:title="Pestañas" />
+    <item
+        android:id="@+id/nav_menu"
+        android:icon="@drawable/ic_menu"
+        android:title="Menú" />
+</menu>

@@ -1,0 +1,9 @@
+<!-- Pega esto dentro de <application> en AndroidManifest.xml -->
+<service
+    android:name="com.lobito.core.system.LobitoSystemService"
+    android:foregroundServiceType="dataSync"
+    android:exported="false" />
+
+<!-- Pega esto fuera de <application> -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

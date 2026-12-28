@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LobitoAI" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/lobito_gold</item>
+        <item name="colorPrimaryVariant">@color/lobito_gold_dark</item>
+        <item name="colorOnPrimary">@color/lobito_black</item>
+        <item name="android:windowBackground">@color/lobito_black</item>
+    </style>
+</resources>

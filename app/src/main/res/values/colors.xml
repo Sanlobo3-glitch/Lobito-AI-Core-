@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         🐺 LOBITO DESIGN SYSTEM — values/colors.xml (DÍA / BASE)
+         RICHARD: Tokens semánticos centralizados. Todos los XMLs de layout
+         deben referenciar ESTOS nombres — nunca colores hardcodeados #XXXXXX.
+         El sistema values-night sobreescribe solo los que cambian en oscuro.
+         ════════════════════════════════════════════════════════════════════ -->
+
+    <!-- ── MARCA PRINCIPAL ──────────────────────────────────────────────── -->
+    <color name="lobito_primary">#7C3AED</color>          <!-- Violeta Lobito -->
+    <color name="lobito_primary_dark">#6D28D9</color>     <!-- Violeta oscuro (pressed) -->
+    <color name="lobito_primary_light">#A78BFA</color>    <!-- Violeta claro (tint) -->
+    <color name="lobito_on_primary">#FFFFFF</color>       <!-- Texto sobre violeta -->
+
+    <!-- ── CORTEX (Cian IA) ─────────────────────────────────────────────── -->
+    <color name="lobito_cortex">#00C6AE</color>           <!-- Cian CORTEX principal -->
+    <color name="lobito_cortex_dark">#00A896</color>      <!-- Cian oscuro -->
+    <color name="lobito_cortex_glow">#00FFFF</color>      <!-- Cian neón (efectos) -->
+
+    <!-- ── SUPERFICIES ──────────────────────────────────────────────────── -->
+    <color name="lobito_bg">#FFFFFF</color>               <!-- Fondo principal día -->
+    <color name="lobito_surface">#F1F5F9</color>          <!-- Superficie cards día -->
+    <color name="lobito_surface_2">#E2E8F0</color>        <!-- Superficie secundaria -->
+    <color name="lobito_surface_deep">#0F172A</color>     <!-- Fondo profundo (siempre oscuro) -->
+
+    <!-- ── TEXTO ────────────────────────────────────────────────────────── -->
+    <color name="lobito_text_primary">#0F172A</color>     <!-- Texto principal día -->
+    <color name="lobito_text_secondary">#64748B</color>   <!-- Texto secundario día -->
+    <color name="lobito_text_dim">#94A3B8</color>         <!-- Texto atenuado -->
+    <color name="lobito_text_on_dark">#FFFFFF</color>     <!-- Texto sobre fondos oscuros -->
+
+    <!-- ── ESTADOS ──────────────────────────────────────────────────────── -->
+    <color name="lobito_success">#00C853</color>          <!-- Verde éxito -->
+    <color name="lobito_warning">#FFC107</color>          <!-- Amarillo advertencia -->
+    <color name="lobito_error">#EF4444</color>            <!-- Rojo error -->
+    <color name="lobito_info">#2196F3</color>             <!-- Azul info -->
+
+    <!-- ── ESPECIALES ───────────────────────────────────────────────────── -->
+    <color name="lobito_gold">#FFD700</color>             <!-- Oro (rangos, logros) -->
+    <color name="lobito_gold_dark">#B8860B</color>        <!-- Oro oscuro -->
+    <color name="lobito_danger">#EF4444</color>           <!-- Peligro / Pánico -->
+    <color name="lobito_incognito">#2B2B2B</color>        <!-- Fondo modo incógnito -->
+
+    <!-- ── BROWSER / BARRA DE URL ───────────────────────────────────────── -->
+    <color name="lobito_url_bar_bg">#E2E8F0</color>       <!-- Barra URL día -->
+    <color name="lobito_search_bar_bg">#F1F5F9</color>    <!-- Barra búsqueda día -->
+    <color name="lobito_toolbar_bg">#FFFFFF</color>       <!-- Toolbar día -->
+
+    <!-- ── EFECTOS MATRIX / GLITCH (siempre iguales) ────────────────────── -->
+    <color name="lobito_matrix_green">#00FF88</color>
+    <color name="lobito_neon_orange">#FFAA00</color>
+    <color name="lobito_neon_blue">#88AAFF</color>
+    <color name="lobito_glitch_r">#44FF0000</color>
+    <color name="lobito_glitch_g">#4400FF00</color>
+    <color name="lobito_glitch_b">#440000FF</color>
+
+    <!-- ── PROGRESO / DESCARGA ──────────────────────────────────────────── -->
+    <color name="lobito_progress_active">#00C853</color>
+    <color name="lobito_progress_error">#F44336</color>
+    <color name="lobito_progress_paused">#FFC107</color>
+    <color name="lobito_progress_info">#018786</color>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         ALIASES DE COMPATIBILIDAD — para no romper XMLs existentes que
+         usan los nombres viejos. RICHARD: migrar gradualmente los layouts
+         a los nombres nuevos "lobito_*" y luego borrar esta sección.
+         ══════════════════════════════════════════════════════════════════ -->
+    <color name="colorPrimary">@color/lobito_surface_deep</color>
+    <color name="colorPrimaryDark">#050914</color>
+    <color name="colorAccent">@color/lobito_primary</color>
+    <color name="colorIncognito">@color/lobito_cortex_glow</color>
+    <color name="purple_500">@color/lobito_primary</color>
+    <color name="purple_200">@color/lobito_primary_light</color>
+    <color name="purple_main">@color/lobito_primary</color>
+    <color name="lobito_neon_purple">@color/lobito_primary</color>
+    <color name="lobito_neon_cyan">@color/lobito_cortex_glow</color>
+    <color name="lobito_deep_slate">@color/lobito_surface_deep</color>
+    <color name="lobito_protection_green">@color/lobito_success</color>
+    <color name="lobito_protection_blue">@color/lobito_info</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#AAAAAA</color>
+    <color name="gray_text">@color/lobito_text_dim</color>
+    <color name="gray_dark">#424242</color>
+    <color name="gray_light">#9E9E9E</color>
+    <color name="gray_dark_background">@color/lobito_surface_deep</color>
+    <color name="text_primary">@color/lobito_text_primary</color>
+    <color name="text_secondary">@color/lobito_text_secondary</color>
+    <color name="green_progress">@color/lobito_progress_active</color>
+    <color name="red_warning">@color/lobito_progress_error</color>
+    <color name="yellow_paused">@color/lobito_progress_paused</color>
+    <color name="teal_700">@color/lobito_progress_info</color>
+    <color name="blue_main">@color/lobito_info</color>
+    <color name="black_app">@color/lobito_surface_deep</color>
+    <color name="black_app_light">#1E293B</color>
+    <color name="bg_light">#F5F5F5</color>
+    <color name="bg_dark">@color/lobito_surface_deep</color>
+    <color name="app_background">@color/lobito_bg</color>
+    <color name="app_text_primary">@color/lobito_text_primary</color>
+    <color name="search_bar_bg">@color/lobito_search_bar_bg</color>
+    <color name="url_bar_bg">@color/lobito_url_bar_bg</color>
+    <color name="theme_sun_gold">#FFD600</color>
+    <color name="theme_moon_purple">@color/lobito_primary_light</color>
+    <color name="matrix_green">@color/lobito_matrix_green</color>
+    <color name="neon_orange">@color/lobito_neon_orange</color>
+    <color name="neon_blue">@color/lobito_neon_blue</color>
+    <color name="glitch_1">@color/lobito_glitch_r</color>
+    <color name="glitch_2">@color/lobito_glitch_g</color>
+    <color name="glitch_3">@color/lobito_glitch_b</color>
+
+    <!-- Colores base requeridos por values-night -->
+    <color name="toolbar_background">#FFFFFF</color>
+    <color name="bg_dark_incognito">#F5F5F5</color>
+</resources>

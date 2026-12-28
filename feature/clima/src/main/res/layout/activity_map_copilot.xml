@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050505">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#DD0D1117"
+        android:padding="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        
+        <TextView
+            android:id="@+id/tv_temp_map"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--°"
+            android:textColor="#00E5FF"
+            android:textStyle="bold"
+            android:layout_marginEnd="10dp"/>
+
+        <TextView
+            android:id="@+id/tv_map_elev"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--m"
+            android:textColor="#FFD700"
+            android:layout_marginEnd="10dp"/>
+
+        <TextView
+            android:id="@+id/tv_map_rain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0.0mm"
+            android:textColor="#448AFF"
+            android:textSize="11sp"
+            android:layout_marginEnd="10dp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_map_wind"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0.0m/s"
+            android:textColor="#B0BEC5"
+            android:textSize="11sp"
+            android:layout_marginEnd="10dp"/>
+
+        <TextView
+            android:id="@+id/tv_riesgo_map"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="--"
+            android:textColor="#00C851"
+            android:layout_weight="1"
+            android:textSize="11sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_map_coords"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="GPS"
+            android:textColor="#555555"
+            android:textSize="9sp"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:id="@+id/tv_cache_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📦"
+            android:textColor="#555555"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/panel_ia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F20D1117"
+        android:orientation="vertical"
+        app:behavior_peekHeight="200dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:background="#3300E5FF" />
+
+        <TextView
+            android:id="@+id/tv_ai_status_map"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IA SICP: NÚCLEO CIENTÍFICO"
+            android:textColor="#00E5FF"
+            android:textSize="10sp"
+            android:padding="10dp"
+            android:gravity="center"
+            android:background="#1A00E5FF"/>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tv_ai_prediction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Esperando telemetría para análisis..."
+                android:textColor="#CCFFFFFF"
+                android:lineSpacingExtra="5sp"
+                android:textSize="15sp"
+                android:textIsSelectable="true"
+                android:scrollbars="vertical"/>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Bloque de acciones de IA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:padding="8dp"
+            android:background="#0D1117">
+
+            <ImageButton
+                android:id="@+id/btn_tts_play"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/ic_volume_up"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="#00E5FF" />
+
+            <ImageButton
+                android:id="@+id/btn_copy_ia"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/ic_copy"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="#00E5FF" />
+
+            <ImageButton
+                android:id="@+id/btn_share_ia"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/ic_share"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="#00E5FF" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:background="#0D1117"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_pregunta_ia"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="50dp"
+                android:hint="Consulta científica..."
+                android:textColor="#FFFFFF"
+                android:background="#1A1A2E"
+                android:paddingHorizontal="15dp"/>
+
+            <ImageButton
+                android:id="@+id/btn_mic"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_btn_speak_now"
+                app:tint="#00E5FF"/>
+
+            <ImageButton
+                android:id="@+id/btn_enviar_ia"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_send"
+                app:tint="#00E5FF"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

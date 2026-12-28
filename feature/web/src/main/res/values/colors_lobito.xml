@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merge these into your existing res/values/colors.xml if it exists -->
+<resources>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_main">#FF6200EE</color>
+    <color name="colorAccent">#FF03DAC5</color>
+    <color name="gray">#FF9E9E9E</color>
+    <color name="bg_dark">#FF121212</color>
+    <color name="bg_dark_incognito">#FF1A1A2E</color>
+</resources>

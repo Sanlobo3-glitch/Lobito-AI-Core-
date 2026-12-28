@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 🌍 LOBITO — strings.xml (AR: العربية - RTL) -->
+<resources>
+    <string name="app_name">لوبيتو</string>
+    <string name="app_tagline">ذكاؤك الاصطناعي، غابتك</string>
+
+    <string name="nav_chat">دردشة</string>
+    <string name="nav_voice">صوت</string>
+    <string name="nav_browser">متصفح</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_profile">الملف الشخصي</string>
+    <string name="nav_back_to_forest">العودة إلى الغابة</string>
+
+    <string name="welcome_title">مرحباً، أنا لوبيتو</string>
+    <string name="welcome_subtitle">كيف يمكنني مساعدتك اليوم؟</string>
+    <string name="suggestion_write">اكتب شيئاً</string>
+    <string name="suggestion_search">البحث في الويب</string>
+    <string name="suggestion_analyze">تحليل ملف</string>
+    <string name="suggestion_code">مساعدة في البرمجة</string>
+
+    <string name="input_hint">اسأل أي شيء…</string>
+    <string name="btn_send">إرسال</string>
+    <string name="btn_stop">إيقاف</string>
+    <string name="btn_attach">إرفاق ملف</string>
+    <string name="btn_camera">كاميرا</string>
+    <string name="btn_gallery">معرض الصور</string>
+    <string name="btn_mic">الإدخال الصوتي</string>
+    <string name="btn_copy">نسخ</string>
+    <string name="btn_share">مشاركة</string>
+
+    <string name="model_selector_title">اختر نموذج الذكاء الاصطناعي</string>
+    <string name="model_gemini">جيميني برو</string>
+    <string name="model_gemini3">جيميني 3 ألترا</string>
+
+    <string name="web_search_loading">جارٍ البحث في الويب…</string>
+    <string name="web_search_no_data">⚠️ لا توجد بيانات ويب — الإجابة من المعرفة الذاتية</string>
+    <string name="web_search_done">اكتمل البحث في الويب</string>
+
+    <string name="profile_title">الملف الشخصي</string>
+    <string name="profile_traces">الآثار</string>
+    <string name="profile_conversations">المحادثات</string>
+    <string name="profile_security">الأمان والتحكم</string>
+    <string name="profile_panic">ذعر</string>
+    <string name="profile_settings">الإعدادات</string>
+    <string name="profile_edit_name">تعديل الاسم</string>
+    <string name="profile_change_photo">تغيير الصورة</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_auto">تلقائي</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_api_key">مفتاح API</string>
+    <string name="settings_clear_history">مسح السجل</string>
+    <string name="settings_about">حول لوبيتو</string>
+    <string name="settings_version">الإصدار</string>
+
+    <string name="language_select_title">اختر اللغة</string>
+    <string name="language_current">اللغة الحالية</string>
+    <string name="language_restart_note">سيتم إعادة تشغيل التطبيق لتطبيق اللغة الجديدة.</string>
+
+    <string name="widget_greeting_morning">صباح الخير</string>
+    <string name="widget_greeting_afternoon">مساء الخير</string>
+    <string name="widget_greeting_evening">مساء النور</string>
+    <string name="widget_subtitle">مساعدك الذكي</string>
+    <string name="widget_btn_chat">دردشة ذكية</string>
+    <string name="widget_btn_voice">صوت</string>
+    <string name="widget_btn_web">ويب</string>
+
+    <string name="history_title">السجل</string>
+    <string name="history_empty">لا توجد محادثات بعد</string>
+    <string name="history_delete">حذف</string>
+    <string name="history_delete_confirm">هل أنت متأكد؟</string>
+    <string name="history_clear_all">مسح الكل</string>
+
+    <string name="error_network">خطأ في الشبكة. تحقق من اتصالك.</string>
+    <string name="error_api">خطأ في API. حاول مرة أخرى.</string>
+    <string name="error_file_read">تعذّر قراءة الملف.</string>
+    <string name="error_camera_permission">مطلوب إذن الكاميرا.</string>
+    <string name="status_thinking">لوبيتو يفكر…</string>
+    <string name="status_loading">جارٍ التحميل…</string>
+    <string name="status_ready">جاهز</string>
+
+    <string name="tts_reading">القراءة بصوت عالٍ…</string>
+    <string name="tts_stop">إيقاف القراءة</string>
+
+    <string name="reader_mode_title">وضع القراءة</string>
+    <string name="reader_mode_exit">الخروج من القارئ</string>
+
+    <string name="panic_activated">تم تفعيل وضع الذعر</string>
+    <string name="panic_confirm">اضغط مطولاً لتفعيل وضع الذعر</string>
+
+    <string name="dialog_ok">حسناً</string>
+    <string name="dialog_cancel">إلغاء</string>
+    <string name="dialog_yes">نعم</string>
+    <string name="dialog_no">لا</string>
+    <string name="dialog_confirm">تأكيد</string>
+    <string name="dialog_close">إغلاق</string>
+</resources>

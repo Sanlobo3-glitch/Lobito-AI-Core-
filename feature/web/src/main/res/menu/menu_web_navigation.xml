@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_ai_chat" android:title="Chat IA" />
+    <item android:id="@+id/nav_add_bookmark" android:title="Agregar favorito" />
+    <item android:id="@+id/nav_desktop_site" android:title="Sitio de escritorio" android:checkable="true"/>
+    <item android:id="@+id/theme_day" android:title="Tema día" android:checkable="true"/>
+    <item android:id="@+id/theme_night" android:title="Tema noche" android:checkable="true"/>
+    <item android:id="@+id/theme_default" android:title="Tema predeterminado" android:checkable="true"/>
+</menu>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="#0D1117">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🐺"
+        android:textSize="72sp"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/tvDownloadTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Lobito AI"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/tvDownloadInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#8B949E"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:layout_marginBottom="24dp"/>
+
+    <ProgressBar
+        android:id="@+id/progressBarDownload"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#2EA043"
+        android:progressBackgroundTint="#21262D"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/tvDownloadStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#C9D1D9"
+        android:textSize="15sp"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tvDownloadProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#8B949E"
+        android:textSize="13sp"
+        android:fontFamily="monospace"
+        android:layout_marginBottom="28dp"
+        android:visibility="gone"/>
+
+    <!-- Botón Kaggle -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOpenKaggle"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="📥  Descargar desde Kaggle"
+        android:backgroundTint="#2EA043"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:layout_marginBottom="12dp"
+        app:cornerRadius="10dp"/>
+
+    <!-- Botón Seleccionar archivo local -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSelectFile"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="📂  Seleccionar archivo .bin"
+        android:backgroundTint="#1F6FEB"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:layout_marginBottom="12dp"
+        app:cornerRadius="10dp"/>
+
+    <!-- Botón Cancelar / Reintentar descarga automática -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDownloadAction"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Descarga automática"
+        android:backgroundTint="#21262D"
+        android:textColor="#8B949E"
+        android:textSize="13sp"
+        android:visibility="gone"
+        app:cornerRadius="10dp"/>
+
+</LinearLayout>

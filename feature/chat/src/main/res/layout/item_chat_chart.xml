@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:gravity="start"
+    android:background="@drawable/bg_message_bot">
+
+    <!-- Mensaje de texto opcional del bot -->
+    <TextView
+        android:id="@+id/text_message_bot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:bufferType="spannable" />
+
+    <!-- PieChart dinámico -->
+    <com.github.mikephil.charting.charts.PieChart
+        android:id="@+id/chat_chart"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_marginTop="8dp"
+        android:visibility="gone" />
+
+    <!-- Botones de acción -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btn_speak_bot"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_waves"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+        <ImageButton
+            android:id="@+id/btn_copy_bot"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_copy"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+    </LinearLayout>
+
+    <!-- Timestamp del mensaje -->
+    <TextView
+        android:id="@+id/bot_message_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="10sp"
+        android:textColor="#AAAAAA"
+        android:layout_gravity="end" />
+</LinearLayout>

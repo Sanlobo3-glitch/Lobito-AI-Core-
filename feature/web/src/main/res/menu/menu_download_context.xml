@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <item
+        android:id="@+id/action_share_file"
+        android:title="Compartir Archivo" />
+        
+    <item
+        android:id="@+id/action_open_external"
+        android:title="Abrir Carpeta de Descargas" />
+
+    <item
+        android:id="@+id/action_delete_file"
+        android:title="Eliminar del Historial y Almacenamiento" />
+        
+</menu>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="220dp"
+    android:background="@drawable/bg_forest_gradient"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="42dp"
+    android:paddingBottom="16dp">
+
+    <FrameLayout
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:background="@drawable/bg_url_bar"
+        android:padding="10dp">
+
+        <ImageView
+            android:id="@+id/nav_header_logo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/web_lobito"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Lobito AI Browser"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Inteligencia Adaptativa"
+        android:textColor="#DDDDDD"
+        android:textSize="12sp" />
+</LinearLayout>
