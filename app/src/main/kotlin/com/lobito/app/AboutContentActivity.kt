@@ -1,28 +1,37 @@
 package com.lobito.app
 
 import android.os.Bundle
-import android.widget.ImageButton
-import android.widget.TextView
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class AboutContentActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_about_content)
-
-        val titleView = findViewById<TextView>(R.id.tv_content_title)
-        val bodyView  = findViewById<TextView>(R.id.tv_content_body)
-
-        findViewById<ImageButton>(R.id.btn_back_content).setOnClickListener { finish() }
 
         val contentType = intent.getStringExtra("CONTENT_TYPE") ?: ""
+        var title = "Documento"
+        var body = "Cargando..."
 
         when (contentType) {
 
             "AGREEMENT" -> {
-                titleView.text = "Acuerdo de Usuario"
-                bodyView.text  = """
+                title = "Acuerdo de Usuario"
+                body = """
 LOBITO AI CORE — ACUERDO DE USUARIO FINAL
 Versión 2.0.1 | Arquitectura Semicolumnar
 Fecha de vigencia: Mayo 2025
@@ -126,8 +135,8 @@ versiones. El uso continuado implica aceptación.
             }
 
             "PRIVACY" -> {
-                titleView.text = "Política de Privacidad"
-                bodyView.text  = """
+                title = "Política de Privacidad"
+                body = """
 POLÍTICA DE PRIVACIDAD — LOBITO AI CORE
 Versión 2.0.1 | Fecha de vigencia: Mayo 2025
 
@@ -206,8 +215,8 @@ No se recopilan intencionalmente datos de menores.
             }
 
             "DISCLAIMER" -> {
-                titleView.text = "Descargo de Responsabilidad"
-                bodyView.text  = """
+                title = "Descargo de Responsabilidad"
+                body = """
 DESCARGO DE RESPONSABILIDAD — LOBITO AI CORE
 Versión 2.0.1 | Fecha de vigencia: Mayo 2025
 
@@ -289,8 +298,8 @@ DEL USO DE ESTA APLICACIÓN.
             }
 
             "UPDATES" -> {
-                titleView.text = "Control de Actualizaciones"
-                bodyView.text  = """
+                title = "Control de Actualizaciones"
+                body = """
 SISTEMA DE ACTUALIZACIONES — LOBITO AI CORE
 Versión del Ecosistema: 2.0.1 Semicolumnar
 Versión del Código Base: 2
@@ -335,6 +344,47 @@ Versión del Código Base: 2
   • Panel de control de sensores (on/off individual)
   • Soporte offline extendido para análisis SICP
                 """.trimIndent()
+            }
+
+        }
+
+        setContent {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .padding(16.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                ) {
+                    IconButton(onClick = { finish() }, modifier = Modifier.align(Alignment.CenterStart)) {
+                        Icon(
+                            painter = painterResource(android.R.drawable.ic_menu_revert),
+                            contentDescription = "Regresar",
+                            tint = Color.White
+                        )
+                    }
+                    Text(
+                        title,
+                        color = Color.White,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                }
+                Spacer(Modifier.height(16.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color(0xFF111111))
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
+                ) {
+                    Text(body, color = Color(0xFFEEEEEE), fontSize = 16.sp, lineHeight = 21.sp)
+                }
             }
         }
     }

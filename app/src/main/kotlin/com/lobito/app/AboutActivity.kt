@@ -2,36 +2,34 @@ package com.lobito.app
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ImageButton
-import android.widget.LinearLayout
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class AboutActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_about)
-
-        // Botón físico regresar nativo del encabezado
-        findViewById<ImageButton>(R.id.btn_back_about).setOnClickListener {
-            finish()
-        }
-
-        // Configuración de clics para los contenedores del diseño XML actual
-        findViewById<LinearLayout>(R.id.option_user_agreement).setOnClickListener {
-            enviarAlVisor("AGREEMENT")
-        }
-
-        findViewById<LinearLayout>(R.id.option_privacy_policy).setOnClickListener {
-            enviarAlVisor("PRIVACY")
-        }
-
-        findViewById<LinearLayout>(R.id.option_disclaimer).setOnClickListener {
-            enviarAlVisor("DISCLAIMER")
-        }
-
-        findViewById<LinearLayout>(R.id.option_check_updates).setOnClickListener {
-            enviarAlVisor("UPDATES")
+        setContent {
+            AboutScreen(
+                onBack = { finish() },
+                onOption = { enviarAlVisor(it) }
+            )
         }
     }
 
@@ -39,5 +37,89 @@ class AboutActivity : AppCompatActivity() {
         val intent = Intent(this, AboutContentActivity::class.java)
         intent.putExtra("CONTENT_TYPE", documentType)
         startActivity(intent)
+    }
+}
+
+@Composable
+private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF121212))
+            .padding(16.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+        ) {
+            IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
+                Icon(
+                    painter = painterResource(android.R.drawable.ic_menu_revert),
+                    contentDescription = "Regresar",
+                    tint = Color.White
+                )
+            }
+            Text(
+                "Información del Sistema",
+                color = Color.White,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.align(Alignment.Center)
+            )
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                painter = painterResource(R.drawable.lobitoai_con_luna),
+                contentDescription = "Lobito AI Icono Oficial con Luna",
+                modifier = Modifier.size(120.dp)
+            )
+            Spacer(Modifier.height(16.dp))
+            Text("Lobito AI Core", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(4.dp))
+            Text("Versión Semicolumnar 2.0.1", color = Color(0xFF888888), fontSize = 14.sp)
+        }
+
+        Spacer(Modifier.height(40.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color(0xFF1E1E1E))
+                .padding(4.dp)
+        ) {
+            AboutOption("📋  Acuerdo de Usuario", Color.White, false) { onOption("AGREEMENT") }
+            HorizontalDivider(color = Color(0xFF2D2D2D), thickness = 1.dp)
+            AboutOption("👤  Política de Privacidad", Color.White, false) { onOption("PRIVACY") }
+            HorizontalDivider(color = Color(0xFF2D2D2D), thickness = 1.dp)
+            AboutOption("📝  Descargo de Responsabilidad", Color.White, false) { onOption("DISCLAIMER") }
+            HorizontalDivider(color = Color(0xFF2D2D2D), thickness = 1.dp)
+            AboutOption("📅  Buscar Actualizaciones", Color(0xFF0D6EFD), true) { onOption("UPDATES") }
+        }
+    }
+}
+
+@Composable
+private fun AboutOption(text: String, color: Color, bold: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(60.dp)
+            .clickable { onClick() }
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(
+            text,
+            color = color,
+            fontSize = 16.sp,
+            fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal
+        )
     }
 }
