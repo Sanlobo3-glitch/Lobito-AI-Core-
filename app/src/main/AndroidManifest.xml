@@ -47,7 +47,6 @@
         <activity android:name="com.lobito.feature.chat.AIEngineerActivity" android:exported="false" />
 
         <activity android:name="com.lobito.feature.web.WebViewActivity" android:exported="false" />
-        <activity android:name="com.lobito.feature.web.SettingsActivity" android:exported="false" />
         <activity android:name="com.lobito.feature.web.BookmarkActivity" android:exported="false" />
         <activity android:name="com.lobito.feature.web.TabManagerActivity" android:exported="false" />
         <activity android:name="com.lobito.feature.web.HistoryActivity" android:exported="false" />

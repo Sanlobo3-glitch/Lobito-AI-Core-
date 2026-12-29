@@ -22,5 +22,5 @@ class SensorManager(private val context: Context) {
         sensors.forEach { try { it.start() } catch (e: Exception) { Log.e(TAG, "Error: ${e.message}") } }
         Log.d(TAG, "✅ ${sensors.size} sensores activos")
     }
-    fun stop() = sensors.forEach { try { it.stop() } catch (e: Exception) { } }
+    fun stop() = sensors.forEach { try { it.stop() } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e) } }
 }

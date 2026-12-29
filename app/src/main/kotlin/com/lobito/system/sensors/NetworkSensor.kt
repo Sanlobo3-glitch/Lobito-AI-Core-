@@ -28,5 +28,5 @@ class NetworkSensor(context: Context) : BaseSensor(context) {
             cm.registerNetworkCallback(NetworkRequest.Builder().build(), callback)
         android.util.Log.d(TAG, "NetworkSensor activo")
     }
-    override fun stop() = try { cm.unregisterNetworkCallback(callback) } catch (e: Exception) { }
+    override fun stop() = try { cm.unregisterNetworkCallback(callback) } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e); Unit }
 }

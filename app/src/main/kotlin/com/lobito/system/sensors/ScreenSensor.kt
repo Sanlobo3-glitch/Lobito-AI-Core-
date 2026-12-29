@@ -25,5 +25,5 @@ class ScreenSensor(context: Context) : BaseSensor(context) {
         context.registerReceiver(receiver, filter)
         android.util.Log.d(TAG, "ScreenSensor activo")
     }
-    override fun stop() = try { context.unregisterReceiver(receiver) } catch (e: Exception) { }
+    override fun stop() = try { context.unregisterReceiver(receiver) } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e); Unit }
 }

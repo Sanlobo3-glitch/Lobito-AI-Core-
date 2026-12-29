@@ -36,7 +36,7 @@ class WebActionController(
     }
 
     fun printPage() {
-        try { drawerLayout.closeDrawer(GravityCompat.START) } catch (_: Exception) {}
+        try { drawerLayout.closeDrawer(GravityCompat.START) } catch (_: Exception) { android.util.Log.w("Lobito", "Error no critico") }
         Handler(Looper.getMainLooper()).postDelayed({
             try {
                 val webView = getCurrentWebView()

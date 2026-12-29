@@ -160,7 +160,7 @@ class AIEngineerActivity : BaseActivity() {
             val cpuPct = if (total > 0) (100 - (idle * 100 / total)).toInt() else 0
             binding.cpuProgress.progress = cpuPct.coerceIn(0, 100).toFloat()
             binding.cpuValue.text = "$cpuPct%"
-        } catch (_: Exception) {}
+        } catch (_: Exception) { android.util.Log.w("Lobito", "Error no critico") }
     }
 
     private fun scrollToBottom() {

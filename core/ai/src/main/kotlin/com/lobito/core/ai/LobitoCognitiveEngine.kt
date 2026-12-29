@@ -81,7 +81,7 @@ class LobitoCognitiveEngine(private val context: Context) {
                         .getJSONObject(0)
                         .getString("text")
                     trySend(text)
-                } catch (_: Exception) {}
+                } catch (_: Exception) { android.util.Log.w("Lobito", "Error no critico") }
             }
 
             override fun onFailure(

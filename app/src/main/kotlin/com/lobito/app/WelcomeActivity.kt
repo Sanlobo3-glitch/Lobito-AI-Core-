@@ -70,7 +70,7 @@ class WelcomeActivity : BaseActivity() {
     private val getContent = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let {
             selectedPhotoUri = it
-            try { contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (e: Exception) {}
+            try { contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e) }
         }
     }
 

@@ -305,7 +305,7 @@ class NewsActivity : AppCompatActivity() {
                             tag == "item" -> { inItem = true; title = ""; link = ""; img = ""; pubDate = "" }
                             tag == "title" && !inItem -> { try { channelTitle = parser.nextText().trim() } catch(e:Exception){} }
                             tag == "title" && inItem -> title = parser.nextText().trim()
-                            tag == "link" && inItem -> try { link = parser.nextText().trim() } catch (e: Exception) {}
+                            tag == "link" && inItem -> try { link = parser.nextText().trim() } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e) }
                             tag == "pubDate" && inItem -> pubDate = formatDate(parser.nextText().trim())
                             tag == "enclosure" && inItem -> img = parser.getAttributeValue(null, "url") ?: ""
                             (tag == "media:content" || tag == "media:thumbnail") && inItem -> if(img.isBlank()) img = parser.getAttributeValue(null, "url") ?: ""
@@ -322,7 +322,7 @@ class NewsActivity : AppCompatActivity() {
                 }
                 eventType = parser.next()
             }
-        } catch (e: Exception) {}
+        } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e) }
         return list
     }
 

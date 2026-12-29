@@ -71,7 +71,7 @@ class HistoryRepository(private val context: Context) {
                 if (obj.optString("url") != url) newArr.put(obj)
             }
             saveJsonString(newArr.toString())
-        } catch (e: Exception) {}
+        } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e) }
     }
 
     fun updateFavicon(url: String, bytes: ByteArray) {}
