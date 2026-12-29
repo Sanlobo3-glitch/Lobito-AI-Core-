@@ -142,7 +142,7 @@ class MainActivity : BaseActivity() {
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) { MainScreen() }
         }
-        startLobitoMessages()
+        startLobitoMessages(); iniciarRotacionAutomatica()
     }
 
     @Composable
@@ -357,8 +357,10 @@ class MainActivity : BaseActivity() {
             wallpaperRes = wallpapers[currentWallpaperIndex]
         }
     }
+    private var rotacionJob: kotlinx.coroutines.Job? = null
     private fun iniciarRotacionAutomatica() {
-        lifecycleScope.launch {
+        if (rotacionJob?.isActive == true) return
+        rotacionJob = lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 while (true) { delay(TIEMPO_ROTACION); cycleWallpaper() }
             }
@@ -379,7 +381,7 @@ class MainActivity : BaseActivity() {
             }
         }
     }
-    override fun onResume() { super.onResume(); loadMiniProfile(); actualizarFondoPantalla(); iniciarRotacionAutomatica() }
+    override fun onResume() { super.onResume(); loadMiniProfile(); actualizarFondoPantalla() }
     override fun onPause() {
         super.onPause()
         if (isListening) { speechRecognizer?.stopListening(); isListening = false }
