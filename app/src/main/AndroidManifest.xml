@@ -23,13 +23,6 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="false">
 
-        
-        <activity
-            android:name=".ui.ModelDownloadActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.LobitoAI"/>
-
         <activity android:name=".WelcomeActivity" android:exported="true" android:theme="@style/Theme.LobitoAI">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

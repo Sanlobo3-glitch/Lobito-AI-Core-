@@ -34,7 +34,8 @@ android {
         release {
             buildConfigField "String", "GEMINI_KEY", "\"${secrets.getProperty('GEMINI_KEY', '')}\""
             buildConfigField "String", "OPENWEATHER_KEY", "\"${secrets.getProperty('OPENWEATHER_KEY', '')}\""
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

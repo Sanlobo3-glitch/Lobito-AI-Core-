@@ -18,11 +18,8 @@ class AIModelService(
     companion object { private const val TAG = "AIModelService" }
 
     private fun geminiProvider(model: String) = GeminiProvider(context, model)
-    private fun gemmaProvider()               = GemmaProvider(context)
 
-    private fun selectProvider(model: String): LLMProvider =
-        if (LobitoAIRouter.isNetworkAvailable(context)) geminiProvider(model)
-        else gemmaProvider()
+    private fun selectProvider(model: String): LLMProvider = geminiProvider(model)
 
     /** Genera respuesta completa */
     suspend fun generate(

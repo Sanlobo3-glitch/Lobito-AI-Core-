@@ -24,7 +24,6 @@ import com.lobito.feature.web.TabManagerActivity
 import com.lobito.feature.web.ProtectionManagerActivity
 import com.lobito.feature.web.BookmarkActivity
 import com.lobito.feature.web.HistoryActivity
-import com.lobito.app.ui.ModelDownloadActivity
 
 class LobitoHubDialog : BottomSheetDialogFragment() {
 
@@ -93,10 +92,7 @@ class LobitoHubDialog : BottomSheetDialogFragment() {
         }
         
         
-        view.findViewById<View>(R.id.card_ia_local)?.setOnClickListener {
-            startActivity(Intent(requireContext(), ModelDownloadActivity::class.java))
-            dismiss()
-        }
+        view.findViewById<View>(R.id.card_ia_local)?.visibility = View.GONE
 
         view.findViewById<View>(R.id.btn_close_hub)?.setOnClickListener { dismiss() }
 

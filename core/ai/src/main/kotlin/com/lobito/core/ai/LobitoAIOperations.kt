@@ -67,7 +67,7 @@ class LobitoAIOperations(
                     model      = model
                 ).collect { emit(it) }
             } else {
-                Log.d(TAG, "Sin red → LocalLLMEngine")
+                Log.d(TAG, "Sin red, mensaje offline")
                 emit(CoreEvent.Thinking("Modo offline activo", "OBSERVE"))
                 val response = LobitoAIRouter.askLocal(context, fullPrompt)
                 emit(CoreEvent.Partial(response))

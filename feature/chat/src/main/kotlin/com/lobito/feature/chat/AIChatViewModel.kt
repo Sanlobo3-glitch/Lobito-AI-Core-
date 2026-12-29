@@ -12,7 +12,6 @@ import com.lobito.core.utils.ProfileManager
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import com.lobito.core.ai.LocalLLMEngine
 import com.lobito.core.ai.LobitoAIOperations
 import com.lobito.core.ai.CognitivePipeline
 import com.lobito.core.ai.LobitoRAGEngine
@@ -297,51 +296,9 @@ open class AIChatViewModel @Inject constructor(
 
     private suspend fun processLocalResponse(userText: String, memoryContext: String = ""): Boolean =
         withContext(Dispatchers.IO) {
-            val engine = LocalLLMEngine.getInstance(getApplication())
-            _overlayStatus.value = "🤖 Cargando modelo local..."
-
-            val initResult = engine.initialize()
-            if (initResult == LocalLLMEngine.InitResult.MODEL_NOT_FOUND) {
-                val msg = "⚠️ Modelo offline no instalado.\n" +
-                        "Abre el Hub → 🤖 IA Local Offline para descargarlo."
-                repository.saveMessage(sessionId, msg, false, null)
-                _isLoading.value = false
-                _overlayStatus.value = null
-                loadChatHistory()
-                return@withContext false
-            }
-
-            if (initResult != LocalLLMEngine.InitResult.SUCCESS) {
-                repository.saveMessage(
-                    sessionId,
-                    "❌ Error al cargar el modelo local. Intenta reiniciar la app.",
-                    false, null
-                )
-                _isLoading.value = false
-                _overlayStatus.value = null
-                loadChatHistory()
-                return@withContext false
-            }
-
-            _overlayStatus.value = "🤖 Pensando offline..."
-
-            val recentMessages = repository.loadMessages(sessionId)
-                .filter { !it.isHidden }
-                .takeLast(6)
-                .map { Pair(it.isUser, it.text.take(150)) }
-
-            val directRecall = ragEngine.tryDirectRecall(userText)
-            val response = if (directRecall != null) {
-                directRecall
-            } else {
-                engine.generateWithHistory(userText, userName, recentMessages)
-            }
-
-            val finalText = if (response.isBlank())
-                "No pude generar una respuesta en modo offline. Intenta con una pregunta más simple."
-            else response
-
-            repository.saveMessage(sessionId, finalText, false, null)
+            val msg = ragEngine.tryDirectRecall(userText)
+                ?: "Sin conexion. Revisa tu internet e intentalo de nuevo."
+            repository.saveMessage(sessionId, msg, false, null)
             _isLoading.value = false
             _overlayStatus.value = null
             loadChatHistory()

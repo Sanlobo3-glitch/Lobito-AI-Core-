@@ -26,7 +26,6 @@ android {
 }
 
 dependencies {
-    implementation "com.google.mediapipe:tasks-genai:0.10.14"
     implementation project(':core:utils')
     implementation project(':core:network')
     implementation project(':core:database')

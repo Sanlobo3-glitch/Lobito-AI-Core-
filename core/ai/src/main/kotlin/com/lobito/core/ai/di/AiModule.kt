@@ -5,7 +5,6 @@ import com.lobito.core.ai.AIModelService
 import com.lobito.core.ai.BehaviorMemory
 import com.lobito.core.ai.GeminiProvider
 import com.lobito.core.ai.ResourceGuard
-import com.lobito.core.ai.GemmaProvider
 import com.lobito.core.ai.CognitivePipeline
 import com.lobito.core.ai.LearningEngine
 import com.lobito.core.ai.LobitoAIOperations
@@ -65,10 +64,6 @@ object AiModule {
         @ApplicationContext context: Context
     ): GeminiProvider = GeminiProvider(context)
 
-    @Provides
-    fun provideGemmaProvider(
-        @ApplicationContext context: Context
-    ): GemmaProvider = GemmaProvider(context)
 
     @Provides
     @Singleton
