@@ -6,7 +6,6 @@ import com.lobito.core.database.LobitoDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 /**
  * Guarda habitos y patrones de comportamiento del usuario en Room.
@@ -16,6 +15,19 @@ class BehaviorMemory(private val context: Context) {
 
     private val dao by lazy { LobitoDatabase.getDatabase(context).behaviorMetricDao() }
     private val scope = CoroutineScope(Dispatchers.IO)
+    @Volatile private var cacheApps: List<Pair<String, Int>> = emptyList()
+    @Volatile private var cacheDomains: List<Pair<String, Int>> = emptyList()
+    @Volatile private var cacheHour: Int = 12
+    @Volatile private var cacheThreats: Int = 0
+    init { refresh() }
+    private fun refresh() {
+        scope.launch { runCatching {
+            cacheApps = dao.getTop("app", 10).map { it.key to it.count }
+            cacheDomains = dao.getTop("domain", 10).map { it.key to it.count }
+            cacheHour = dao.getAllHours().maxByOrNull { it.count }?.key?.removePrefix("hour_")?.toIntOrNull() ?: 12
+            cacheThreats = dao.getTotalThreats()
+        } }
+    }
 
     private fun increment(category: String, key: String, extra: String = "") {
         scope.launch {
@@ -25,22 +37,19 @@ class BehaviorMemory(private val context: Context) {
             } else {
                 dao.upsert(BehaviorMetricEntity(category = category, key = key, extra = extra))
             }
+            refresh()
         }
     }
 
     // Apps
     fun recordApp(packageName: String) = increment("app", packageName)
 
-    fun getTopApps(limit: Int = 5): List<Pair<String, Int>> = runBlocking {
-        dao.getTop("app", limit).map { it.key to it.count }
-    }
+    fun getTopApps(limit: Int = 5): List<Pair<String, Int>> = cacheApps.take(limit)
 
     // Dominios
     fun recordDomain(domain: String) = increment("domain", domain)
 
-    fun getTopDomains(limit: Int = 5): List<Pair<String, Int>> = runBlocking {
-        dao.getTop("domain", limit).map { it.key to it.count }
-    }
+    fun getTopDomains(limit: Int = 5): List<Pair<String, Int>> = cacheDomains.take(limit)
 
     // Horas activas
     fun recordActiveHour() {
@@ -48,14 +57,12 @@ class BehaviorMemory(private val context: Context) {
         increment("hour", "hour_$hour")
     }
 
-    fun getMostActiveHour(): Int = runBlocking {
-        dao.getAllHours().maxByOrNull { it.count }?.key?.removePrefix("hour_")?.toIntOrNull() ?: 12
-    }
+    fun getMostActiveHour(): Int = cacheHour
 
     // Amenazas
     fun recordThreat(domain: String, threatType: String) = increment("threat", "${threatType}_$domain")
 
-    fun getTotalThreats(): Int = runBlocking { dao.getTotalThreats() }
+    fun getTotalThreats(): Int = cacheThreats
 
     // Resumen
     fun getSummary(): Map<String, Any> = mapOf(

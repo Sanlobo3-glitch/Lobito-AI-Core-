@@ -7,18 +7,26 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 class WebHistoryManager(context: Context) {
 
     private val dao   = LobitoDatabase.getDatabase(context).historyItemDao()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    fun getHistory(): List<HistoryItem> = runBlocking(Dispatchers.IO) {
-        dao.getRecent(100).map { it.toHistoryItem() }
+    @Volatile private var cache: List<HistoryItem> = emptyList()
+    init { refresh() }
+
+    private fun refresh() {
+        scope.launch { runCatching { cache = dao.getRecent(100).map { it.toHistoryItem() } } }
+    }
+
+    fun getHistory(): List<HistoryItem> {
+        refresh()
+        return cache
     }
 
     fun addHistoryEntry(url: String, title: String?, thumbnailPath: String? = null) {
+        cache = (listOf(HistoryItem(url, title ?: "", System.currentTimeMillis(), thumbnailPath)) + cache).take(100)
         scope.launch {
             dao.insert(HistoryItemEntity(
                 url           = url,
@@ -26,14 +34,17 @@ class WebHistoryManager(context: Context) {
                 timestamp     = System.currentTimeMillis(),
                 thumbnailPath = thumbnailPath
             ))
+            refresh()
         }
     }
 
     fun removeHistoryEntry(url: String) {
-        scope.launch { dao.deleteByUrl(url) }
+        cache = cache.filterNot { it.url == url }
+        scope.launch { dao.deleteByUrl(url); refresh() }
     }
 
     fun clearAll() {
+        cache = emptyList()
         scope.launch { dao.clearAll() }
     }
 

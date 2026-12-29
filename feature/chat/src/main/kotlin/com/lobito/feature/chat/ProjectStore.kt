@@ -7,7 +7,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 object ProjectStore {
 
@@ -21,8 +20,19 @@ object ProjectStore {
         val createdAt: Long = System.currentTimeMillis()
     )
 
-    fun getAll(ctx: Context): List<Project> = runBlocking(Dispatchers.IO) {
-        dao(ctx).getAll().map { it.toProject() }
+    @Volatile private var cache: List<Project> = emptyList()
+    @Volatile private var loaded = false
+
+    fun getAll(ctx: Context): List<Project> {
+        refresh(ctx)
+        return cache
+    }
+
+    private fun refresh(ctx: Context) {
+        val app = ctx.applicationContext
+        scope.launch { runCatching {
+            cache = dao(app).getAll().map { it.toProject() }; loaded = true
+        } }
     }
 
     fun save(ctx: Context, name: String): Project? {
@@ -30,12 +40,14 @@ object ProjectStore {
         if (all.size >= 10) return null
         if (all.any { it.name.equals(name, ignoreCase = true) }) return null
         val project = Project(id = System.currentTimeMillis().toString(), name = name.trim())
-        scope.launch { dao(ctx).insert(project.toEntity()) }
+        cache = cache + project
+        scope.launch { dao(ctx).insert(project.toEntity()); refresh(ctx) }
         return project
     }
 
     fun delete(ctx: Context, id: String) {
-        scope.launch { dao(ctx).deleteById(id) }
+        cache = cache.filterNot { it.id == id }
+        scope.launch { dao(ctx).deleteById(id); refresh(ctx) }
     }
 
     fun incrementCount(ctx: Context, id: String) {

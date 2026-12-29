@@ -7,33 +7,41 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 object NewsFavoritesManager {
 
     private fun dao(ctx: Context) = LobitoDatabase.getDatabase(ctx).newsFavoriteDao()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    @Volatile private var cache: List<NewsArticle> = emptyList()
+
+    private fun refresh(ctx: Context) {
+        val app = ctx.applicationContext
+        scope.launch { runCatching { cache = dao(app).getAll().map { it.toArticle() } } }
+    }
+
     fun toggle(ctx: Context, article: NewsArticle) {
         if (isFavorite(ctx, article.url)) remove(ctx, article.url) else save(ctx, article)
     }
 
     fun save(ctx: Context, article: NewsArticle) {
-        scope.launch {
-            dao(ctx).insert(article.toEntity())
-        }
+        if (cache.none { it.url == article.url }) cache = cache + article.copy(isBookmarked = true)
+        scope.launch { dao(ctx).insert(article.toEntity()); refresh(ctx) }
     }
 
     fun remove(ctx: Context, url: String) {
-        scope.launch { dao(ctx).deleteByUrl(url) }
+        cache = cache.filterNot { it.url == url }
+        scope.launch { dao(ctx).deleteByUrl(url); refresh(ctx) }
     }
 
-    fun isFavorite(ctx: Context, url: String): Boolean = runBlocking(Dispatchers.IO) {
-        dao(ctx).isFavorite(url) > 0
+    fun isFavorite(ctx: Context, url: String): Boolean {
+        refresh(ctx)
+        return cache.any { it.url == url }
     }
 
-    fun getAll(ctx: Context): List<NewsArticle> = runBlocking(Dispatchers.IO) {
-        dao(ctx).getAll().map { it.toArticle() }
+    fun getAll(ctx: Context): List<NewsArticle> {
+        refresh(ctx)
+        return cache
     }
 
     private fun NewsArticle.toEntity() = NewsFavoriteEntity(

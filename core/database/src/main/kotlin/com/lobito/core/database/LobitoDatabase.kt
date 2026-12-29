@@ -58,8 +58,14 @@ abstract class LobitoDatabase : RoomDatabase() {
                     val plain = CryptoManager.decrypt(stored)
                     android.util.Base64.decode(plain, android.util.Base64.NO_WRAP)
                 } catch (e: Exception) {
-                    android.util.Log.e("LobitoDatabase", "Error descifrando passphrase: \${e.message}")
-                    generateAndStorePassphrase(prefs, keyAlias)
+                    // Puede ser passphrase legacy sin cifrar: intentar Base64 directo.
+                    // NUNCA generar una nueva aqui: dejaria la BD cifrada ilegible.
+                    android.util.Log.e("LobitoDatabase", "Descifrado fallo, probando legacy: ${e.message}")
+                    try {
+                        android.util.Base64.decode(stored, android.util.Base64.NO_WRAP)
+                    } catch (e2: Exception) {
+                        throw IllegalStateException("Passphrase de BD irrecuperable", e2)
+                    }
                 }
             }
             return generateAndStorePassphrase(prefs, keyAlias)
@@ -93,6 +99,7 @@ abstract class LobitoDatabase : RoomDatabase() {
                 "lobito_db"
             )
                 .openHelperFactory(factory)
+                .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
                 .fallbackToDestructiveMigration()
                 .build()
         }
