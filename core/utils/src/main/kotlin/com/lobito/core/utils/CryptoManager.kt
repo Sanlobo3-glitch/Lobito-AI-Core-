@@ -87,12 +87,10 @@ object CryptoManager {
         }
 
         // ── Verificar magic bytes ─────────────────────────────────
+        val decoded = runCatching { Base64.decode(cipherText, Base64.NO_WRAP) }.getOrNull()
+            ?: return cipherText // no es Base64: texto plano legado
+        if (!hasMagic(decoded)) return cipherText
         return try {
-            val decoded = Base64.decode(cipherText, Base64.NO_WRAP)
-            if (!hasMagic(decoded)) {
-                Log.w("CryptoManager", "Valor sin cifrar detectado")
-                return cipherText
-            }
             // Layout: [MAGIC(3)] + [IV(12)] + [CIPHERTEXT]
             val iv        = decoded.copyOfRange(MAGIC.size, MAGIC.size + IV_SIZE)
             val encrypted = decoded.copyOfRange(MAGIC.size + IV_SIZE, decoded.size)
