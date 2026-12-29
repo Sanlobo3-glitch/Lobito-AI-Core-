@@ -1,34 +1,62 @@
 package com.lobito.app
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
-import android.view.View
 import android.view.WindowManager
-import android.widget.*
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
-import com.lobito.app.vision.ImageAnalysisController
 import com.lobito.app.vision.VisionRequestBuilder
-import com.lobito.app.vision.VisionResponseRenderer
 import com.lobito.app.vision.VisionTTSController
 import com.lobito.core.database.LobitoTelemetryManager
 import com.lobito.core.ui.BaseActivity
 import com.lobito.core.utils.LocaleHelper
+import com.lobito.feature.web.LobitoOverlayManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
 
-    private lateinit var renderer:    VisionResponseRenderer
-    private lateinit var ttsCtrl:     VisionTTSController
-    private lateinit var reqBuilder:  VisionRequestBuilder
-    private lateinit var btnCtrl:     ImageAnalysisController
+    private lateinit var ttsCtrl: VisionTTSController
+    private lateinit var reqBuilder: VisionRequestBuilder
 
-    private var currentImageUri:   Uri?    = null
-    private var cleanTextResponse: String  = ""
+    private var currentImageUri: Uri? = null
+    private var cleanTextResponse: String = ""
+
+    private val responseState = mutableStateOf("")
+    private val islandVisible = mutableStateOf(false)
+    private val imageUriState = mutableStateOf<Uri?>(null)
 
     private val CURRENT_MODEL = "gemini-2.5-flash"
 
@@ -38,73 +66,196 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-
-        setContentView(R.layout.activity_image_analysis)
         supportActionBar?.hide()
-
-        val rootLayout   = findViewById<View>(android.R.id.content)
-        val responseText = findViewById<TextView>(R.id.lobito_analysis_text)
-        val inputUser    = findViewById<EditText>(R.id.input_user_query)
-        val actionIsland = findViewById<View>(R.id.action_island)
-        val telemetry    = LobitoTelemetryManager(this)
-
-        responseText.setTextIsSelectable(true)
-        responseText.isFocusable         = true
-        responseText.isFocusableInTouchMode = true
-
-        // ── Controllers ───────────────────────────────────
-        renderer = VisionResponseRenderer(this, rootLayout, responseText, inputUser, actionIsland)
-        renderer.applyTheme()
 
         ttsCtrl = VisionTTSController(this)
         ttsCtrl.init()
 
         reqBuilder = VisionRequestBuilder(
-            context   = this,
-            model     = CURRENT_MODEL,
-            telemetry = telemetry,
-            onResult  = { text ->
+            context = this,
+            model = CURRENT_MODEL,
+            telemetry = LobitoTelemetryManager(this),
+            onResult = { text ->
                 cleanTextResponse = text
-                runOnUiThread { renderer.showResult(text) }
-            },
-            onError   = { msg ->
                 runOnUiThread {
-                    renderer.showError(
-                        msg,
-                        getString(R.string.vision_error_prefix),
-                        getString(R.string.vision_error_retry)
+                    LobitoOverlayManager.hide(this)
+                    responseState.value = text
+                    islandVisible.value = true
+                }
+            },
+            onError = { msg ->
+                runOnUiThread {
+                    LobitoOverlayManager.hide(this)
+                    LobitoOverlayManager.showTimedMessage(
+                        this, getString(R.string.vision_error_retry)
                     )
+                    responseState.value =
+                        "${getString(R.string.vision_error_prefix)} $msg"
                 }
             }
         )
 
-        btnCtrl = ImageAnalysisController(
-            activity      = this,
-            inputUser     = inputUser,
-            ttsController = ttsCtrl,
-            getResponse   = { cleanTextResponse },
-            onSend        = { query -> processRequest(query) }
-        )
-        btnCtrl.setupButtons()
+        intent.getStringExtra("image_uri")?.let {
+            currentImageUri = Uri.parse(it)
+            imageUriState.value = currentImageUri
+        }
 
-        // ── Imagen inicial ────────────────────────────────
-        val imageUriString = intent.getStringExtra("image_uri")
-        if (imageUriString != null) {
-            currentImageUri = Uri.parse(imageUriString)
-            findViewById<ImageView>(R.id.image_taken_preview).setImageURI(currentImageUri)
+        setContent { AnalysisScreen() }
+
+        if (currentImageUri != null) {
             processRequest(getString(R.string.vision_default_query))
         }
     }
 
     private fun processRequest(query: String) {
         val userQuery = query.ifEmpty { getString(R.string.vision_default_query) }
-        renderer.showLoading(getString(R.string.vision_processing))
+        islandVisible.value = false
+        LobitoOverlayManager.startStreaming(this, getString(R.string.vision_processing))
         lifecycleScope.launch(Dispatchers.IO) {
             reqBuilder.process(userQuery, currentImageUri)
         }
+    }
+
+    @Composable
+    private fun AnalysisScreen() {
+        var input by remember { mutableStateOf("") }
+        val response by responseState
+        val showIsland by islandVisible
+        val uri by imageUriState
+
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+
+            if (uri != null) {
+                AndroidView(
+                    factory = { ctx ->
+                        ImageView(ctx).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+                    },
+                    update = { it.setImageURI(uri) },
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
+            Box(
+                Modifier.fillMaxSize()
+                    .background(Color(0x99000000))
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp)
+            ) {
+                SelectionContainer {
+                    Text(
+                        text = response.ifEmpty { "Lobito analizando..." },
+                        color = if (response.isEmpty()) Color(0xCCFFFFFF) else Color.White,
+                        fontSize = 16.sp,
+                        lineHeight = 19.sp,
+                        modifier = Modifier.padding(top = 100.dp, bottom = 150.dp)
+                    )
+                }
+            }
+
+            Image(
+                painter = painterResource(android.R.drawable.ic_menu_close_clear_cancel),
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(16.dp)
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(Color(0x66000000))
+                    .clickable { finish() }
+                    .padding(8.dp)
+            )
+
+            Column(
+                Modifier.align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .imePadding(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                if (showIsland) {
+                    Row(
+                        Modifier.padding(bottom = 12.dp)
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(Color(0xCC1A1A2E))
+                            .padding(6.dp)
+                    ) {
+                        IslandButton(R.drawable.ic_copy) {
+                            val cb = getSystemService(Context.CLIPBOARD_SERVICE)
+                                as ClipboardManager
+                            cb.setPrimaryClip(
+                                ClipData.newPlainText("Lobito AI", cleanTextResponse)
+                            )
+                            Toast.makeText(
+                                this@ImageAnalysisActivity,
+                                getString(R.string.vision_copied), Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                        IslandButton(android.R.drawable.ic_menu_share) {
+                            val i = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_TEXT, cleanTextResponse)
+                            }
+                            startActivity(
+                                Intent.createChooser(
+                                    i, getString(R.string.vision_share_title)
+                                )
+                            )
+                        }
+                        IslandButton(R.drawable.ic_volume_up) {
+                            ttsCtrl.speak(cleanTextResponse)
+                        }
+                    }
+                }
+
+                Row(
+                    Modifier.fillMaxWidth()
+                        .background(Color(0xCC1A1A2E))
+                        .padding(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextField(
+                        value = input,
+                        onValueChange = { input = it },
+                        placeholder = {
+                            Text("Escribe a Lobito...", color = Color(0xCCFFFFFF))
+                        },
+                        maxLines = 4,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                        keyboardActions = KeyboardActions(onSend = {
+                            processRequest(input)
+                        }),
+                        colors = TextFieldDefaults.colors(
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            focusedContainerColor = Color.Transparent,
+                            unfocusedContainerColor = Color.Transparent,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent
+                        ),
+                        modifier = Modifier.weight(1f)
+                    )
+                    Image(
+                        painter = painterResource(android.R.drawable.ic_menu_send),
+                        contentDescription = null,
+                        modifier = Modifier.size(48.dp)
+                            .clickable { processRequest(input) }
+                            .padding(10.dp)
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun IslandButton(iconRes: Int, onClick: () -> Unit) {
+        Image(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            modifier = Modifier.size(44.dp).clickable { onClick() }.padding(10.dp)
+        )
     }
 
     override fun onInit(status: Int) = ttsCtrl.onInit(status)
