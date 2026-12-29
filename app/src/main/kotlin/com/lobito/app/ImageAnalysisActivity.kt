@@ -1,4 +1,6 @@
 package com.lobito.app
+
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
 import android.content.ClipData
@@ -103,7 +105,9 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
             imageUriState.value = currentImageUri
         }
 
-        setContent { AnalysisScreen() }
+        setContent {
+            LobitoTheme(darkTheme = true) { AnalysisScreen()             }
+        }
 
         if (currentImageUri != null) {
             processRequest(getString(R.string.vision_default_query))

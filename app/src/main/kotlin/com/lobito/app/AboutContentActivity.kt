@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoTheme
+
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -349,6 +351,7 @@ Versión del Código Base: 2
         }
 
         setContent {
+            LobitoTheme(darkTheme = true) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -386,6 +389,7 @@ Versión del Código Base: 2
                     Text(body, color = Color(0xFFEEEEEE), fontSize = 16.sp, lineHeight = 21.sp)
                 }
             }
+                    }
         }
     }
 }

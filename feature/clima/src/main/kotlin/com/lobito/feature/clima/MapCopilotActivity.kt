@@ -1,5 +1,7 @@
 package com.lobito.feature.clima
 
+import com.lobito.core.ui.theme.LobitoTheme
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -68,7 +70,7 @@ class MapCopilotActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         initMap()
         initSpeechRecognizer()
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
+            LobitoTheme(darkTheme = true) {
                 MapCopilotScreen(
                     mapView = map, tel = telActual, lat = latActual, lon = lonActual,
                     estado = estado, prediccion = prediccion, pregunta = pregunta,

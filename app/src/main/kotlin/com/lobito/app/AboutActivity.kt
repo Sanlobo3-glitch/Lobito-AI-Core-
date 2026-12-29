@@ -1,4 +1,6 @@
 package com.lobito.app
+
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
 import android.content.Intent
@@ -27,10 +29,12 @@ class AboutActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+            LobitoTheme(darkTheme = true) {
             AboutScreen(
                 onBack = { finish() },
                 onOption = { enviarAlVisor(it) }
             )
+                    }
         }
     }
 

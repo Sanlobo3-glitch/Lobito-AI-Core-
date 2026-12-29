@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoTheme
+
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -46,6 +48,7 @@ class ResolvRActivity : ComponentActivity() {
         viewModel.loadCasesForSession(targetSessionId)
 
         setContent {
+            LobitoTheme(darkTheme = true) {
             val dbCases   by viewModel.casesState.collectAsState()
             val totalXP   by viewModel.totalXP.collectAsState()
             val levelInfo by viewModel.levelInfo.collectAsState()
@@ -76,6 +79,7 @@ class ResolvRActivity : ComponentActivity() {
                     }
                 }
             }
+                    }
         }
     }
 }

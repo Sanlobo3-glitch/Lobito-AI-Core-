@@ -1,4 +1,6 @@
 package com.lobito.app
+
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
@@ -38,6 +40,7 @@ class WallpaperGalleryActivity : BaseActivity() {
         )
 
         setContent {
+            LobitoTheme(darkTheme = true) {
             WallpaperGallery(wallpapers) { selectedRes ->
                 getSharedPreferences("lobito_prefs", Context.MODE_PRIVATE).edit()
                     .putString("fondo_pantalla", "custom")
@@ -51,6 +54,7 @@ class WallpaperGalleryActivity : BaseActivity() {
                 startActivity(intent)
                 finish()
             }
+                    }
         }
     }
 }

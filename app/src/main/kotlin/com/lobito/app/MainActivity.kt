@@ -1,4 +1,6 @@
 package com.lobito.app
+
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
@@ -140,7 +142,7 @@ class MainActivity : BaseActivity() {
         supportActionBar?.hide()
         initGPS(); initSensorsWithConsent(); actualizarFondoPantalla(); initSpeechRecognizer()
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) { MainScreen() }
+            LobitoTheme(darkTheme = true) { MainScreen() }
         }
         startLobitoMessages(); iniciarRotacionAutomatica()
     }

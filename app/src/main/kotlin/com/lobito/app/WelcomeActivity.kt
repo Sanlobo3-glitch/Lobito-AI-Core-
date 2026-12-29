@@ -1,4 +1,6 @@
 package com.lobito.app
+
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
@@ -102,7 +104,7 @@ class WelcomeActivity : BaseActivity() {
         supportActionBar?.hide()
         val complete = ProfileManager.isProfileComplete(this)
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme(primary = Purple)) {
+            LobitoTheme(darkTheme = true) {
                 WelcomeScreen(
                     isComplete = complete,
                     photoUri = selectedPhotoUri,
