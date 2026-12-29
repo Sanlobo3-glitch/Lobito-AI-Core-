@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.osmdroid.views.MapView
 
-private val Fondo = Color(0xFF0B1220)
-private val Panel = Color(0xFF111C30)
-private val Acento = Color(0xFF22D3EE)
-private val Texto = Color(0xFFE5EDF7)
+private val Fondo = LobitoColors.NavyDeep
+private val Panel = LobitoColors.NavyCard
+private val Acento = LobitoColors.CyanSoft
+private val Texto = LobitoColors.IceText
 private val Suave = LobitoColors.TextDim
 
 @Composable

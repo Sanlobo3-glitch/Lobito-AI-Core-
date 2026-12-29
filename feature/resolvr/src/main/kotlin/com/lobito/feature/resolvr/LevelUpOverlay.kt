@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
 private val LobitoGold = LobitoColors.GoldSoft
-private val LobitoBg   = Color(0xFF1A1A2E)
+private val LobitoBg   = LobitoColors.SurfaceNavy
 
 @Composable
 fun LevelUpOverlay(

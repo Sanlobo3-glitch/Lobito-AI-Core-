@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 private val SicpBg = LobitoColors.BlackPure
 private val SicpCyan = LobitoColors.CyanNeon
 private val SicpCard = LobitoColors.GithubDark
-private val SicpField = Color(0x1AFFFFFF)
+private val SicpField = LobitoColors.White10
 
 @Composable
 fun ClimaSettingsScreen(

@@ -52,7 +52,7 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF121212))
+            .background(LobitoColors.Gray121212)
             .padding(16.dp)
     ) {
         Box(
@@ -98,7 +98,7 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF1E1E1E))
+                .background(LobitoColors.Gray1E)
                 .padding(4.dp)
         ) {
             AboutOption("📋  Acuerdo de Usuario", Color.White, false) { onOption("AGREEMENT") }
@@ -107,7 +107,7 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
             HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
             AboutOption("📝  Descargo de Responsabilidad", Color.White, false) { onOption("DISCLAIMER") }
             HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
-            AboutOption("📅  Buscar Actualizaciones", Color(0xFF0D6EFD), true) { onOption("UPDATES") }
+            AboutOption("📅  Buscar Actualizaciones", LobitoColors.BlueBootstrap, true) { onOption("UPDATES") }
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.lobito.feature.chat
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
@@ -47,7 +49,7 @@ class GeminiChatAdapter : RecyclerView.Adapter<GeminiChatAdapter.VH>() {
                 h.tv.text = item.text
             }
             else -> {
-                h.tv.setBackgroundColor(0x00000000) // Transparente para la IA
+                h.tv.setBackgroundColor(0) // Transparente para la IA
                 h.tv.setTextColor(0xFFE0E0E0.toInt())
                 // Renderizamos con Markwon para soportar negritas, listas y tablas del ADN
                 markwon?.setMarkdown(h.tv, item.text)

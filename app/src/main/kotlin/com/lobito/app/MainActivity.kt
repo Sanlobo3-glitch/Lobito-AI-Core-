@@ -167,7 +167,7 @@ class MainActivity : BaseActivity() {
                 Text(greeting, color = ComposeColor.White, fontSize = 24.sp)
                 Spacer(Modifier.height(30.dp))
                 Text(bubbleText, color = LobitoColors.White80, fontSize = 18.sp, lineHeight = 22.sp,
-                    style = TextStyle(shadow = Shadow(ComposeColor(0x80000000),
+                    style = TextStyle(shadow = Shadow(LobitoColors.Black50,
                         androidx.compose.ui.geometry.Offset(1f, 1f), 2f)),
                     modifier = Modifier.alpha(alpha).clickable {
                         haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
@@ -191,18 +191,18 @@ class MainActivity : BaseActivity() {
                 .padding(horizontal = 20.dp).padding(bottom = 40.dp).height(60.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f).height(55.dp)
-                    .background(ComposeColor(0xE6FFFFFF), RoundedCornerShape(28.dp))
+                    .background(LobitoColors.White90, RoundedCornerShape(28.dp))
                     .padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         if (searchText.isEmpty()) Text(searchHint, color = LobitoColors.GrayMid, fontSize = 16.sp)
                         BasicTextField(searchText, { searchText = it }, singleLine = true,
-                            textStyle = TextStyle(color = ComposeColor(0xFF333333), fontSize = 16.sp),
+                            textStyle = TextStyle(color = LobitoColors.Gray333, fontSize = 16.sp),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             keyboardActions = KeyboardActions(onSearch = { performSearch(searchText) },
                                 onGo = { performSearch(searchText) }),
                             modifier = Modifier.fillMaxWidth())
                     }
-                    Icon(painterResource(R.drawable.ic_mic), null, tint = ComposeColor(0xFF444444),
+                    Icon(painterResource(R.drawable.ic_mic), null, tint = LobitoColors.Gray444,
                         modifier = Modifier.size(24.dp).clickable { startVoiceSearch() })
                 }
                 Spacer(Modifier.width(12.dp))

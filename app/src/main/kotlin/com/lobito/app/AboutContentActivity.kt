@@ -388,7 +388,7 @@ Versión del Código Base: 2
                         .verticalScroll(rememberScrollState())
                         .padding(16.dp)
                 ) {
-                    Text(body, color = Color(0xFFEEEEEE), fontSize = 16.sp, lineHeight = 21.sp)
+                    Text(body, color = LobitoColors.GrayEEE, fontSize = 16.sp, lineHeight = 21.sp)
                 }
             }
                     }

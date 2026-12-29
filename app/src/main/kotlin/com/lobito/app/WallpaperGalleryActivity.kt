@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
@@ -82,7 +84,7 @@ private fun WallpaperGallery(wallpapers: List<Int>, onSelected: (Int) -> Unit) {
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color(0xFF222222)),
+                        .background(LobitoColors.Gray222),
                     contentScale = ContentScale.Crop
                 )
             }

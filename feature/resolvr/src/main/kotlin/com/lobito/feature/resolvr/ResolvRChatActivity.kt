@@ -93,7 +93,7 @@ fun ResolvRChatScreen(viewModel: ResolvRChatViewModel, onBack: () -> Unit) {
         ) {
             items(messages) { msg ->
                 val alignment = if (msg.isUser) Alignment.End else Alignment.Start
-                val bgBubble = if (msg.isUser) LobitoColors.SurfaceCard else Color(0xFF222233)
+                val bgBubble = if (msg.isUser) LobitoColors.SurfaceCard else LobitoColors.Surface233
                 val textResponseColor = if (msg.isUser) Color.White else LobitoColors.GrayLight
                 val borderStroke = if (msg.isUser) lobitoGold.copy(alpha = 0.3f) else lobitoBorder
 

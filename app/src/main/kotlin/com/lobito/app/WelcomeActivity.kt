@@ -64,8 +64,8 @@ import com.lobito.core.utils.LocaleHelper
 import com.lobito.core.utils.ProfileManager
 import kotlinx.coroutines.delay
 
-private val Purple = ComposeColor(0xFFA070FF)
-private val LightPurple = ComposeColor(0xFFC8A0FF)
+private val Purple = LobitoColors.PurpleGlow
+private val LightPurple = LobitoColors.PurpleSoft
 
 class WelcomeActivity : BaseActivity() {
     private var selectedPhotoUri by mutableStateOf<Uri?>(null)
@@ -181,7 +181,7 @@ private fun LogoWithRing(size: Int, logoSize: Int, pulse: Boolean = false) {
 private fun WelcomeScreen(isComplete: Boolean, photoUri: Uri?, onPickPhoto: () -> Unit,
                           onSave: (String) -> Unit, onGoMain: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Brush.linearGradient(
-        listOf(ComposeColor(0xFF0F0C29), ComposeColor(0xFF302B63), ComposeColor(0xFF24243E))))) {
+        listOf(LobitoColors.GradientA, LobitoColors.GradientB, LobitoColors.GradientC)))) {
         AndroidView(factory = { ParticleBackgroundView(it) }, modifier = Modifier.fillMaxSize())
         if (isComplete) Splash(onGoMain) else Register(photoUri, onPickPhoto, onSave, onGoMain)
     }
@@ -247,15 +247,15 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                 val code = LocaleHelper.getLanguage(context)
                 val info = LocaleHelper.getSupportedLanguage(code)
                 Row(Modifier.fillMaxWidth().height(52.dp)
-                    .background(ComposeColor(0xFF1A1A1A), RoundedCornerShape(26.dp))
+                    .background(LobitoColors.Gray1A, RoundedCornerShape(26.dp))
                     .clickable { showLang = true }.padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(CoreR.string.settings_language), color = ComposeColor(0xFFAAAAAA),
+                    Text(stringResource(CoreR.string.settings_language), color = LobitoColors.GrayAAA,
                         fontSize = 14.sp, modifier = Modifier.weight(1f))
                     Text("${info?.flag ?: "🌐"} ${info?.nativeName ?: code}", color = Purple,
                         fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.width(8.dp))
-                    Icon(painterResource(R.drawable.ic_settings), null, tint = ComposeColor(0xFF555555),
+                    Icon(painterResource(R.drawable.ic_settings), null, tint = LobitoColors.Gray555,
                         modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.height(16.dp))
@@ -279,7 +279,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                     keyboardActions = KeyboardActions(onDone = { save() }),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = ComposeColor.White, unfocusedTextColor = ComposeColor.White,
-                        focusedBorderColor = Purple, unfocusedBorderColor = ComposeColor(0x33FFFFFF)),
+                        focusedBorderColor = Purple, unfocusedBorderColor = LobitoColors.White20),
                     modifier = Modifier.fillMaxWidth().offset(x = shakeOffset.value.dp))
             }
         }
@@ -334,7 +334,7 @@ private fun ApiKeyDialog(onSave: (String) -> Unit, onExit: () -> Unit) {
                 modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
             Text("¿No tienes una clave? Consíguela gratis aquí 🌐",
-                color = ComposeColor(0xFF1A73E8), textDecoration = TextDecoration.Underline,
+                color = LobitoColors.BlueGoogle, textDecoration = TextDecoration.Underline,
                 modifier = Modifier.clickable {
                     try { context.startActivity(Intent(Intent.ACTION_VIEW,
                         Uri.parse("https://aistudio.google.com/app/apikey?hl=es-419"))) }

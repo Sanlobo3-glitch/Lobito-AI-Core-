@@ -72,7 +72,7 @@ fun ClimaScreen(state: ClimaUiState, onSettings: () -> Unit, onMapa: () -> Unit)
         Fila2 { Celda("LAT", state.lat, Modifier.weight(1f)); Celda("LON", state.lon, Modifier.weight(1f)) }
         Fila2 {
             Celda("RIESGO", state.riesgo, Modifier.weight(1f), colorValor = when {
-                state.riesgo.contains("ALTO") -> Color(0xFFFF1744)
+                state.riesgo.contains("ALTO") -> LobitoColors.RedNeon
                 state.riesgo.contains("MEDIO") -> LobitoColors.YellowNeon
                 else -> Cyan
             })

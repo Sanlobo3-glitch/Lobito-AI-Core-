@@ -170,7 +170,7 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
                     .padding(16.dp)
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(Color(0x66000000))
+                    .background(LobitoColors.Black40)
                     .clickable { finish() }
                     .padding(8.dp)
             )
