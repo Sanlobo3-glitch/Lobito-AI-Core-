@@ -1,4 +1,5 @@
 package com.lobito.app
+import com.lobito.core.ui.R as CoreR
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -182,7 +183,7 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
                             .background(Color(0xCC1A1A2E))
                             .padding(6.dp)
                     ) {
-                        IslandButton(R.drawable.ic_copy) {
+                        IslandButton(CoreR.drawable.ic_copy) {
                             val cb = getSystemService(Context.CLIPBOARD_SERVICE)
                                 as ClipboardManager
                             cb.setPrimaryClip(
@@ -204,7 +205,7 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
                                 )
                             )
                         }
-                        IslandButton(R.drawable.ic_volume_up) {
+                        IslandButton(CoreR.drawable.ic_volume_up) {
                             ttsCtrl.speak(cleanTextResponse)
                         }
                     }

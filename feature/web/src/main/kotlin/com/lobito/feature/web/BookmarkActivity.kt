@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -154,7 +155,7 @@ class BookmarkActivity : AppCompatActivity() {
                             .load(faviconUrl)
                             .diskCacheStrategy(DiskCacheStrategy.ALL)
                             .circleCrop()
-                            .placeholder(R.drawable.ic_web)
+                            .placeholder(CoreR.drawable.ic_web)
                             .into(iv)
                     }
                 }

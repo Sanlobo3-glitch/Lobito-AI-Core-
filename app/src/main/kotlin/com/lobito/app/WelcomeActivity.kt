@@ -1,4 +1,5 @@
 package com.lobito.app
+import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
 import android.content.Intent
@@ -244,7 +245,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                     .background(ComposeColor(0xFF1A1A1A), RoundedCornerShape(26.dp))
                     .clickable { showLang = true }.padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.settings_language), color = ComposeColor(0xFFAAAAAA),
+                    Text(stringResource(CoreR.string.settings_language), color = ComposeColor(0xFFAAAAAA),
                         fontSize = 14.sp, modifier = Modifier.weight(1f))
                     Text("${info?.flag ?: "🌐"} ${info?.nativeName ?: code}", color = Purple,
                         fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -291,7 +292,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
         val langs = LocaleHelper.SUPPORTED_LANGUAGES
         val current = LocaleHelper.getLanguage(context)
         AlertDialog(onDismissRequest = { showLang = false },
-            title = { Text("🌍 ${stringResource(R.string.language_select_title)}") },
+            title = { Text("🌍 ${stringResource(CoreR.string.language_select_title)}") },
             text = { LazyColumn(Modifier.heightIn(max = 400.dp)) {
                 items(langs) { lang ->
                     Row(Modifier.fillMaxWidth().clickable {

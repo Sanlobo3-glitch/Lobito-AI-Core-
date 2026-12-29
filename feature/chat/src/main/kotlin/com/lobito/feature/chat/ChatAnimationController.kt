@@ -1,4 +1,5 @@
 package com.lobito.feature.chat
+import com.lobito.core.ui.R as CoreR
 
 import android.os.Handler
 import android.os.Looper
@@ -33,7 +34,7 @@ class ChatAnimationController(
 
     fun startLogoLife() {
         lobitoLogo.startAnimation(
-            AnimationUtils.loadAnimation(lobitoLogo.context, R.anim.shimmer_pulse)
+            AnimationUtils.loadAnimation(lobitoLogo.context, CoreR.anim.shimmer_pulse)
         )
     }
 
@@ -50,7 +51,7 @@ class ChatAnimationController(
     fun triggerMagicEffect() {
         magicAura.visibility = View.VISIBLE
         magicAura.startAnimation(
-            AnimationUtils.loadAnimation(magicAura.context, R.anim.magic_sparkle)
+            AnimationUtils.loadAnimation(magicAura.context, CoreR.anim.magic_sparkle)
         )
         Handler(Looper.getMainLooper()).postDelayed(
             { magicAura.visibility = View.INVISIBLE }, 5_000L

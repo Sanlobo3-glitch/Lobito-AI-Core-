@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import com.lobito.core.ui.BaseActivity
 
@@ -75,7 +76,7 @@ class TabManagerActivity : BaseActivity() {
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        findViewById<TextView>(R.id.toolbar_title).text = getString(R.string.tab_manager_title)
+        findViewById<TextView>(R.id.toolbar_title).text = getString(CoreR.string.tab_manager_title)
 
         tabCountTextView = findViewById(R.id.tab_count_label)
         healthBar = findViewById(R.id.progress_memory_health)
@@ -106,7 +107,7 @@ class TabManagerActivity : BaseActivity() {
         tabManagerViewModel.liveTabs.observe(this) { tabs ->
             val filteredTabs = tabs.filter { it.isIncognito == isIncognitoMode }
             val count = filteredTabs.size
-            tabCountTextView.text = "$count ${getString(R.string.tabs_count_label)}"
+            tabCountTextView.text = "$count ${getString(CoreR.string.tabs_count_label)}"
             updateMemoryHealth(count)
 
             val query = findViewById<EditText>(R.id.search_tabs_bar).text.toString().trim().lowercase()
@@ -122,8 +123,8 @@ class TabManagerActivity : BaseActivity() {
         val health = (100 - (tabCount - 1) * 3).coerceIn(5, 100)
         healthBar.progress = health
         healthPercentageText.text = "$health%"
-        val statusLabel = getString(R.string.memory_health_label)
-        val statusValue = if (health > 60) getString(R.string.health_optimal) else getString(R.string.health_critical)
+        val statusLabel = getString(CoreR.string.memory_health_label)
+        val statusValue = if (health > 60) getString(CoreR.string.health_optimal) else getString(CoreR.string.health_critical)
         healthStatusText.text = "$statusLabel: $statusValue"
     }
 

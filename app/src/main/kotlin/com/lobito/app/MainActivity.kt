@@ -1,4 +1,5 @@
 package com.lobito.app
+import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
 import android.content.Intent
@@ -82,7 +83,7 @@ class MainActivity : BaseActivity() {
     private var isGhostMode by mutableStateOf(false)
     private var clockMode by mutableStateOf(0)
     private var currentWallpaperIndex = 0
-    private var wallpaperRes by mutableStateOf(R.drawable.bg_bosque_lago)
+    private var wallpaperRes by mutableStateOf(CoreR.drawable.bg_bosque_lago)
     private var photoFile: File? = null
     private var speechRecognizer: SpeechRecognizer? = null
     private var isListening = false
@@ -116,8 +117,8 @@ class MainActivity : BaseActivity() {
             LobitoMessage("🕐 Tu historial de navegación, ordenado y listo.") { openHistory() }
         )
     }
-    private val wallpapers = intArrayOf(R.drawable.bg_bosque_profundo, R.drawable.bg_bosque_lobito,
-        R.drawable.bg_bosque_lago, R.drawable.search_bar_bg, R.drawable.welcome_gradient)
+    private val wallpapers = intArrayOf(CoreR.drawable.bg_bosque_profundo, CoreR.drawable.bg_bosque_lobito,
+        CoreR.drawable.bg_bosque_lago, R.drawable.search_bar_bg, CoreR.drawable.welcome_gradient)
 
     override fun attachBaseContext(newBase: Context) { super.attachBaseContext(LocaleHelper.onAttach(newBase)) }
 

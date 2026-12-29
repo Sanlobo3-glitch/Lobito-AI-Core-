@@ -1,4 +1,5 @@
 package com.lobito.feature.clima
+import com.lobito.core.ui.R as CoreR
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -50,7 +51,7 @@ fun ClimaScreen(state: ClimaUiState, onSettings: () -> Unit, onMapa: () -> Unit)
                 fontWeight = FontWeight.Bold, letterSpacing = 3.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.Center))
             IconButton(onClick = onSettings, modifier = Modifier.align(Alignment.CenterEnd)) {
-                Icon(painterResource(R.drawable.ic_bolt), "Configuración SICP",
+                Icon(painterResource(CoreR.drawable.ic_bolt), "Configuración SICP",
                     tint = Cyan, modifier = Modifier.size(24.dp))
             }
         }

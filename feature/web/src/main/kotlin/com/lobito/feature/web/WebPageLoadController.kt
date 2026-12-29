@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import android.graphics.Bitmap
 import android.util.Base64
@@ -37,7 +38,7 @@ class WebPageLoadController(
         if (!isSilentMode && url != null && url != homeUrl) {
             LobitoOverlayManager.startStreaming(
                 activity,
-                activity.getString(R.string.overlay_navigating_to,
+                activity.getString(CoreR.string.overlay_navigating_to,
                     android.net.Uri.parse(url).host ?: "")
             )
         }
@@ -126,7 +127,7 @@ class WebPageLoadController(
     private fun injectHomeData(view: WebView?) {
         activity.lifecycleScope.launch(Dispatchers.IO) {
             val firstName  = ProfileBridge.getUserFirstName(activity)
-                ?: activity.getString(R.string.user_default)
+                ?: activity.getString(CoreR.string.user_default)
             val userPhoto  = ProfileBridge.getUserPhoto(activity) ?: ""
             val topSites   = HistoryRepository(activity).getRecentHistory(8)
             val jsonSites  = "[" + topSites.joinToString(",") { item ->
@@ -135,10 +136,10 @@ class WebPageLoadController(
                     Base64.encodeToString(item.faviconBytes, Base64.NO_WRAP) else ""
                 """{"title":"$cleanTitle","url":"${item.url}","favicon":"$base64Favicon"}"""
             } + "]"
-            val welcomeLabel = activity.getString(R.string.home_welcome)
-            val deleteText   = activity.getString(R.string.home_delete_confirm)
+            val welcomeLabel = activity.getString(CoreR.string.home_welcome)
+            val deleteText   = activity.getString(CoreR.string.home_delete_confirm)
             withContext(Dispatchers.Main) {
-                addressBar.hint = activity.getString(R.string.address_bar_hint, firstName)
+                addressBar.hint = activity.getString(CoreR.string.address_bar_hint, firstName)
                 view?.evaluateJavascript(
                     "if(typeof setupHome==='function') setupHome(\"$firstName\",\"$userPhoto\",'$jsonSites',\"$welcomeLabel\",\"$deleteText\")",
                     null)
@@ -147,10 +148,10 @@ class WebPageLoadController(
     }
 
     private fun injectIncognitoStrings(view: WebView?) {
-        val title       = activity.getString(R.string.incognito_title)
-        val subtitle    = activity.getString(R.string.incognito_subtitle)
-        val btn         = activity.getString(R.string.incognito_btn)
-        val placeholder = activity.getString(R.string.incognito_placeholder)
+        val title       = activity.getString(CoreR.string.incognito_title)
+        val subtitle    = activity.getString(CoreR.string.incognito_subtitle)
+        val btn         = activity.getString(CoreR.string.incognito_btn)
+        val placeholder = activity.getString(CoreR.string.incognito_placeholder)
         view?.evaluateJavascript("""
             document.getElementById('incognito_title').innerText = '$title';
             document.getElementById('incognito_subtitle').innerText = '$subtitle';
@@ -160,9 +161,9 @@ class WebPageLoadController(
     }
 
     private fun injectErrorStrings(view: WebView?) {
-        val title = activity.getString(R.string.error_404_title)
-        val desc  = activity.getString(R.string.error_404_desc)
-        val btn   = activity.getString(R.string.error_404_retry)
+        val title = activity.getString(CoreR.string.error_404_title)
+        val desc  = activity.getString(CoreR.string.error_404_desc)
+        val btn   = activity.getString(CoreR.string.error_404_retry)
         view?.evaluateJavascript("""
             document.getElementById('error_title').innerText = '$title';
             document.getElementById('error_desc').innerText = '$desc';

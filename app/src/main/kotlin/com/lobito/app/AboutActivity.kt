@@ -1,4 +1,5 @@
 package com.lobito.app
+import com.lobito.core.ui.R as CoreR
 
 import android.content.Intent
 import android.os.Bundle
@@ -76,7 +77,7 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(
-                painter = painterResource(R.drawable.lobitoai_con_luna),
+                painter = painterResource(CoreR.drawable.lobitoai_con_luna),
                 contentDescription = "Lobito AI Icono Oficial con Luna",
                 modifier = Modifier.size(120.dp)
             )

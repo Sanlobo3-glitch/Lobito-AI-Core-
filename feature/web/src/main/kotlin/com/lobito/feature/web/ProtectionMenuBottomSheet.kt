@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -33,7 +34,7 @@ class ProtectionMenuBottomSheet(
         val shield = view.findViewById<ImageView>(R.id.img_protection_shield_animated)
 
         // Animación de pulso técnica
-        val pulseAnim = AnimationUtils.loadAnimation(requireContext(), R.anim.pulse)
+        val pulseAnim = AnimationUtils.loadAnimation(requireContext(), CoreR.anim.pulse)
         shield?.startAnimation(pulseAnim)
 
         // Sincronización de conteo real vs lista

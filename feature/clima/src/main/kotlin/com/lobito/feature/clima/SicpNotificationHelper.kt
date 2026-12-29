@@ -1,4 +1,5 @@
 package com.lobito.feature.clima
+import com.lobito.core.ui.R as CoreR
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -59,7 +60,7 @@ object SicpNotificationHelper {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         return NotificationCompat.Builder(context, CH_WATCHDOG)
-            .setSmallIcon(R.drawable.ic_bolt)
+            .setSmallIcon(CoreR.drawable.ic_bolt)
             .setContentTitle("SICP // LOBITO AI CORE")
             .setContentText("Centinela activo · $municipio")
             .setOngoing(true)
@@ -93,7 +94,7 @@ object SicpNotificationHelper {
         )
 
         val n = NotificationCompat.Builder(context, canal)
-            .setSmallIcon(R.drawable.ic_bolt)
+            .setSmallIcon(CoreR.drawable.ic_bolt)
             .setContentTitle("SICP: RIESGO $nivel")
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

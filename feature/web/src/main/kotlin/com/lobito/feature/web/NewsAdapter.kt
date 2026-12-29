@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
@@ -127,7 +128,7 @@ class NewsAdapter(
             .diskCacheStrategy(DiskCacheStrategy.ALL)
             .transition(DrawableTransitionOptions.withCrossFade(200))
             .centerCrop()
-            .placeholder(R.drawable.ic_web)
+            .placeholder(CoreR.drawable.ic_web)
             .into(h.image)
 
         loadFavicon(h.favicon, a, h.favicon.context)
@@ -150,10 +151,10 @@ class NewsAdapter(
     private fun loadFavicon(view: ImageView, a: NewsArticle, ctx: Context) {
         val faviconUrl = a.faviconResolved()
         Glide.with(ctx)
-            .load(if (faviconUrl.isNotBlank()) faviconUrl else R.drawable.ic_web)
+            .load(if (faviconUrl.isNotBlank()) faviconUrl else CoreR.drawable.ic_web)
             .diskCacheStrategy(DiskCacheStrategy.ALL)
             .circleCrop()
-            .placeholder(R.drawable.ic_web)
+            .placeholder(CoreR.drawable.ic_web)
             .into(view)
     }
 
@@ -172,7 +173,7 @@ class NewsAdapter(
     }
 
     private fun updateBookmarkIcon(view: ImageView, saved: Boolean) {
-        view.setImageResource(if (saved) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark_outline)
+        view.setImageResource(if (saved) CoreR.drawable.ic_bookmark_filled else CoreR.drawable.ic_bookmark_outline)
         view.setColorFilter(Color.parseColor(if (saved) "#A070FF" else "#888888"))
     }
 

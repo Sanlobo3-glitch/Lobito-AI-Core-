@@ -1,4 +1,5 @@
 package com.lobito.feature.chat
+import com.lobito.core.ui.R as CoreR
 
 import android.net.Uri
 import android.view.LayoutInflater
@@ -50,7 +51,7 @@ class SelectedFileAdapter(
             holder.imgSelected.visibility  = View.VISIBLE
             holder.containerDoc.visibility = View.GONE
             Glide.with(ctx).load(uri).centerCrop()
-                .placeholder(R.drawable.ic_attach_file).into(holder.imgSelected)
+                .placeholder(CoreR.drawable.ic_attach_file).into(holder.imgSelected)
         } else {
             holder.imgSelected.visibility  = View.GONE
             holder.containerDoc.visibility = View.VISIBLE

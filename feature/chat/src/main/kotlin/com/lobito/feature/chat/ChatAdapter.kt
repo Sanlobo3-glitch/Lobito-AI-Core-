@@ -1,4 +1,5 @@
 package com.lobito.feature.chat
+import com.lobito.core.ui.R as CoreR
 
 import android.app.Dialog
 import android.content.ClipData
@@ -94,7 +95,7 @@ class ChatAdapter(
                     and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             txtMsg.setTextColor(if (night) Color.parseColor("#F2F2F2") else Color.parseColor("#1C1C1E"))
 
-            botIcon.setImageResource(R.drawable.lobito_logo_final)
+            botIcon.setImageResource(CoreR.drawable.lobito_logo_final)
 
             val chartData = LobitoChartParser.parse(msg.text)
             if (chartData != null) {

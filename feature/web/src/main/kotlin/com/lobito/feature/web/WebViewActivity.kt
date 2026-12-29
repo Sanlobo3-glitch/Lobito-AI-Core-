@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import android.Manifest
 import android.app.PictureInPictureParams
@@ -171,7 +172,7 @@ class WebViewActivity : BaseActivity(), WebHandler {
                 if (url != null && url.contains("error_404.html") && lastFailedUrl != null) {
                     currentWebView?.loadUrl(lastFailedUrl!!)
                     LobitoOverlayManager.showTimedMessage(
-                        this@WebViewActivity, getString(R.string.protection_conn_restored)
+                        this@WebViewActivity, getString(CoreR.string.protection_conn_restored)
                     )
                 }
                 LobitoSensorManagerWeb.track(
@@ -277,8 +278,8 @@ class WebViewActivity : BaseActivity(), WebHandler {
 
     override fun onResume() {
         super.onResume()
-        val name = ProfileBridge.getUserFirstName(this) ?: getString(R.string.user_default)
-        addressBar.hint = getString(R.string.address_bar_hint, name)
+        val name = ProfileBridge.getUserFirstName(this) ?: getString(CoreR.string.user_default)
+        addressBar.hint = getString(CoreR.string.address_bar_hint, name)
         if (currentWebView?.url == LOBITO_HOME_URL) currentWebView?.reload()
         LobitoSensorManagerWeb.track(
             LobitoSensorManagerWeb.EventType.UI_INTERACTION, "lifecycle", "WebViewActivity_Resumed"
@@ -343,8 +344,8 @@ class WebViewActivity : BaseActivity(), WebHandler {
             setSelectAllOnFocus(true)
             setOnClickListener { openIntelligenceSearch() }
             setOnFocusChangeListener { _, hasFocus -> if (hasFocus) openIntelligenceSearch() }
-            hint = getString(R.string.address_bar_hint,
-                ProfileBridge.getUserFirstName(this@WebViewActivity) ?: getString(R.string.user_default))
+            hint = getString(CoreR.string.address_bar_hint,
+                ProfileBridge.getUserFirstName(this@WebViewActivity) ?: getString(CoreR.string.user_default))
         }
 
         addressBar.setOnEditorActionListener { _, actionId, event ->
@@ -623,12 +624,12 @@ class WebViewActivity : BaseActivity(), WebHandler {
             val repo = BookmarkRepository(this@WebViewActivity)
             if (repo.isBookmarked(url)) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@WebViewActivity, getString(R.string.bookmark_already_exists), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@WebViewActivity, getString(CoreR.string.bookmark_already_exists), Toast.LENGTH_SHORT).show()
                 }
             } else {
                 repo.addBookmark(url, title)
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@WebViewActivity, getString(R.string.bookmark_saved), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@WebViewActivity, getString(CoreR.string.bookmark_saved), Toast.LENGTH_SHORT).show()
                 }
                 LobitoSensorManagerWeb.track(LobitoSensorManagerWeb.EventType.UI_INTERACTION, "bookmark_added", url)
             }
@@ -644,7 +645,7 @@ class WebViewActivity : BaseActivity(), WebHandler {
         updateUrlBar(url ?: "")
         if (!isSilentMode && url != null && url != LOBITO_HOME_URL) {
             LobitoOverlayManager.startStreaming(
-                this, getString(R.string.overlay_navigating_to, Uri.parse(url).host ?: "")
+                this, getString(CoreR.string.overlay_navigating_to, Uri.parse(url).host ?: "")
             )
         }
         if (!isIncognito && url != null && !url.startsWith("file:///") && !url.contains("error_404.html")) {
@@ -724,7 +725,7 @@ class WebViewActivity : BaseActivity(), WebHandler {
             type = "*/*"
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
-        fileChooserLauncher.launch(Intent.createChooser(intent, getString(R.string.file_chooser_title)))
+        fileChooserLauncher.launch(Intent.createChooser(intent, getString(CoreR.string.file_chooser_title)))
     }
 
     override fun handleFullScreenEnter(view: View, callback: WebChromeClient.CustomViewCallback) {
@@ -773,7 +774,7 @@ class WebViewActivity : BaseActivity(), WebHandler {
         view.findViewById<LinearLayout>(R.id.btn_voice_call).setOnClickListener { openVoiceCall(); dialog.dismiss() }
         view.findViewById<LinearLayout>(R.id.btn_lai_analysis).setOnClickListener {
             dialog.dismiss()
-            LobitoOverlayManager.showTimedMessage(this, getString(R.string.ai_analyzing_page), 2000)
+            LobitoOverlayManager.showTimedMessage(this, getString(CoreR.string.ai_analyzing_page), 2000)
             currentWebView?.evaluateJavascript("(function(){ return document.body.innerText || ''; })();") { result ->
                 val pageText = result?.trim('"')?.replace("\\n", " ")?.take(4000) ?: ""
                 val content  = "Página: ${currentWebView?.title ?: ""}\nURL: ${currentWebView?.url ?: ""}\n\n$pageText"
@@ -793,7 +794,7 @@ class WebViewActivity : BaseActivity(), WebHandler {
             val isDesktop = userAgentString?.contains("Windows NT") == true
             userAgentString = if (isDesktop) null
                 else "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36"
-            item.title = if (isDesktop) getString(R.string.menu_desktop_mode) else getString(R.string.menu_mobile_mode)
+            item.title = if (isDesktop) getString(CoreR.string.menu_desktop_mode) else getString(CoreR.string.menu_mobile_mode)
             currentWebView?.reload()
         }
     }

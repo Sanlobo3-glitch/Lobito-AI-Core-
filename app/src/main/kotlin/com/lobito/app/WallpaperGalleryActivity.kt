@@ -1,4 +1,5 @@
 package com.lobito.app
+import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
 import android.content.Intent
@@ -29,11 +30,11 @@ class WallpaperGalleryActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
 
         val wallpapers = listOf(
-            R.drawable.bg_bosque_profundo,
-            R.drawable.bg_bosque_lobito,
-            R.drawable.bg_bosque_lago,
-            R.drawable.bg_bottom_sheet_dark,
-            R.drawable.welcome_gradient
+            CoreR.drawable.bg_bosque_profundo,
+            CoreR.drawable.bg_bosque_lobito,
+            CoreR.drawable.bg_bosque_lago,
+            CoreR.drawable.bg_bottom_sheet_dark,
+            CoreR.drawable.welcome_gradient
         )
 
         setContent {

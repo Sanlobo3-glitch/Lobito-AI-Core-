@@ -1,4 +1,5 @@
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
 
 import android.content.Context
 import android.content.Intent
@@ -110,9 +111,9 @@ class NewsActivity : AppCompatActivity() {
 
     private fun updateTabStyle(active: TextView, inactive: TextView) {
         active.setTextColor(Color.WHITE)
-        active.setBackgroundResource(R.drawable.chip_active)
+        active.setBackgroundResource(CoreR.drawable.chip_active)
         inactive.setTextColor(Color.parseColor("#888888"))
-        inactive.setBackgroundResource(R.drawable.chip_inactive)
+        inactive.setBackgroundResource(CoreR.drawable.chip_inactive)
     }
 
     private fun applyCurrentFilter() {
@@ -147,7 +148,7 @@ class NewsActivity : AppCompatActivity() {
                 textSize = 12f
                 setPadding(32, 14, 32, 14)
                 setTextColor(if (index == 0) Color.WHITE else Color.parseColor("#888888"))
-                setBackgroundResource(if (index == 0) R.drawable.chip_active else R.drawable.chip_inactive)
+                setBackgroundResource(if (index == 0) CoreR.drawable.chip_active else CoreR.drawable.chip_inactive)
                 val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
                 lp.setMargins(0, 0, 16, 0)
                 layoutParams = lp
@@ -161,10 +162,10 @@ class NewsActivity : AppCompatActivity() {
         for (i in 0 until filterContainer.childCount) {
             val chip = filterContainer.getChildAt(i) as? TextView ?: continue
             chip.setTextColor(Color.parseColor("#888888"))
-            chip.setBackgroundResource(R.drawable.chip_inactive)
+            chip.setBackgroundResource(CoreR.drawable.chip_inactive)
         }
         selectedChip.setTextColor(Color.WHITE)
-        selectedChip.setBackgroundResource(R.drawable.chip_active)
+        selectedChip.setBackgroundResource(CoreR.drawable.chip_active)
 
         currentCategoryFilter = if (category.startsWith("🌍")) "" else category.substringAfter(" ").trim()
 
