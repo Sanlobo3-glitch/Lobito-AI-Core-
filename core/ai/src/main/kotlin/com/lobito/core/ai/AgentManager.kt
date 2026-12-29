@@ -2,12 +2,12 @@ package com.lobito.core.ai
 
 import android.content.Context
 import android.util.Log
-import com.lobito.agents.SecurityAgent
+import com.lobito.agents.DeviceSecurityAgent
 import com.lobito.agents.SovereigntyAgent
 
 class AgentManager(private val context: Context) {
     private val TAG = "AgentManager"
-    private val security    = SecurityAgent(context)
+    private val security    = DeviceSecurityAgent(context)
     private val sovereignty = SovereigntyAgent(context)
 
     fun execute(decision: Decision) {
