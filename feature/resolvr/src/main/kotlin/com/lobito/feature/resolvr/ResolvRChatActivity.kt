@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 
 import android.os.Bundle
@@ -45,10 +47,10 @@ fun ResolvRChatScreen(viewModel: ResolvRChatViewModel, onBack: () -> Unit) {
     var inputText by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
 
-    val lobitoGold = Color(0xFFF5C842)
-    val lobitoBg = Color(0xFF0A0A0F)
-    val lobitoSurface = Color(0xFF12121A)
-    val lobitoBorder = Color(0xFF2A2A3A)
+    val lobitoGold = LobitoColors.GoldSoft
+    val lobitoBg = LobitoColors.BgBlack
+    val lobitoSurface = LobitoColors.BgDeep
+    val lobitoBorder = LobitoColors.SurfaceCard2
 
     LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) {
@@ -91,8 +93,8 @@ fun ResolvRChatScreen(viewModel: ResolvRChatViewModel, onBack: () -> Unit) {
         ) {
             items(messages) { msg ->
                 val alignment = if (msg.isUser) Alignment.End else Alignment.Start
-                val bgBubble = if (msg.isUser) Color(0xFF1A1A26) else Color(0xFF222233)
-                val textResponseColor = if (msg.isUser) Color.White else Color(0xFFE0E0E0)
+                val bgBubble = if (msg.isUser) LobitoColors.SurfaceCard else Color(0xFF222233)
+                val textResponseColor = if (msg.isUser) Color.White else LobitoColors.GrayLight
                 val borderStroke = if (msg.isUser) lobitoGold.copy(alpha = 0.3f) else lobitoBorder
 
                 Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = alignment) {
@@ -121,7 +123,7 @@ fun ResolvRChatScreen(viewModel: ResolvRChatViewModel, onBack: () -> Unit) {
                     ) {
                         CircularProgressIndicator(color = lobitoGold, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Lobito analizando el riesgo...", color = Color(0xFF6B6B8A), fontSize = 12.sp)
+                        Text("Lobito analizando el riesgo...", color = LobitoColors.TextMuted, fontSize = 12.sp)
                     }
                 }
             }
@@ -144,11 +146,11 @@ fun ResolvRChatScreen(viewModel: ResolvRChatViewModel, onBack: () -> Unit) {
                 TextField(
                     value = inputText,
                     onValueChange = { inputText = it },
-                    placeholder = { Text("Escribe tu conflicto aquí...", color = Color(0xFF6B6B8A), fontSize = 13.sp) },
+                    placeholder = { Text("Escribe tu conflicto aquí...", color = LobitoColors.TextMuted, fontSize = 13.sp) },
                     modifier = Modifier.weight(1f),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF1A1A26),
-                        unfocusedContainerColor = Color(0xFF1A1A26),
+                        focusedContainerColor = LobitoColors.SurfaceCard,
+                        unfocusedContainerColor = LobitoColors.SurfaceCard,
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
                         focusedIndicatorColor = Color.Transparent,

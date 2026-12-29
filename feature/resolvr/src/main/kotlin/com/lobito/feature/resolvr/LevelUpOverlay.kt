@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -18,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-private val LobitoGold = Color(0xFFF5C842)
+private val LobitoGold = LobitoColors.GoldSoft
 private val LobitoBg   = Color(0xFF1A1A2E)
 
 @Composable
@@ -44,7 +46,7 @@ fun LevelUpOverlay(
     Box(
         modifier           = Modifier
             .fillMaxSize()
-            .background(Color(0x99000000))
+            .background(LobitoColors.Black60)
             .clickable { onDismiss() },
         contentAlignment   = Alignment.Center
     ) {
@@ -102,7 +104,7 @@ fun LevelUpOverlay(
                 ) {
                     Text(
                         text          = "CONTINUAR",
-                        color         = Color(0xFF0A0A0F),
+                        color         = LobitoColors.BgBlack,
                         fontWeight    = FontWeight.Black,
                         letterSpacing = 1.sp
                     )

@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
@@ -88,7 +90,7 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
             Spacer(Modifier.height(16.dp))
             Text("Lobito AI Core", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
-            Text("Versión Semicolumnar 2.0.1", color = Color(0xFF888888), fontSize = 14.sp)
+            Text("Versión Semicolumnar 2.0.1", color = LobitoColors.GrayMid, fontSize = 14.sp)
         }
 
         Spacer(Modifier.height(40.dp))
@@ -100,11 +102,11 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
                 .padding(4.dp)
         ) {
             AboutOption("📋  Acuerdo de Usuario", Color.White, false) { onOption("AGREEMENT") }
-            HorizontalDivider(color = Color(0xFF2D2D2D), thickness = 1.dp)
+            HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
             AboutOption("👤  Política de Privacidad", Color.White, false) { onOption("PRIVACY") }
-            HorizontalDivider(color = Color(0xFF2D2D2D), thickness = 1.dp)
+            HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
             AboutOption("📝  Descargo de Responsabilidad", Color.White, false) { onOption("DISCLAIMER") }
-            HorizontalDivider(color = Color(0xFF2D2D2D), thickness = 1.dp)
+            HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
             AboutOption("📅  Buscar Actualizaciones", Color(0xFF0D6EFD), true) { onOption("UPDATES") }
         }
     }

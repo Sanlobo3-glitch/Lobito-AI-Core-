@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
@@ -164,7 +166,7 @@ class MainActivity : BaseActivity() {
                     modifier = Modifier.clickable { clockMode = (clockMode + 1) % 3 })
                 Text(greeting, color = ComposeColor.White, fontSize = 24.sp)
                 Spacer(Modifier.height(30.dp))
-                Text(bubbleText, color = ComposeColor(0xCCFFFFFF), fontSize = 18.sp, lineHeight = 22.sp,
+                Text(bubbleText, color = LobitoColors.White80, fontSize = 18.sp, lineHeight = 22.sp,
                     style = TextStyle(shadow = Shadow(ComposeColor(0x80000000),
                         androidx.compose.ui.geometry.Offset(1f, 1f), 2f)),
                     modifier = Modifier.alpha(alpha).clickable {
@@ -192,7 +194,7 @@ class MainActivity : BaseActivity() {
                     .background(ComposeColor(0xE6FFFFFF), RoundedCornerShape(28.dp))
                     .padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
-                        if (searchText.isEmpty()) Text(searchHint, color = ComposeColor(0xFF888888), fontSize = 16.sp)
+                        if (searchText.isEmpty()) Text(searchHint, color = LobitoColors.GrayMid, fontSize = 16.sp)
                         BasicTextField(searchText, { searchText = it }, singleLine = true,
                             textStyle = TextStyle(color = ComposeColor(0xFF333333), fontSize = 16.sp),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -222,7 +224,7 @@ class MainActivity : BaseActivity() {
     @Composable
     private fun IslandButton(iconRes: Int, onClick: () -> Unit) {
         Box(Modifier.size(65.dp).shadow(8.dp, CircleShape)
-            .background(ComposeColor(0x99000000), CircleShape).clickable { onClick() },
+            .background(LobitoColors.Black60, CircleShape).clickable { onClick() },
             contentAlignment = Alignment.Center) {
             Icon(painterResource(iconRes), null, tint = ComposeColor.White, modifier = Modifier.size(30.dp))
         }

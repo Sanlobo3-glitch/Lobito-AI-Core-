@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
@@ -196,7 +198,7 @@ private fun Splash(onGoMain: () -> Unit) {
             fontWeight = FontWeight.Light, letterSpacing = 4.5.sp) }
         FadeUp(1100) { Text("Rápido · Intuitivo · Tuyo", color = LightPurple, fontSize = 15.sp, letterSpacing = 3.sp) }
         Spacer(Modifier.weight(1f))
-        Typewriter(stringResource(R.string.sync_message), 2200, ComposeColor(0x88FFFFFF), blinkAfter = true)
+        Typewriter(stringResource(R.string.sync_message), 2200, LobitoColors.White53, blinkAfter = true)
         Spacer(Modifier.height(72.dp))
     }
 }
@@ -238,7 +240,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
         FadeUp(500) { Text("Bienvenido al bosque", color = ComposeColor.White, fontSize = 28.sp,
             fontWeight = FontWeight.Light, letterSpacing = 2.2.sp) }
         Spacer(Modifier.height(8.dp))
-        Typewriter(stringResource(R.string.adventure_start), 900, ComposeColor(0x88FFFFFF))
+        Typewriter(stringResource(R.string.adventure_start), 900, LobitoColors.White53)
         Spacer(Modifier.height(32.dp))
         FadeUp(2000) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -265,11 +267,11 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                         update = { it.setImageURI(photoUri) }, modifier = Modifier.fillMaxSize())
                 }
                 Spacer(Modifier.height(6.dp))
-                Text(photoHint, color = ComposeColor(0x55FFFFFF), fontSize = 12.sp)
+                Text(photoHint, color = LobitoColors.White33, fontSize = 12.sp)
                 Spacer(Modifier.height(28.dp))
                 OutlinedTextField(
                     value = name, onValueChange = { name = it; error = null },
-                    placeholder = { Text("¿Cómo te llamas, Alfa?", color = ComposeColor(0x55FFFFFF)) },
+                    placeholder = { Text("¿Cómo te llamas, Alfa?", color = LobitoColors.White33) },
                     isError = error != null,
                     supportingText = error?.let { { Text(it) } },
                     singleLine = true, shape = RoundedCornerShape(28.dp),

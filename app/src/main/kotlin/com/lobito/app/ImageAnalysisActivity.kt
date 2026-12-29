@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.ui.R as CoreR
 
@@ -144,14 +146,14 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
 
             Box(
                 Modifier.fillMaxSize()
-                    .background(Color(0x99000000))
+                    .background(LobitoColors.Black60)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
             ) {
                 SelectionContainer {
                     Text(
                         text = response.ifEmpty { "Lobito analizando..." },
-                        color = if (response.isEmpty()) Color(0xCCFFFFFF) else Color.White,
+                        color = if (response.isEmpty()) LobitoColors.White80 else Color.White,
                         fontSize = 16.sp,
                         lineHeight = 19.sp,
                         modifier = Modifier.padding(top = 100.dp, bottom = 150.dp)
@@ -184,7 +186,7 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
                     Row(
                         Modifier.padding(bottom = 12.dp)
                             .clip(RoundedCornerShape(24.dp))
-                            .background(Color(0xCC1A1A2E))
+                            .background(LobitoColors.SurfaceCard80)
                             .padding(6.dp)
                     ) {
                         IslandButton(CoreR.drawable.ic_copy) {
@@ -217,7 +219,7 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
 
                 Row(
                     Modifier.fillMaxWidth()
-                        .background(Color(0xCC1A1A2E))
+                        .background(LobitoColors.SurfaceCard80)
                         .padding(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -225,7 +227,7 @@ class ImageAnalysisActivity : BaseActivity(), TextToSpeech.OnInitListener {
                         value = input,
                         onValueChange = { input = it },
                         placeholder = {
-                            Text("Escribe a Lobito...", color = Color(0xCCFFFFFF))
+                            Text("Escribe a Lobito...", color = LobitoColors.White80)
                         },
                         maxLines = 4,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),

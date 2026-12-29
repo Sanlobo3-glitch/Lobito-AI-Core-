@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -14,8 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val LobitoGold   = Color(0xFFF5C842)
-private val LobitoBorder = Color(0xFF2A2A3A)
+private val LobitoGold   = LobitoColors.GoldSoft
+private val LobitoBorder = LobitoColors.SurfaceCard2
 
 @Composable
 fun ResolvRHeader(
@@ -38,7 +40,7 @@ fun ResolvRHeader(
             Column {
                 Text(
                     text       = "OPERADOR CORE",
-                    color      = Color(0xFF6B6B8A),
+                    color      = LobitoColors.TextMuted,
                     fontSize   = 11.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -78,8 +80,8 @@ fun ResolvRHeader(
             modifier              = Modifier.fillMaxWidth().padding(top = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = "$totalXP XP Totales", color = Color(0xFF6B6B8A), fontSize = 11.sp)
-            Text(text = "${500 - progressInLevel} XP para LVL ${currentLevel + 1}", color = Color(0xFF6B6B8A), fontSize = 11.sp)
+            Text(text = "$totalXP XP Totales", color = LobitoColors.TextMuted, fontSize = 11.sp)
+            Text(text = "${500 - progressInLevel} XP para LVL ${currentLevel + 1}", color = LobitoColors.TextMuted, fontSize = 11.sp)
         }
     }
 }

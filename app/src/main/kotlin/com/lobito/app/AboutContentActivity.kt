@@ -1,5 +1,7 @@
 package com.lobito.app
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import com.lobito.core.ui.theme.LobitoTheme
 
 import android.os.Bundle
@@ -382,7 +384,7 @@ Versión del Código Base: 2
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color(0xFF111111))
+                        .background(LobitoColors.BlackSoft)
                         .verticalScroll(rememberScrollState())
                         .padding(16.dp)
                 ) {

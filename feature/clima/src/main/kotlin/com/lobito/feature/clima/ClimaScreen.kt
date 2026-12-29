@@ -1,4 +1,6 @@
 package com.lobito.feature.clima
+
+import com.lobito.core.ui.theme.LobitoColors
 import com.lobito.core.ui.R as CoreR
 
 import androidx.compose.animation.core.*
@@ -31,11 +33,11 @@ data class ClimaUiState(
     val elevacion: String = "⟳ consultando..."
 )
 
-private val Bg = Color(0xFF050505)
-private val Cyan = Color(0xFF00E5FF)
-private val Card = Color(0xFF111111)
-private val Card2 = Color(0xFF0D1117)
-private val Blanco80 = Color(0xCCFFFFFF)
+private val Bg = LobitoColors.BlackPure
+private val Cyan = LobitoColors.CyanNeon
+private val Card = LobitoColors.BlackSoft
+private val Card2 = LobitoColors.GithubDark
+private val Blanco80 = LobitoColors.White80
 
 @Composable
 fun ClimaScreen(state: ClimaUiState, onSettings: () -> Unit, onMapa: () -> Unit) {
@@ -71,7 +73,7 @@ fun ClimaScreen(state: ClimaUiState, onSettings: () -> Unit, onMapa: () -> Unit)
         Fila2 {
             Celda("RIESGO", state.riesgo, Modifier.weight(1f), colorValor = when {
                 state.riesgo.contains("ALTO") -> Color(0xFFFF1744)
-                state.riesgo.contains("MEDIO") -> Color(0xFFFFEA00)
+                state.riesgo.contains("MEDIO") -> LobitoColors.YellowNeon
                 else -> Cyan
             })
             Celda("HUMEDAD", state.hum, Modifier.weight(1f))

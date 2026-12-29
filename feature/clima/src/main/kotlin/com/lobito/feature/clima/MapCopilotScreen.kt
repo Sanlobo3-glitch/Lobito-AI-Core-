@@ -1,5 +1,7 @@
 package com.lobito.feature.clima
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -21,7 +23,7 @@ private val Fondo = Color(0xFF0B1220)
 private val Panel = Color(0xFF111C30)
 private val Acento = Color(0xFF22D3EE)
 private val Texto = Color(0xFFE5EDF7)
-private val Suave = Color(0xFF94A3B8)
+private val Suave = LobitoColors.TextDim
 
 @Composable
 fun MapCopilotScreen(

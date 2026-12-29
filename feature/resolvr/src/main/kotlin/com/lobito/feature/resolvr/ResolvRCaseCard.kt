@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,8 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lobito.core.database.CaseEntity
 
-private val LobitoBorder = Color(0xFF2A2A3A)
-private val LobitoGold   = Color(0xFFF5C842)
+private val LobitoBorder = LobitoColors.SurfaceCard2
+private val LobitoGold   = LobitoColors.GoldSoft
 
 @Composable
 fun ResolvRCaseCard(
@@ -26,10 +28,10 @@ fun ResolvRCaseCard(
     onClick: () -> Unit
 ) {
     val severityColor = when (case.riskLevel) {
-        "Crítico" -> Color(0xFFFF4757)
-        "Alto"    -> Color(0xFFFF6B6B)
-        "Medio"   -> Color(0xFFF5C842)
-        else      -> Color(0xFF2ED573)
+        "Crítico" -> LobitoColors.RedAlert
+        "Alto"    -> LobitoColors.RedSoft
+        "Medio"   -> LobitoColors.GoldSoft
+        else      -> LobitoColors.GreenSoft
     }
     val severityIcon = when (case.riskLevel) {
         "Crítico" -> "🚨"
@@ -44,7 +46,7 @@ fun ResolvRCaseCard(
             .padding(vertical = 6.dp)
             .clickable { onClick() },
         shape  = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A1A26)),
+        colors = CardDefaults.cardColors(containerColor = LobitoColors.SurfaceCard),
         border = BorderStroke(1.dp, LobitoBorder)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -106,7 +108,7 @@ fun ResolvRCaseCard(
                                 fontWeight = FontWeight.Bold
                             )
                         }
-                        Text(text = "⏱ Sincronizado", color = Color(0xFF6B6B8A), fontSize = 11.sp)
+                        Text(text = "⏱ Sincronizado", color = LobitoColors.TextMuted, fontSize = 11.sp)
                     }
                 }
             }
@@ -124,7 +126,7 @@ fun ResolvRCaseCard(
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = "Análisis completo listo", color = Color(0xFF6B6B8A), fontSize = 11.sp)
+                Text(text = "Análisis completo listo", color = LobitoColors.TextMuted, fontSize = 11.sp)
                 Text(text = "+250 XP", color = LobitoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }

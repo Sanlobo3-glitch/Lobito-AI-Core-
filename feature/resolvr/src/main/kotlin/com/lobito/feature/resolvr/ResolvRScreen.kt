@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,9 +19,9 @@ import androidx.compose.ui.unit.sp
 import com.lobito.core.database.CaseEntity
 import com.lobito.core.utils.ProfileManager
 
-private val LobitoGold    = Color(0xFFF5C842)
-private val LobitoBg      = Color(0xFF0A0A0F)
-private val LobitoSurface = Color(0xFF12121A)
+private val LobitoGold    = LobitoColors.GoldSoft
+private val LobitoBg      = LobitoColors.BgBlack
+private val LobitoSurface = LobitoColors.BgDeep
 
 @Composable
 fun ResolvRScreen(
@@ -78,7 +80,7 @@ fun ResolvRScreen(
                         verticalAlignment     = Alignment.CenterVertically
                     ) {
                         Text(text = "Casos de Resolución", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text(text = "ID: lobito_progress_active", color = Color(0xFF6B6B8A), fontSize = 11.sp)
+                        Text(text = "ID: lobito_progress_active", color = LobitoColors.TextMuted, fontSize = 11.sp)
                     }
                 }
 

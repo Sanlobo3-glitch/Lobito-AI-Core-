@@ -1,4 +1,6 @@
 package com.lobito.feature.clima
+
+import com.lobito.core.ui.theme.LobitoColors
 import com.lobito.core.ui.R as CoreR
 
 import androidx.compose.foundation.background
@@ -18,9 +20,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val SicpBg = Color(0xFF050505)
-private val SicpCyan = Color(0xFF00E5FF)
-private val SicpCard = Color(0xFF0D1117)
+private val SicpBg = LobitoColors.BlackPure
+private val SicpCyan = LobitoColors.CyanNeon
+private val SicpCard = LobitoColors.GithubDark
 private val SicpField = Color(0x1AFFFFFF)
 
 @Composable

@@ -1,5 +1,7 @@
 package com.lobito.feature.resolvr
 
+import com.lobito.core.ui.theme.LobitoColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lobito.core.database.CaseEntity
 
-private val LobitoGold = Color(0xFFF5C842)
+private val LobitoGold = LobitoColors.GoldSoft
 
 @Composable
 fun ResolvRCaseDialog(
@@ -23,15 +25,15 @@ fun ResolvRCaseDialog(
     onDelete: (Long) -> Unit
 ) {
     val severityColor = when (case.riskLevel) {
-        "Crítico" -> Color(0xFFFF4757)
-        "Alto"    -> Color(0xFFFF6B6B)
-        "Medio"   -> Color(0xFFF5C842)
-        else      -> Color(0xFF2ED573)
+        "Crítico" -> LobitoColors.RedAlert
+        "Alto"    -> LobitoColors.RedSoft
+        "Medio"   -> LobitoColors.GoldSoft
+        else      -> LobitoColors.GreenSoft
     }
 
     AlertDialog(
         onDismissRequest  = onDismiss,
-        containerColor    = Color(0xFF12121A),
+        containerColor    = LobitoColors.BgDeep,
         textContentColor  = Color.White,
         titleContentColor = Color.White,
         shape             = RoundedCornerShape(16.dp),
@@ -46,7 +48,7 @@ fun ResolvRCaseDialog(
             ) {
                 item {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = "Nivel de Riesgo: ", color = Color(0xFF6B6B8A), fontSize = 13.sp)
+                        Text(text = "Nivel de Riesgo: ", color = LobitoColors.TextMuted, fontSize = 13.sp)
                         Surface(
                             color = severityColor.copy(alpha = 0.15f),
                             shape = RoundedCornerShape(4.dp)
@@ -74,7 +76,7 @@ fun ResolvRCaseDialog(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF1A1A26), RoundedCornerShape(8.dp))
+                                .background(LobitoColors.SurfaceCard, RoundedCornerShape(8.dp))
                                 .padding(10.dp)
                         ) {
                             Text(text = case.diagnosis, color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
@@ -86,7 +88,7 @@ fun ResolvRCaseDialog(
                     Column {
                         Text(
                             text       = "PLAN DE ACCIÓN RECOMENDADO",
-                            color      = Color(0xFF2ED573),
+                            color      = LobitoColors.GreenSoft,
                             fontSize   = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -94,12 +96,12 @@ fun ResolvRCaseDialog(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF1A1A26), RoundedCornerShape(8.dp))
+                                .background(LobitoColors.SurfaceCard, RoundedCornerShape(8.dp))
                                 .padding(10.dp)
                         ) {
                             Text(
                                 text       = case.recommendation,
-                                color      = Color(0xFFE0E0E0),
+                                color      = LobitoColors.GrayLight,
                                 fontSize   = 13.sp,
                                 lineHeight = 18.sp
                             )
@@ -115,7 +117,7 @@ fun ResolvRCaseDialog(
         },
         dismissButton = {
             TextButton(onClick = { onDelete(case.id); onDismiss() }) {
-                Text(text = "ELIMINAR CASO", color = Color(0xFFFF4757))
+                Text(text = "ELIMINAR CASO", color = LobitoColors.RedAlert)
             }
         }
     )
