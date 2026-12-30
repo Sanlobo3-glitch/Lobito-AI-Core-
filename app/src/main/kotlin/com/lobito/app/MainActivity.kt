@@ -104,7 +104,7 @@ class MainActivity : BaseActivity() {
 
     private data class LobitoMessage(val messageText: String, val action: () -> Unit)
     private val lobitoMessages: List<LobitoMessage> by lazy {
-        val name = ProfileManager.getUserFirstName(this) ?: "Richard"
+        val name = ProfileManager.getUserFirstName(this)
         listOf(
             LobitoMessage("Soy Lobito AI, más que un asistente, soy tu compañero.") { openChat() },
             LobitoMessage("¡Hola $name! ¿En qué puedo ayudarte hoy?") { openChat() },
@@ -246,6 +246,7 @@ class MainActivity : BaseActivity() {
             override fun onLocationChanged(location: android.location.Location) {
                 lastLat = location.latitude; lastLon = location.longitude
             }
+            @Deprecated("Deprecated in Java")
             override fun onStatusChanged(p0: String?, p1: Int, p2: Bundle?) {}
             override fun onProviderEnabled(p0: String) {}
             override fun onProviderDisabled(p0: String) {}
@@ -343,7 +344,7 @@ class MainActivity : BaseActivity() {
         searchText = ""
     }
     private fun loadMiniProfile() {
-        val firstName = ProfileManager.getUserFirstName(this) ?: "Richard"
+        val firstName = ProfileManager.getUserFirstName(this)
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         greeting = when (hour) {
             in 5..11 -> "Buen día, $firstName"
