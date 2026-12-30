@@ -6,7 +6,7 @@ import android.speech.*
 import android.speech.tts.TextToSpeech
 import java.util.Locale
 class ChatVoiceController(private val activity:Activity,private val onText:(String)->Unit,private val onListening:(Boolean)->Unit):TextToSpeech.OnInitListener{
- private var tts:TextToSpeech?=null;private var rec:SpeechRecognizer?=null;private var listening=false
+ var tts:TextToSpeech?=null;private var rec:SpeechRecognizer?=null;private var listening=false
  fun init(){tts=TextToSpeech(activity,this)}
  override fun onInit(s:Int){if(s==TextToSpeech.SUCCESS)tts?.setLanguage(Locale.getDefault())}
  fun speak(t:String){tts?.speak(t,TextToSpeech.QUEUE_FLUSH,null,null)}

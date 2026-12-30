@@ -47,9 +47,9 @@ class CognitivePipeline(
         ))
 
         // 3. Ruta agente vs. directa
-        val useAgent = complexity > 0.78f || intent in listOf(
+        val useAgent = fileParts.isEmpty() && (complexity > 0.78f || intent in listOf(
             IntentType.CODE, IntentType.ANALYZE, IntentType.CLIMATE
-        )
+        ))
 
         if (useAgent) {
             Log.d(TAG, "Ruta agente — complejidad=$complexity intent=$intent")

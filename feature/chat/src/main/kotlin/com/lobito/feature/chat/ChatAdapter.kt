@@ -63,7 +63,7 @@ import io.noties.markwon.Markwon
 
 class ChatAdapter(
     private val markwon: Markwon,
-    private val tts: TextToSpeech?,
+    var tts: TextToSpeech?,
     private var userProfileUri: String?,
     private val onRetry: () -> Unit,
     private val onLongClick: (ChatMessage, Int) -> Unit
@@ -88,7 +88,7 @@ class ChatAdapter(
         }
         val holder = Holder(compose)
         compose.setContent {
-            LobitoTheme {
+            LobitoTheme(darkTheme=true) {
                 val msg = holder.msg ?: return@LobitoTheme
                 if (viewType == 1) UserItem(msg, perfilState.value) { onLongClick(msg, holder.bindingAdapterPosition) }
                 else BotItem(msg, markwon, tts)

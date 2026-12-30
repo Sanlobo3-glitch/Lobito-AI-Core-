@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
@@ -25,7 +26,7 @@ import com.lobito.core.utils.ProfileManager
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 val Purple=Color(0xFFA070FF);val Orange=Color(0xFFFF6D00);val Bg=Color(0xFF12101A);val CardC=Color(0xFF1E1B2E)
-@Composable fun IconBtn(res:Int,tint:Color=Color.White,onClick:()->Unit){IconButton(onClick){Icon(painterResource(res),null,tint=tint)}}
+@Composable fun IconBtn(res:Int,tint:Color=Purple,onClick:()->Unit){IconButton(onClick){Icon(painterResource(res),null,tint=tint)}}
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun ChatScreen(vm:AIChatViewModel,chatAdapter:ChatAdapter,selAdapter:SelectedFileAdapter,histAdapter:ChatHistoryAdapter,ghostWebView:WebView,monitor:Boolean,loading:Boolean,ghost:Boolean,listening:Boolean,profileUri:String?,input:String,onInput:(String)->Unit,gemini3:Boolean,onToggleModel:()->Unit,onSend:()->Unit,onMic:()->Unit,onCamera:()->Unit,onGallery:()->Unit,onDoc:()->Unit,onGhost:(Boolean)->Unit,onNew:()->Unit,onEditProfile:()->Unit,closeDrawerSignal:Int){
  val ctx=LocalContext.current;val drawer=rememberDrawerState(DrawerValue.Closed);val scope=rememberCoroutineScope()
@@ -35,7 +36,7 @@ val Purple=Color(0xFFA070FF);val Orange=Color(0xFFFF6D00);val Bg=Color(0xFF12101
  var showProject by remember{mutableStateOf(false)};var showLang by remember{mutableStateOf(false)}
  LaunchedEffect(closeDrawerSignal){if(closeDrawerSignal>0)drawer.close()}
  LaunchedEffect(drawer.isOpen){if(drawer.isOpen){projects=ProjectStore.getAll(ctx);delay(600);projects=ProjectStore.getAll(ctx)}}
- ModalNavigationDrawer(drawerState=drawer,drawerContent={ModalDrawerSheet(Modifier.width(320.dp),drawerContainerColor=Bg){
+ ModalNavigationDrawer(modifier=Modifier.fillMaxSize().background(Color(0xFF12101A)),drawerState=drawer,drawerContent={ModalDrawerSheet(Modifier.width(320.dp),drawerContainerColor=Bg){
   Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())){
    Row(verticalAlignment=Alignment.CenterVertically){
     Box(Modifier.size(52.dp).clip(CircleShape).background(CardC),contentAlignment=Alignment.Center){
@@ -57,23 +58,23 @@ val Purple=Color(0xFFA070FF);val Orange=Color(0xFFFF6D00);val Bg=Color(0xFF12101
    Row(verticalAlignment=Alignment.CenterVertically){Text("Tema",color=Color.White,modifier=Modifier.weight(1f));IconBtn(com.lobito.core.ui.R.drawable.ic_sun){androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO)};IconBtn(com.lobito.core.ui.R.drawable.ic_moon){androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES)}}
    Row(Modifier.fillMaxWidth().clickable{showLang=true}.padding(vertical=10.dp)){Text("Idioma",color=Color.White,modifier=Modifier.weight(1f));Text(LocaleHelper.getLanguage(ctx).uppercase(),color=Purple)}
   }}}){
-  Column(Modifier.fillMaxSize().background(Bg).systemBarsPadding()){
+  Column(Modifier.fillMaxSize().background(Color.White).statusBarsPadding()){
    Row(Modifier.fillMaxWidth().padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically){
-    IconBtn(com.lobito.core.ui.R.drawable.ic_menu){scope.launch{drawer.open()}}
-    Text("Lobito AI",color=Color.White,fontWeight=FontWeight.Bold,fontSize=18.sp,modifier=Modifier.weight(1f))
+    Text("☰",color=Purple,fontSize=26.sp,modifier=Modifier.clickable{scope.launch{drawer.open()}}.padding(horizontal=10.dp,vertical=4.dp))
+    Text("Lobito AI",color=Purple,fontWeight=FontWeight.Bold,fontSize=18.sp,modifier=Modifier.weight(1f))
     Button(onToggleModel,colors=ButtonDefaults.buttonColors(containerColor=if(gemini3)Orange else Purple),contentPadding=PaddingValues(horizontal=14.dp,vertical=4.dp)){Text(if(gemini3)"Gemini 3" else "Adaptativo",fontSize=13.sp)}}
-   if(monitor)Card(Modifier.fillMaxWidth().padding(10.dp),colors=CardDefaults.cardColors(containerColor=CardC)){Column(Modifier.padding(10.dp)){Text("🌐 Buscando en la web…",color=Color.White);if(loading)LinearProgressIndicator(Modifier.fillMaxWidth(),color=Purple);AndroidView({ghostWebView},Modifier.fillMaxWidth().height(160.dp))}}
-   else AndroidView({ghostWebView},Modifier.size(1.dp))
+   if(monitor)Card(Modifier.fillMaxWidth().padding(10.dp),colors=CardDefaults.cardColors(containerColor=CardC)){Column(Modifier.padding(10.dp)){Text("🌐 Buscando en la web…",color=Color.White);if(loading)LinearProgressIndicator(Modifier.fillMaxWidth(),color=Purple)}}
+   AndroidView({ghostWebView},Modifier.size(1.dp))
    Box(Modifier.weight(1f)){if(visible.isEmpty())Welcome(input.isNotEmpty())
     AndroidView({c->RecyclerView(c).apply{layoutManager=LinearLayoutManager(c).apply{stackFromEnd=true};adapter=chatAdapter}},Modifier.fillMaxSize()){rv->chatAdapter.submitList(visible){if(visible.isNotEmpty()&&chatAdapter.itemCount>0)rv.post{rv.scrollToPosition(chatAdapter.itemCount-1)}}}}
    if(files.isNotEmpty())AndroidView({c->RecyclerView(c).apply{layoutManager=LinearLayoutManager(c,LinearLayoutManager.HORIZONTAL,false);adapter=selAdapter}},Modifier.fillMaxWidth().height(72.dp)){selAdapter.updateFiles(files)}
    if(extra)Row(Modifier.padding(horizontal=16.dp)){IconBtn(com.lobito.core.ui.R.drawable.ic_camera){extra=false;onCamera()};IconBtn(com.lobito.core.ui.R.drawable.ic_gallery){extra=false;onGallery()};IconBtn(com.lobito.core.ui.R.drawable.ic_attach_file){extra=false;onDoc()}}
    Row(Modifier.fillMaxWidth().padding(10.dp),verticalAlignment=Alignment.CenterVertically){
     IconBtn(com.lobito.core.ui.R.drawable.ic_add){extra=!extra}
-    OutlinedTextField(input,onInput,placeholder={Text("Escribe a Lobito…")},modifier=Modifier.weight(1f),shape=RoundedCornerShape(24.dp),maxLines=4)
-    IconBtn(R.drawable.ic_mic,if(listening)Purple else Color.White,onMic)
+    OutlinedTextField(input,onInput,placeholder={Text("Escribe a Lobito…",color=Color.Gray)},modifier=Modifier.weight(1f),shape=RoundedCornerShape(24.dp),maxLines=4,colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Color.Black,unfocusedTextColor=Color.Black,focusedContainerColor=Color.White,unfocusedContainerColor=Color.White,cursorColor=Purple,focusedBorderColor=Purple,unfocusedBorderColor=Color.Gray))
+    IconBtn(R.drawable.ic_mic,Purple,onMic)
     IconButton(onSend,Modifier.background(Purple,CircleShape)){Icon(painterResource(com.lobito.core.ui.R.drawable.ic_send),null,tint=Color.White)}}}}
- if(showProject){var name by remember{mutableStateOf("")};AlertDialog(onDismissRequest={showProject=false},title={Text("📁 Nuevo Proyecto")},text={OutlinedTextField(name,{name=it},placeholder={Text("Nombre del proyecto")})},confirmButton={TextButton({if(name.isNotBlank())ProjectStore.save(ctx,name.trim());projects=ProjectStore.getAll(ctx);showProject=false}){Text("Crear")}},dismissButton={TextButton({showProject=false}){Text("Cancelar")}})}
+    if(showProject){var name by remember{mutableStateOf("")};AlertDialog(onDismissRequest={showProject=false},title={Text("📁 Nuevo Proyecto")},text={OutlinedTextField(name,{name=it},placeholder={Text("Nombre del proyecto")})},confirmButton={TextButton({if(name.isNotBlank())ProjectStore.save(ctx,name.trim());projects=ProjectStore.getAll(ctx);showProject=false}){Text("Crear")}},dismissButton={TextButton({showProject=false}){Text("Cancelar")}})}
  if(showLang)AlertDialog(onDismissRequest={showLang=false},title={Text("Idioma")},text={Column{LocaleHelper.SUPPORTED_LANGUAGES.forEach{l->Text(l.nativeName,Modifier.fillMaxWidth().clickable{LocaleHelper.setLocale(ctx,l.code);showLang=false;(ctx as? android.app.Activity)?.let{it.finish();it.startActivity(it.intent)}}.padding(12.dp))}}},confirmButton={})
 }
 @Composable fun Welcome(hideHint:Boolean){val ctx=LocalContext.current;val hints=listOf("Pregúntame lo que quieras 🐺","Puedo buscar en la web 🌐","Adjunta una foto y la analizo 📷","Prueba el modo Fantasma 🕵️");var i by remember{mutableStateOf(0)};LaunchedEffect(Unit){while(true){delay(3500);i=(i+1)%hints.size}}

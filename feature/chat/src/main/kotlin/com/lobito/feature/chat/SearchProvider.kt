@@ -44,8 +44,8 @@ object WikipediaProvider : SearchProvider {
  */
 class SearchProviderChain(
     private val providers: List<SearchProvider> = listOf(
-        GoogleProvider,
         DuckDuckGoProvider,
+        GoogleProvider,
         BraveProvider,
         WikipediaProvider
     )

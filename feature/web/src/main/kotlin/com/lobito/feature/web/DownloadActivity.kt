@@ -1,63 +1,37 @@
+
 package com.lobito.feature.web
-import android.graphics.Color
 import android.os.Bundle
-import android.widget.*
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-class DownloadActivity : AppCompatActivity() {
-    override fun onCreate(s: Bundle?) {
-        super.onCreate(s)
-        val bg = Color.parseColor("#0D1117")
-        window.statusBarColor = bg; window.navigationBarColor = bg
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg) }
-        val bar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setBackgroundColor(Color.parseColor("#161B22")); setPadding(32, 56, 32, 16)
-        }
-        val btnBack = TextView(this).apply {
-            text = "\u2190"; textSize = 22f; setTextColor(Color.WHITE)
-            setPadding(16, 0, 16, 0); setOnClickListener { finish() }
-        }
-        val title = TextView(this).apply {
-            text = "Descargas"; textSize = 20f; setTextColor(Color.WHITE)
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        }
-        bar.addView(btnBack); bar.addView(title)
-        val scroll = ScrollView(this).apply {
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
-        }
-        val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 8, 0, 32) }
-        scroll.addView(list); root.addView(bar); root.addView(scroll)
-        setContentView(root)
-        DownloadHistory.init(this)
-        lifecycleScope.launch(Dispatchers.IO) {
-            val items = DownloadHistory.getAll()
-            withContext(Dispatchers.Main) {
-                if (items.isEmpty()) {
-                    list.addView(TextView(this@DownloadActivity).apply {
-                        text = "No hay descargas"; setTextColor(Color.GRAY)
-                        textSize = 16f; setPadding(32, 48, 32, 0)
-                    })
-                } else {
-                    items.forEach { item ->
-                        val row = LinearLayout(this@DownloadActivity).apply {
-                            orientation = LinearLayout.VERTICAL; setPadding(32, 20, 32, 20)
-                        }
-                        row.addView(TextView(this@DownloadActivity).apply {
-                            text = item.title.ifBlank { item.url }
-                            setTextColor(Color.WHITE); textSize = 14f
-                            maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
-                        })
-                        row.addView(TextView(this@DownloadActivity).apply {
-                            text = item.status.name; setTextColor(Color.parseColor("#58A6FF")); textSize = 12f
-                        })
-                        list.addView(row)
-                    }
-                }
-            }
-        }
-    }
-}
+class DownloadActivity:AppCompatActivity(){
+ override fun onCreate(s:Bundle?){super.onCreate(s)
+  window.statusBarColor=android.graphics.Color.parseColor("#0D1117");window.navigationBarColor=window.statusBarColor
+  DownloadHistory.init(this)
+  setContent{
+   var items by remember{mutableStateOf<List<DownloadEntry>?>(null)}
+   LaunchedEffect(Unit){items=withContext(Dispatchers.IO){DownloadHistory.getAll()}}
+   Column(Modifier.fillMaxSize().background(Color(0xFF0D1117)).systemBarsPadding()){
+    Row(Modifier.fillMaxWidth().background(Color(0xFF161B22)).padding(horizontal=16.dp,vertical=14.dp)){
+     Text("←",color=Color.White,fontSize=22.sp,modifier=Modifier.clickable{finish()}.padding(end=16.dp))
+     Text("Descargas",color=Color.White,fontSize=20.sp)}
+    val list=items
+    if(list==null)Text("Cargando…",color=Color.Gray,modifier=Modifier.padding(32.dp))
+    else if(list.isEmpty())Text("No hay descargas",color=Color.Gray,fontSize=16.sp,modifier=Modifier.padding(32.dp))
+    else LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(vertical=8.dp)){
+     items(list){item->Column(Modifier.fillMaxWidth().padding(horizontal=32.dp,vertical=10.dp)){
+      Text(item.title.ifBlank{item.url},color=Color.White,fontSize=14.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+      Text(item.status.name,color=Color(0xFF58A6FF),fontSize=12.sp)}}}}}}}

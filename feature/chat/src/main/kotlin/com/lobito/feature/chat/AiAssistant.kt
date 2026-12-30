@@ -130,7 +130,7 @@ object AiAssistant {
     private fun getGenerationConfig(temp: Double): JSONObject {
         return JSONObject().apply {
             put("temperature", temp)
-            put("maxOutputTokens", 4069)
+            put("maxOutputTokens", 8192)
         }
     }
 }

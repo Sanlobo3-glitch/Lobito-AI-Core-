@@ -22,9 +22,8 @@ android {
         jvmTarget = '17'
     }
 
-    buildFeatures {
-        viewBinding true
-    }
+    buildFeatures { viewBinding true; compose true }
+    composeOptions { kotlinCompilerExtensionVersion '1.5.3' }
 }
 
 dependencies {
@@ -37,6 +36,7 @@ dependencies {
     implementation project(':core:network')
 
     // AndroidX y UI
+    implementation 'androidx.activity:activity-compose:1.9.0'
     implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.10.0'

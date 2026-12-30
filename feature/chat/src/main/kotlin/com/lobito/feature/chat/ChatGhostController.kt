@@ -20,6 +20,6 @@ class ChatGhostController(private val activity:AppCompatActivity,val ghostWebVie
      val clean=raw?.trim()?.replace("\\n","\n")?.replace("\"","")?:""
      if(clean.length>200&&!isProcessingWebResult.get()){isProcessingWebResult.set(true);webSearchHandler.postDelayed(processingGuardRunnable,15000);onProcessScrapedData(clean);isScraping=false;onSearchStateChanged(false);webSearchHandler.removeCallbacks(webSearchTimeout);webSearchHandler.removeCallbacks(processingGuardRunnable);isProcessingWebResult.set(false);view.postDelayed({onMonitorVisible(false)},1000)}
      else if(!isProcessingWebResult.get()){val f=u?.let{searchChain.fallbackFor(it)};isProcessingWebResult.set(false);if(f!=null)view.loadUrl(f.buildUrl(pendingQuery))}else isProcessingWebResult.set(false)}}
-    view?.postDelayed(task,4000)}}
+    view?.postDelayed(task,7000)}}
   ghostWebView.loadUrl(url)}}
  fun cancelSearch(){webSearchHandler.removeCallbacks(webSearchTimeout);webSearchHandler.removeCallbacks(processingGuardRunnable);isScraping=false}}

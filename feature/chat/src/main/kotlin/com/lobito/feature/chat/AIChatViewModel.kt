@@ -3,6 +3,9 @@ package com.lobito.feature.chat
 import android.app.Application
 import android.net.Uri
 import android.util.Base64
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import java.io.ByteArrayOutputStream
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.lobito.core.ai.CoreEvent
@@ -106,7 +109,7 @@ open class AIChatViewModel @Inject constructor(
         _selectedFiles.value = current
     }
 
-    fun saveUserMessageOnly(text: String) {
+    fun saveUserMessageOnly(text: String) { lastUserMessage = text
         viewModelScope.launch(Dispatchers.IO) {
             repository.saveMessage(sessionId, text, true, null)
             loadChatHistory()
@@ -125,10 +128,12 @@ open class AIChatViewModel @Inject constructor(
             val currentUris = _selectedFiles.value.toList()
             _selectedFiles.value = emptyList()
             try {
-                val fileParts = currentUris.mapNotNull { processUriToPart(it) }
+                                var fileParts = currentUris.mapNotNull { processUriToPart(it) }
+                if (fileParts.isNotEmpty()) saveAttachments(fileParts)
+                else if (Regex("(?i)cancion|canción|audio|mp3|archivo|adjunto|codigo|código|proyecto|documento|imagen|foto|anterior|enviado|transcrib|letra").containsMatchIn(text)) fileParts = loadAttachments()
 
                 if (!isHidden) {
-                    val allBase64 = fileParts.filter { it.first == "image" }.joinToString(",") { it.second }
+                    val allBase64 = fileParts.filter { it.first.startsWith("image") }.joinToString(",") { it.second }
                     repository.saveMessage(sessionId, text, true, allBase64)
                     loadChatHistory()
                 }
@@ -155,11 +160,11 @@ open class AIChatViewModel @Inject constructor(
                     ""
                 }
 
-                val prompt = "${LobitoConfig.SYSTEM_INSTRUCTION}\n\n$userContextBlock\n\n$memoryContext\n\n$webContextBlock\n\n[HISTORIAL]:\n$masterContext\n\n[PREGUNTA]: $text"
+                val prompt = "${LobitoConfig.SYSTEM_INSTRUCTION}\n\n$userContextBlock\n\n$memoryContext\n\n$webContextBlock\n\n[HISTORIAL]:\n$masterContext\n\n[ARCHIVOS]: Si el usuario pide un archivo Excel, CSV o tabla descargable, entrega los datos en un bloque de codigo csv con encabezados; la app lo guarda automaticamente en Descargas. Si pide Word o PDF, entrega el contenido completo en un bloque de codigo con la etiqueta exacta documento, con titulos usando # y ##. Si pide un proyecto o varios archivos de codigo, entrega cada archivo en un bloque con etiqueta archivo:ruta/nombre.ext. Nunca digas que no puedes generar archivos.\n\n[PREGUNTA]: $text"
                 val modelToUse = if (isGemini3) LobitoConfig.MODEL_CHAT else LobitoConfig.MODEL_CHAT
 
                 if (isNetworkAvailable()) {
-                    processAiResponseStream(prompt, fileParts, modelToUse)
+                    withTimeoutOrNull(60000){ processAiResponseStream(prompt, fileParts, modelToUse) } ?: run { _isLoading.value=false; _overlayStatus.value="Sin respuesta de la IA, intenta de nuevo" }
                 } else {
                     _overlayStatus.value = "📴 Sin conexión — IA local activa"
                     processLocalResponse(text, memoryContext)
@@ -187,7 +192,7 @@ open class AIChatViewModel @Inject constructor(
     }
 
     fun processScrapedData(data: String) {
-        pendingWebContext = data
+        pendingWebContext = data.lines().map{it.trim()}.filter{it.length>3}.distinct().joinToString("\n").take(6000)
         if (lastUserMessage.isNotBlank()) {
             sendMessage(lastUserMessage, lastWasGemini3, isHidden = true)
         } else {
@@ -256,6 +261,7 @@ open class AIChatViewModel @Inject constructor(
                     }
                 }
             }
+            ZipWriter.saveFromResponse(getApplication(), fullResponse)?.let { _overlayStatus.value = "ZIP guardado en Descargas: " + it }; DocWriter.saveFromResponse(getApplication(), fullResponse)?.let { _overlayStatus.value = "Guardado en Descargas: " + it }; XlsxWriter.saveFromResponse(getApplication(), fullResponse)?.let { _overlayStatus.value = "Excel guardado en Descargas: " + it }
             true
         } catch (e: Exception) {
             false
@@ -271,11 +277,35 @@ open class AIChatViewModel @Inject constructor(
         streamingJob?.cancel()
     }
 
+            private fun saveCsvFromResponse(resp: String) {
+        try {
+            val csv = Regex("```csv\\s*(.*?)```", RegexOption.DOT_MATCHES_ALL).find(resp)?.groupValues?.get(1)?.trim()
+                ?: resp.lines().filter { it.trim().startsWith("|") && !it.contains("---") }.takeIf { it.size > 1 }?.joinToString("\n") { l -> l.trim().trim('|').split("|").joinToString(",") { c -> "\"" + c.trim().replace("\"", "\"\"") + "\"" } }
+                ?: return
+            val ctx = getApplication<Application>()
+            val name = "lobito_" + System.currentTimeMillis() + ".csv"
+            val values = android.content.ContentValues().apply { put(android.provider.MediaStore.Downloads.DISPLAY_NAME, name); put(android.provider.MediaStore.Downloads.MIME_TYPE, "text/csv") }
+            val uri = ctx.contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return
+            ctx.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray()) }
+            _overlayStatus.value = "Archivo guardado en Descargas: " + name
+        } catch (e: Exception) {}
+    }
+    private fun attFile() = java.io.File(getApplication<Application>().filesDir, "att_$sessionId.txt")
+    private fun saveAttachments(parts: List<Pair<String,String>>) { try { attFile().writeText(parts.joinToString("\n") { it.first + "\t" + android.util.Base64.encodeToString(it.second.toByteArray(), android.util.Base64.NO_WRAP) }) } catch (e: Exception) {} }
+    private fun loadAttachments(): List<Pair<String,String>> = try { attFile().readLines().mapNotNull { val p = it.split("\t", limit = 2); if (p.size == 2) Pair(p[0], String(android.util.Base64.decode(p[1], android.util.Base64.NO_WRAP))) else null } } catch (e: Exception) { emptyList() }
     private fun processUriToPart(uri: Uri): Pair<String, String>? {
         val context = getApplication<Application>()
         return try {
-            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
-            Pair("image", Base64.encodeToString(bytes, Base64.NO_WRAP))
+            val mime = context.contentResolver.getType(uri) ?: "application/octet-stream"
+            if (!mime.startsWith("image")) {
+                val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
+                return Pair(mime, Base64.encodeToString(bytes, Base64.NO_WRAP))
+            }
+            val bmp = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } ?: return null
+            val scale = minOf(1f, 1024f / maxOf(bmp.width, bmp.height))
+            val scaled = if (scale < 1f) Bitmap.createScaledBitmap(bmp, (bmp.width*scale).toInt(), (bmp.height*scale).toInt(), true) else bmp
+            val out = ByteArrayOutputStream(); scaled.compress(Bitmap.CompressFormat.JPEG, 80, out)
+            Pair("image/jpeg", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP))
         } catch (e: Exception) { null }
     }
 

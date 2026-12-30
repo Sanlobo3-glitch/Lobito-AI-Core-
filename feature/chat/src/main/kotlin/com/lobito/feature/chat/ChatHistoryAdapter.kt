@@ -56,7 +56,7 @@ class ChatHistoryAdapter(
         }
         val holder = ViewHolder(compose)
         compose.setContent {
-            LobitoTheme {
+            LobitoTheme(darkTheme=true) {
                 val s = holder.session ?: return@LobitoTheme
                 Row(Modifier.fillMaxWidth().clickable {
                     compose.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
