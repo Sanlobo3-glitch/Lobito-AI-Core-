@@ -1,29 +1,42 @@
 package com.lobito.app
 
-import android.content.Context
 import android.content.Intent
-import android.os.Bundle
 import android.net.Uri
-import androidx.activity.result.contract.ActivityResultContracts
-import android.provider.MediaStore
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-
+import com.lobito.core.ui.SettingsActivity
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.feature.chat.AIChatActivity
 import com.lobito.feature.chat.VoiceCallActivity
-import com.lobito.feature.web.WebViewActivity
 import com.lobito.feature.clima.ClimaLauncher
 import com.lobito.feature.resolvr.ResolvRActivity
-import com.lobito.feature.web.DownloadActivity
-import com.lobito.core.ui.SettingsActivity
-import com.lobito.feature.web.NewsActivity
-import com.lobito.feature.web.TabManagerActivity
-import com.lobito.feature.web.ProtectionManagerActivity
-import com.lobito.feature.web.BookmarkActivity
-import com.lobito.feature.web.HistoryActivity
+import com.lobito.feature.web.*
+
+private data class HubItem(val emoji: String, val titulo: String, val color: Color, val accion: () -> Unit)
 
 class LobitoHubDialog : BottomSheetDialogFragment() {
 
@@ -33,70 +46,82 @@ class LobitoHubDialog : BottomSheetDialogFragment() {
         uri ?: return@registerForActivityResult
         (activity as? MainActivity)?.handleGalleryUri(uri)
     }
-    // REQUEST_GALLERY_PICK eliminado — usar galleryLauncher.launch()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.dialog_lobito_hub, container, false)
+    private fun ir(clase: Class<*>) { startActivity(Intent(requireContext(), clase)); dismiss() }
+    private fun clima() { ClimaLauncher.abrirDashboard(requireContext(), null, null); dismiss() }
+    private fun camara() {
+        try { activity?.javaClass?.getMethod("openCamera")?.invoke(activity) }
+        catch (e: Exception) { Toast.makeText(requireContext(), "Error al abrir cámara", Toast.LENGTH_SHORT).show() }
+        dismiss()
+    }
+    private fun galeria() {
+        try { galleryLauncher.launch("image/*") }
+        catch (e: Exception) { Toast.makeText(requireContext(), "Error al abrir la galería", Toast.LENGTH_SHORT).show() }
+        dismiss()
+    }
+    private fun fantasma() {
+        startActivity(Intent(requireContext(), WebViewActivity::class.java).apply {
+            putExtra("EXTRA_URL", "file:///android_asset/pages/incognito.html")
+            putExtra("EXTRA_INCOGNITO", true)
+        }); dismiss()
+    }
 
-        view.findViewById<View>(R.id.card_lobito_chat)?.setOnClickListener { startActivity(Intent(requireContext(), AIChatActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_voice_call)?.setOnClickListener { startActivity(Intent(requireContext(), VoiceCallActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_analisis_imagen)?.setOnClickListener {
-            val act = activity
-            if (act != null) {
-                try {
-                    val m = act.javaClass.getMethod("openCamera")
-                    m.invoke(act)
-                } catch (e: Exception) {
-                    Toast.makeText(requireContext(), "Error al abrir cámara", Toast.LENGTH_SHORT).show()
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
+        ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent { LobitoTheme { Contenido() } }
+        }
+
+    @Composable
+    private fun Contenido() {
+        val items = listOf(
+        HubItem("🐺", "Lobito AI Chat", Color(0xFF3A2A4A)) { ir(AIChatActivity::class.java) },
+        HubItem("🌐", "Navegador Web", Color(0xFF1A365D)) { ir(WebViewActivity::class.java) },
+        HubItem("📞", "Llamada de Voz", Color(0xFF1E3A24)) { ir(VoiceCallActivity::class.java) },
+        HubItem("👁️", "Analizar Imagen", Color(0xFF4A3B2C)) { camara() },
+        HubItem("☁️", "Clima", Color(0xFF2B4C7E)) { clima() },
+        HubItem("📰", "Noticias", Color(0xFF9B1C31)) { ir(NewsActivity::class.java) },
+        HubItem("🖼️", "Análisis de Galería", Color(0xFF1D63B8)) { galeria() },
+        HubItem("🎨", "Fondos de Pantalla", Color(0xFFB8860B)) { ir(WallpaperGalleryActivity::class.java) },
+        HubItem("📑", "Gestor Pestañas", Color(0xFFD35400)) { ir(TabManagerActivity::class.java) },
+        HubItem("📥", "Descargas", Color(0xFF0E6655)) { ir(DownloadActivity::class.java) },
+        HubItem("🛡️", "Bloqueador", Color(0xFF27AE60)) { ir(ProtectionManagerActivity::class.java) },
+        HubItem("👻", "Modo Fantasma", Color(0xFF6C3483)) { fantasma() },
+        HubItem("⭐", "Favoritos", Color(0xFFD4AC0D)) { ir(BookmarkActivity::class.java) },
+        HubItem("🕒", "Historial", Color(0xFF2980B9)) { ir(HistoryActivity::class.java) },
+        HubItem("⚙️", "Ajustes", Color(0xFF922B21)) { ir(SettingsActivity::class.java) },
+        HubItem("⚖️", "ResolvR", Color(0xFFA04000)) { ir(ResolvRActivity::class.java) },
+        HubItem("ℹ️", "Acerca de", Color(0xFF7B241C)) { ir(AboutActivity::class.java) }
+        )
+        Column(Modifier.fillMaxWidth().background(Color(0xFF121212)).padding(16.dp)) {
+            Box(Modifier.size(40.dp, 4.dp).align(Alignment.CenterHorizontally)
+                .background(Color(0xFF444444), RoundedCornerShape(2.dp)))
+            Spacer(Modifier.height(12.dp))
+            Row(Modifier.fillMaxWidth().padding(bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Lobito Hub", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("Tu centro de control", color = Color(0xFFAAAAAA), fontSize = 14.sp)
+                }
+                IconButton(onClick = { dismiss() }) {
+                    Icon(painterResource(android.R.drawable.ic_menu_close_clear_cancel), null, tint = Color.White)
                 }
             }
-            dismiss()
-        }
-        view.findViewById<View>(R.id.card_galeria)?.setOnClickListener {
-            try {
-                galleryLauncher.launch("image/*")
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error al abrir la galería", Toast.LENGTH_SHORT).show()
+            LazyVerticalGrid(GridCells.Fixed(2), Modifier.heightIn(max = 560.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(items) { item ->
+                    Surface(Modifier.fillMaxWidth().clickable { item.accion() },
+                        shape = RoundedCornerShape(16.dp), color = item.color) {
+                        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(item.emoji, fontSize = 32.sp)
+                            Spacer(Modifier.height(8.dp))
+                            Text(item.titulo, color = Color.White, fontWeight = FontWeight.Bold,
+                                fontSize = 15.sp, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
             }
-            dismiss()
         }
-
-        view.findViewById<View>(R.id.card_fondos_pantalla)?.setOnClickListener {
-            startActivity(Intent(requireContext(), WallpaperGalleryActivity::class.java))
-            dismiss()
-        }
-
-        view.findViewById<View>(R.id.card_clima)?.setOnClickListener { ClimaLauncher.abrirDashboard(requireContext(), null, null); dismiss() }
-        view.findViewById<View>(R.id.card_resolvr)?.setOnClickListener { startActivity(Intent(requireContext(), ResolvRActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_descargas)?.setOnClickListener { startActivity(Intent(requireContext(), DownloadActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_ajustes)?.setOnClickListener { startActivity(Intent(requireContext(), SettingsActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_navegador_web)?.setOnClickListener { startActivity(Intent(requireContext(), WebViewActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_noticias)?.setOnClickListener { startActivity(Intent(requireContext(), NewsActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_pestanas)?.setOnClickListener { startActivity(Intent(requireContext(), TabManagerActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_bloqueador)?.setOnClickListener { startActivity(Intent(requireContext(), ProtectionManagerActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_favoritos)?.setOnClickListener { startActivity(Intent(requireContext(), BookmarkActivity::class.java)); dismiss() }
-        view.findViewById<View>(R.id.card_historial)?.setOnClickListener { startActivity(Intent(requireContext(), HistoryActivity::class.java)); dismiss() }
-
-        view.findViewById<View>(R.id.card_fantasma)?.setOnClickListener {
-            val intent = Intent(requireContext(), WebViewActivity::class.java)
-            intent.putExtra("EXTRA_URL", "file:///android_asset/pages/incognito.html")
-            intent.putExtra("EXTRA_INCOGNITO", true)
-            startActivity(intent)
-            dismiss()
-        }
-
-        // 🛡️ REEMPLAZO PREMIUM SOBERANO: Apertura de la suite corporativa "Acerca de" versión 2.0.1
-        view.findViewById<View>(R.id.card_acerca)?.setOnClickListener { 
-            startActivity(Intent(requireContext(), AboutActivity::class.java))
-            dismiss() 
-        }
-        
-        
-        view.findViewById<View>(R.id.card_ia_local)?.visibility = View.GONE
-
-        view.findViewById<View>(R.id.btn_close_hub)?.setOnClickListener { dismiss() }
-
-        return view
     }
 
     override fun getTheme(): Int = R.style.BottomSheetDialogTheme

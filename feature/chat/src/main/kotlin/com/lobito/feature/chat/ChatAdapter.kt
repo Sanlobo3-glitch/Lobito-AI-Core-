@@ -1,7 +1,7 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.lobito.feature.chat
 import com.lobito.core.ui.R as CoreR
 
-import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,19 +9,45 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Color
-import android.graphics.Matrix
-import android.graphics.PointF
+import android.graphics.Color as AndroidColor
 import android.speech.tts.TextToSpeech
 import android.text.method.LinkMovementMethod
 import android.util.Base64
-import android.view.*
-import android.widget.*
-import androidx.gridlayout.widget.GridLayout
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.transformable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.signature.ObjectKey
@@ -30,8 +56,8 @@ import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.PercentFormatter
-import com.google.android.material.imageview.ShapeableImageView
 import com.lobito.core.database.ChatMessage
+import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.core.utils.IntelligenceParser
 import io.noties.markwon.Markwon
 
@@ -42,295 +68,247 @@ class ChatAdapter(
     private val onRetry: () -> Unit,
     private val onLongClick: (ChatMessage, Int) -> Unit
 ) : ListAdapter<ChatMessage, RecyclerView.ViewHolder>(DiffCallback()) {
-
     private var profileCacheKey: Long = System.currentTimeMillis()
+    // estado observable para avatar
+    private val perfilState = mutableStateOf<Pair<String?, Long>>(userProfileUri to profileCacheKey)
 
     fun updateUserProfileUri(newUri: String?) {
         if (this.userProfileUri == newUri) return
         this.userProfileUri = newUri
         profileCacheKey = System.currentTimeMillis()
-        for (i in 0 until itemCount) {
-            if (getItem(i).isUser) notifyItemChanged(i, "PROFILE")
-        }
+        perfilState.value = newUri to profileCacheKey
     }
 
     override fun getItemViewType(position: Int) = if (getItem(position).isUser) 1 else 2
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
-        if (viewType == 1)
-            UserViewHolder(LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_message_user, parent, false))
-        else
-            BotViewHolder(LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_message_bot, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val compose = ComposeView(parent.context).apply {
+            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+        }
+        val holder = Holder(compose)
+        compose.setContent {
+            LobitoTheme {
+                val msg = holder.msg ?: return@LobitoTheme
+                if (viewType == 1) UserItem(msg, perfilState.value) { onLongClick(msg, holder.bindingAdapterPosition) }
+                else BotItem(msg, markwon, tts)
+            }
+        }
+        return holder
+    }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        val msg = getItem(position)
-        if (holder is UserViewHolder) {
-            holder.bind(msg, userProfileUri, profileCacheKey)
-            holder.itemView.setOnLongClickListener { onLongClick(msg, position); true }
-        } else if (holder is BotViewHolder) {
-            holder.bind(msg, markwon, tts)
-        }
+        (holder as Holder).msg = getItem(position)
     }
 
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int, payloads: MutableList<Any>) {
-        if (payloads.contains("PROFILE") && holder is UserViewHolder)
-            holder.refreshAvatar(userProfileUri, profileCacheKey)
-        else
-            super.onBindViewHolder(holder, position, payloads)
-    }
-
-    class BotViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        private val txtMsg   : TextView    = view.findViewById(R.id.text_message_bot)
-        private val btnSpeak : ImageButton = view.findViewById(R.id.btn_speak_bot)
-        private val btnCopy  : ImageButton = view.findViewById(R.id.btn_copy_bot)
-        private val btnShare : ImageButton = view.findViewById(R.id.btn_share_bot)
-        private val botIcon  : ImageView   = view.findViewById(R.id.image_message_bot_icon)
-        private val pieChart : PieChart    = view.findViewById(R.id.chat_pie_chart)
-
-        fun bind(msg: ChatMessage, markwon: Markwon, tts: TextToSpeech?) {
-            val ctx = itemView.context
-            val night = (ctx.resources.configuration.uiMode
-                    and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-            txtMsg.setTextColor(if (night) Color.parseColor("#F2F2F2") else Color.parseColor("#1C1C1E"))
-
-            botIcon.setImageResource(CoreR.drawable.lobito_logo_final)
-
-            val chartData = LobitoChartParser.parse(msg.text)
-            if (chartData != null) {
-                val cleanText = LobitoChartParser.stripChartBlock(msg.text)
-                if (cleanText.isNotBlank()) {
-                    markwon.setMarkdown(txtMsg, cleanText)
-                    txtMsg.visibility = View.VISIBLE
-                } else {
-                    txtMsg.visibility = View.GONE
-                }
-                pieChart.visibility = View.VISIBLE
-                renderPieChart(pieChart, chartData)
-            } else {
-                pieChart.visibility = View.GONE
-                markwon.setMarkdown(txtMsg, msg.text)
-                txtMsg.visibility = View.VISIBLE
-            }
-
-            txtMsg.movementMethod = LinkMovementMethod.getInstance()
-            txtMsg.highlightColor = Color.parseColor("#33BB86FC")
-
-            val plainText = if (chartData != null)
-                LobitoChartParser.stripChartBlock(msg.text)
-            else msg.text
-
-            btnSpeak.setOnClickListener {
-                if (tts?.isSpeaking == true) {
-                    tts.stop()
-                } else {
-                    val cleanForSpeech = IntelligenceParser.cleanForSpeech(plainText)
-                    tts?.speak(cleanForSpeech, TextToSpeech.QUEUE_FLUSH, null, "LOBITO_TTS_ID")
-                }
-            }
-
-            btnCopy.setOnClickListener {
-                (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-                    .setPrimaryClip(ClipData.newPlainText("Lobito", plainText))
-                Toast.makeText(ctx, "Copiado", Toast.LENGTH_SHORT).show()
-            }
-            btnShare.setOnClickListener {
-                ctx.startActivity(Intent.createChooser(
-                    Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"; putExtra(Intent.EXTRA_TEXT, plainText)
-                    }, "Compartir"
-                ))
-            }
-        }
-
-        private fun renderPieChart(chart: PieChart, data: PieChartData) {
-            val entries = data.entries.map { (label, value) -> PieEntry(value, label) }
-            val dataSet = PieDataSet(entries, "").apply {
-                colors = data.colors
-                valueTextColor = Color.WHITE
-                valueTextSize  = 12f
-                valueFormatter = PercentFormatter(chart)
-                sliceSpace     = 3f
-                selectionShift = 8f
-            }
-            val pieData = PieData(dataSet)
-            chart.apply {
-                this.data        = pieData
-                description.isEnabled = false
-                isDrawHoleEnabled     = true
-                holeRadius            = 40f
-                transparentCircleRadius = 45f
-                setHoleColor(Color.TRANSPARENT)
-                setTransparentCircleColor(Color.parseColor("#22FFFFFF"))
-                setUsePercentValues(true)
-                isRotationEnabled = true
-                legend.apply {
-                    textColor = Color.parseColor("#DDDDDD")
-                    textSize  = 11f
-                    isWordWrapEnabled = true
-                }
-                if (data.title.isNotBlank()) {
-                    centerText = data.title
-                    setCenterTextColor(Color.WHITE)
-                    setCenterTextSize(13f)
-                }
-                setBackgroundColor(Color.TRANSPARENT)
-                animateY(800)
-                invalidate()
-            }
-        }
-    }
-
-    class UserViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        private val txtMsg    : TextView           = view.findViewById(R.id.message_text)
-        private val imgAvatar : ShapeableImageView = view.findViewById(R.id.img_user_avatar_msg)
-        private val gridImages: GridLayout         = view.findViewById(R.id.grid_images_user)
-        private val chipFile  : LinearLayout       = view.findViewById(R.id.container_file_chip)
-        private val txtEmoji  : TextView           = view.findViewById(R.id.txt_file_emoji)
-        private val txtFileName: TextView          = view.findViewById(R.id.txt_file_name)
-
-        fun bind(msg: ChatMessage, profileUri: String?, cacheKey: Long) {
-            val displayText = msg.text.removePrefix("[WEB_RESULT]:").trim()
-            txtMsg.text = displayText
-            txtMsg.visibility = if (displayText.isBlank()) View.GONE else View.VISIBLE
-            gridImages.removeAllViews()
-            val b64 = msg.base64Image
-            if (!b64.isNullOrBlank()) {
-                val parts = b64.split(",").filter { it.isNotBlank() }
-                val bitmaps = parts.mapNotNull { encoded ->
-                    try {
-                        val bytes = Base64.decode(encoded, Base64.DEFAULT)
-                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                    } catch (_: Exception) { null }
-                }
-                gridImages.visibility = View.VISIBLE
-                bitmaps.forEachIndexed { index, bmp ->
-                    val iv = ImageView(itemView.context).apply {
-                        layoutParams = GridLayout.LayoutParams().apply {
-                            width = dpToPx(82); height = dpToPx(82); setMargins(3,3,3,3)
-                        }
-                        scaleType = ImageView.ScaleType.CENTER_CROP
-                        setImageBitmap(bmp)
-                        clipToOutline = true
-                        outlineProvider = object : ViewOutlineProvider() {
-                            override fun getOutline(v: View, o: android.graphics.Outline) =
-                                o.setRoundRect(0, 0, v.width, v.height, dpToPx(8).toFloat())
-                        }
-                        setOnClickListener { openZoomDialog(context, bitmaps, index) }
-                    }
-                    gridImages.addView(iv)
-                }
-            } else {
-                gridImages.visibility = View.GONE
-            }
-            val fileName = msg.fileName
-            val mime     = msg.fileMimeType ?: ""
-            if (!fileName.isNullOrBlank() && !mime.startsWith("image")) {
-                chipFile.visibility = View.VISIBLE
-                txtFileName.text    = fileName
-                txtEmoji.text       = emojiForMime(mime, fileName)
-            } else {
-                chipFile.visibility = View.GONE
-            }
-            refreshAvatar(profileUri, cacheKey)
-        }
-
-        fun refreshAvatar(profileUri: String?, cacheKey: Long) {
-            if (profileUri != null) {
-                Glide.with(itemView.context)
-                    .load(android.net.Uri.parse(profileUri))
-                    .signature(ObjectKey(cacheKey))
-                    .skipMemoryCache(true)
-                    .diskCacheStrategy(DiskCacheStrategy.NONE)
-                    .placeholder(R.drawable.ic_user)
-                    .error(R.drawable.ic_user)
-                    .circleCrop()
-                    .into(imgAvatar)
-            } else {
-                imgAvatar.setImageResource(R.drawable.ic_user)
-            }
-        }
-
-        private fun openZoomDialog(context: Context, bitmaps: List<Bitmap>, startIndex: Int) {
-            val dialog = Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
-            dialog.setContentView(R.layout.dialog_image_zoom)
-            dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            val vp      = dialog.findViewById<ViewPager2>(R.id.viewpager_zoom)
-            val counter = dialog.findViewById<TextView>(R.id.txt_image_counter)
-            val close   = dialog.findViewById<ImageButton>(R.id.btn_close_zoom)
-            vp.adapter  = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-                override fun onCreateViewHolder(parent: ViewGroup, vt: Int) = object : RecyclerView.ViewHolder(
-                    LayoutInflater.from(parent.context).inflate(R.layout.item_zoom_image, parent, false)) {}
-                override fun onBindViewHolder(h: RecyclerView.ViewHolder, pos: Int) {
-                    val iv = h.itemView.findViewById<ImageView>(R.id.img_zoom_full)
-                    iv.setImageBitmap(bitmaps[pos])
-                    iv.scaleType = ImageView.ScaleType.MATRIX
-                    attachZoomTouch(iv, bitmaps[pos])
-                }
-                override fun getItemCount() = bitmaps.size
-            }
-            vp.setCurrentItem(startIndex, false)
-            counter.text = "${startIndex + 1} / ${bitmaps.size}"
-            vp.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-                override fun onPageSelected(p: Int) { counter.text = "${p+1} / ${bitmaps.size}" }
-            })
-            close.setOnClickListener { dialog.dismiss() }
-            dialog.show()
-        }
-
-        private fun attachZoomTouch(iv: ImageView, bitmap: Bitmap) {
-            val matrix = Matrix(); val saved = Matrix()
-            val start = PointF(); val mid = PointF()
-            var oldDist = 1f; var mode = 0
-            iv.post {
-                val s = minOf(iv.width.toFloat() / bitmap.width, iv.height.toFloat() / bitmap.height)
-                matrix.setScale(s, s)
-                matrix.postTranslate((iv.width - bitmap.width * s) / 2f, (iv.height - bitmap.height * s) / 2f)
-                iv.imageMatrix = matrix
-            }
-            iv.setOnTouchListener { _, e ->
-                when (e.actionMasked) {
-                    MotionEvent.ACTION_DOWN -> { saved.set(matrix); start.set(e.x, e.y); mode = 1 }
-                    MotionEvent.ACTION_POINTER_DOWN -> {
-                        oldDist = spacing(e)
-                        if (oldDist > 5f) { saved.set(matrix); midPoint(mid, e); mode = 2 }
-                    }
-                    MotionEvent.ACTION_MOVE -> {
-                        if (mode == 1) { matrix.set(saved); matrix.postTranslate(e.x - start.x, e.y - start.y) }
-                        else if (mode == 2) {
-                            val nd = spacing(e)
-                            if (nd > 5f) {
-                                val sc = (nd / oldDist).coerceIn(scale(matrix) / 5f, 5f / scale(matrix))
-                                matrix.set(saved); matrix.postScale(sc, sc, mid.x, mid.y)
-                            }
-                        }
-                        iv.imageMatrix = matrix
-                    }
-                    else -> mode = 0
-                }; true
-            }
-        }
-        private fun spacing(e: MotionEvent) = if (e.pointerCount < 2) 0f else
-            Math.sqrt(((e.getX(0)-e.getX(1)).let{it*it} + (e.getY(0)-e.getY(1)).let{it*it}).toDouble()).toFloat()
-        private fun midPoint(p: PointF, e: MotionEvent) { p.set((e.getX(0)+e.getX(1))/2f, (e.getY(0)+e.getY(1))/2f) }
-        private fun scale(m: Matrix): Float { val v = FloatArray(9); m.getValues(v); return v[Matrix.MSCALE_X] }
-        private fun emojiForMime(mime: String, name: String) = when {
-            mime.contains("pdf") -> "📄"
-            mime.contains("excel")||mime.contains("spreadsheet")||name.endsWith(".xls")||name.endsWith(".xlsx") -> "📊"
-            mime.contains("word")||mime.contains("document")||name.endsWith(".doc")||name.endsWith(".docx") -> "📝"
-            mime.contains("xml")||name.endsWith(".xml") -> "🗂️"
-            mime.contains("text")||name.endsWith(".txt") -> "📃"
-            mime.contains("zip")||mime.contains("rar") -> "🗜️"
-            mime.contains("audio") -> "🎵"
-            mime.contains("video") -> "🎬"
-            else -> "📎"
-        }
-        private fun dpToPx(dp: Int) = (dp * itemView.context.resources.displayMetrics.density).toInt()
+    class Holder(val compose: ComposeView) : RecyclerView.ViewHolder(compose) {
+        var msg by mutableStateOf<ChatMessage?>(null)
     }
 
     class DiffCallback : DiffUtil.ItemCallback<ChatMessage>() {
         override fun areItemsTheSame(a: ChatMessage, b: ChatMessage) = a.id == b.id
         override fun areContentsTheSame(a: ChatMessage, b: ChatMessage) = a == b
     }
+}
+
+@Composable
+private fun BotItem(msg: ChatMessage, markwon: Markwon, tts: TextToSpeech?) {
+    val ctx = LocalContext.current
+    val chartData = remember(msg.text) { LobitoChartParser.parse(msg.text) }
+    val plainText = remember(msg.text) {
+        if (chartData != null) LobitoChartParser.stripChartBlock(msg.text) else msg.text
+    }
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 10.dp)) {
+            Image(painterResource(CoreR.drawable.lobito_logo_final), null, Modifier.size(24.dp))
+            Text("LOBITO AI", color = Color(0xFFBB86FC), fontSize = 11.sp,
+                fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 10.dp))
+        }
+        if (plainText.isNotBlank()) {
+            AndroidView(factory = { c ->
+                TextView(c).apply {
+                    textSize = 15f
+                    movementMethod = LinkMovementMethod.getInstance()
+                    highlightColor = AndroidColor.parseColor("#33BB86FC")
+                }
+            }, update = { tv ->
+                val night = (tv.context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+                tv.setTextColor(if (night) AndroidColor.parseColor("#F2F2F2") else AndroidColor.parseColor("#1C1C1E"))
+                if (tv.tag != plainText) { tv.tag = plainText; markwon.setMarkdown(tv, plainText) }
+            }, modifier = Modifier.fillMaxWidth())
+        }
+        if (chartData != null) {
+            AndroidView(factory = { c -> PieChart(c) }, update = { chart ->
+                if (chart.tag != msg.text) { chart.tag = msg.text; renderPieChart(chart, chartData) }
+            }, modifier = Modifier.fillMaxWidth().height(260.dp).padding(top = 12.dp))
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.End) {
+            IconButton(onClick = {
+                if (tts?.isSpeaking == true) tts.stop()
+                else tts?.speak(IntelligenceParser.cleanForSpeech(plainText), TextToSpeech.QUEUE_FLUSH, null, "LOBITO_TTS_ID")
+            }, Modifier.size(32.dp)) {
+                Icon(painterResource(CoreR.drawable.ic_volume_up), null, tint = Color(0xFFBBBBBB), modifier = Modifier.padding(4.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            IconButton(onClick = {
+                (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+                    .setPrimaryClip(ClipData.newPlainText("Lobito", plainText))
+                Toast.makeText(ctx, "Copiado", Toast.LENGTH_SHORT).show()
+            }, Modifier.size(32.dp)) {
+                Icon(painterResource(CoreR.drawable.ic_copy), null, tint = Color(0xFFBBBBBB), modifier = Modifier.padding(4.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            IconButton(onClick = {
+                ctx.startActivity(Intent.createChooser(
+                    Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, plainText) }, "Compartir"))
+            }, Modifier.size(32.dp)) {
+                Icon(painterResource(CoreR.drawable.ic_share), null, tint = Color(0xFFBBBBBB), modifier = Modifier.padding(4.dp))
+            }
+        }
+    }
+}
+
+private fun renderPieChart(chart: PieChart, data: PieChartData) {
+    val entries = data.entries.map { (label, value) -> PieEntry(value, label) }
+    val dataSet = PieDataSet(entries, "").apply {
+        colors = data.colors
+        valueTextColor = AndroidColor.WHITE
+        valueTextSize = 12f
+        valueFormatter = PercentFormatter(chart)
+        sliceSpace = 3f
+        selectionShift = 8f
+    }
+    chart.apply {
+        this.data = PieData(dataSet)
+        description.isEnabled = false
+        isDrawHoleEnabled = true
+        holeRadius = 40f
+        transparentCircleRadius = 45f
+        setHoleColor(AndroidColor.TRANSPARENT)
+        setTransparentCircleColor(AndroidColor.parseColor("#22FFFFFF"))
+        setUsePercentValues(true)
+        isRotationEnabled = true
+        legend.apply {
+            textColor = AndroidColor.parseColor("#DDDDDD")
+            textSize = 11f
+            isWordWrapEnabled = true
+        }
+        if (data.title.isNotBlank()) {
+            centerText = data.title
+            setCenterTextColor(AndroidColor.WHITE)
+            setCenterTextSize(13f)
+        }
+        setBackgroundColor(AndroidColor.TRANSPARENT)
+        animateY(800)
+        invalidate()
+    }
+}
+
+@Composable
+private fun UserItem(msg: ChatMessage, perfil: Pair<String?, Long>, onLong: () -> Unit) {
+    val displayText = remember(msg.text) { msg.text.removePrefix("[WEB_RESULT]:").trim() }
+    val bitmaps = remember(msg.base64Image) {
+        val b64 = msg.base64Image
+        if (b64.isNullOrBlank()) emptyList()
+        else b64.split(",").filter { it.isNotBlank() }.mapNotNull { encoded ->
+            try {
+                val bytes = Base64.decode(encoded, Base64.DEFAULT)
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            } catch (_: Exception) { null }
+        }
+    }
+    var zoomIndex by remember { mutableStateOf<Int?>(null) }
+
+    Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 16.dp, top = 15.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.Top) {
+        Column(
+            Modifier.weight(1f, fill = false).padding(end = 10.dp)
+                .clip(RoundedCornerShape(18.dp)).background(Color(0xFFA070FF))
+                .combinedClickable(onClick = {}, onLongClick = onLong)
+                .padding(14.dp)
+        ) {
+            val fileName = msg.fileName
+            val mime = msg.fileMimeType ?: ""
+            if (!fileName.isNullOrBlank() && !mime.startsWith("image")) {
+                Row(Modifier.clip(RoundedCornerShape(8.dp)).background(Color(0x33FFFFFF))
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(emojiForMime(mime, fileName), fontSize = 20.sp)
+                    Text(fileName, color = Color.White, fontSize = 12.sp, modifier = Modifier.padding(start = 6.dp))
+                }
+                Spacer(Modifier.height(6.dp))
+            }
+            if (bitmaps.isNotEmpty()) {
+                // grid 3 columnas como GridLayout original
+                bitmaps.chunked(3).forEach { fila ->
+                    Row {
+                        fila.forEach { bmp ->
+                            val idx = bitmaps.indexOf(bmp)
+                            Image(bmp.asImageBitmap(), null,
+                                Modifier.size(82.dp).padding(1.dp).clip(RoundedCornerShape(8.dp))
+                                    .clickable { zoomIndex = idx },
+                                contentScale = ContentScale.Crop)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+            }
+            if (displayText.isNotBlank())
+                Text(displayText, color = Color.White, fontSize = 16.sp)
+        }
+        AndroidView(factory = { c -> ImageView(c).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },
+            update = { iv ->
+                val (uri, key) = perfil
+                if (uri != null) Glide.with(iv.context).load(android.net.Uri.parse(uri))
+                    .signature(ObjectKey(key)).skipMemoryCache(true)
+                    .diskCacheStrategy(DiskCacheStrategy.NONE)
+                    .placeholder(R.drawable.ic_user).error(R.drawable.ic_user)
+                    .circleCrop().into(iv)
+                else iv.setImageResource(R.drawable.ic_user)
+            },
+            modifier = Modifier.size(36.dp).offset(y = (-12).dp).clip(CircleShape))
+    }
+
+    zoomIndex?.let { start ->
+        ZoomDialog(bitmaps, start) { zoomIndex = null }
+    }
+}
+
+@Composable
+private fun ZoomDialog(bitmaps: List<Bitmap>, start: Int, onClose: () -> Unit) {
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        val pager = rememberPagerState(initialPage = start) { bitmaps.size }
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            HorizontalPager(pager, Modifier.fillMaxSize()) { page ->
+                var scale by remember(page) { mutableStateOf(1f) }
+                var offset by remember(page) { mutableStateOf(Offset.Zero) }
+                val state = rememberTransformableState { zoom, pan, _ ->
+                    scale = (scale * zoom).coerceIn(1f, 5f)
+                    offset += pan
+                }
+                Image(bitmaps[page].asImageBitmap(), null,
+                    Modifier.fillMaxSize()
+                        .graphicsLayer(scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y)
+                        .transformable(state),
+                    contentScale = ContentScale.Fit)
+            }
+            Text("${pager.currentPage + 1} / ${bitmaps.size}", color = Color.White,
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = 24.dp))
+            IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp)) {
+                Icon(painterResource(android.R.drawable.ic_menu_close_clear_cancel), null, tint = Color.White)
+            }
+        }
+    }
+}
+
+private fun emojiForMime(mime: String, name: String) = when {
+    mime.contains("pdf") -> "📄"
+    mime.contains("excel") || mime.contains("spreadsheet") || name.endsWith(".xls") || name.endsWith(".xlsx") -> "📊"
+    mime.contains("word") || mime.contains("document") || name.endsWith(".doc") || name.endsWith(".docx") -> "📝"
+    mime.contains("xml") || name.endsWith(".xml") -> "🗂️"
+    mime.contains("text") || name.endsWith(".txt") -> "📃"
+    mime.contains("zip") || mime.contains("rar") -> "🗜️"
+    mime.contains("audio") -> "🎵"
+    mime.contains("video") -> "🎬"
+    else -> "📎"
 }
