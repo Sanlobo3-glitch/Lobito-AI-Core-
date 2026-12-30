@@ -10,6 +10,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -59,17 +61,17 @@ val Purple=Color(0xFFA070FF);val Orange=Color(0xFFFF6D00);val Bg=Color(0xFF12101
    Row(Modifier.fillMaxWidth().clickable{showLang=true}.padding(vertical=10.dp)){Text("Idioma",color=Color.White,modifier=Modifier.weight(1f));Text(LocaleHelper.getLanguage(ctx).uppercase(),color=Purple)}
   }}}){
   Column(Modifier.fillMaxSize().background(Color.White).statusBarsPadding()){
-   Row(Modifier.fillMaxWidth().padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically){
-    Text("☰",color=Purple,fontSize=26.sp,modifier=Modifier.clickable{scope.launch{drawer.open()}}.padding(horizontal=10.dp,vertical=4.dp))
-    Text("Lobito AI",color=Purple,fontWeight=FontWeight.Bold,fontSize=18.sp,modifier=Modifier.weight(1f))
+   Row(Modifier.fillMaxWidth().zIndex(2f).background(Color.White).padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically){
+    Box(Modifier.size(44.dp).background(Color(0xFFEDE7FF),CircleShape).clickable{scope.launch{drawer.open()}},contentAlignment=Alignment.Center){Icon(painterResource(com.lobito.core.ui.R.drawable.ic_hamburguesa),null,tint=Color(0xFF6A3DF0),modifier=Modifier.size(26.dp))}
+    Text("Lobito AI",color=Color(0xFF6A3DF0),fontWeight=FontWeight.Bold,fontSize=18.sp,modifier=Modifier.weight(1f))
     Button(onToggleModel,colors=ButtonDefaults.buttonColors(containerColor=if(gemini3)Orange else Purple),contentPadding=PaddingValues(horizontal=14.dp,vertical=4.dp)){Text(if(gemini3)"Gemini 3" else "Adaptativo",fontSize=13.sp)}}
    if(monitor)Card(Modifier.fillMaxWidth().padding(10.dp),colors=CardDefaults.cardColors(containerColor=CardC)){Column(Modifier.padding(10.dp)){Text("🌐 Buscando en la web…",color=Color.White);if(loading)LinearProgressIndicator(Modifier.fillMaxWidth(),color=Purple)}}
    AndroidView({ghostWebView},Modifier.size(1.dp))
-   Box(Modifier.weight(1f)){if(visible.isEmpty())Welcome(input.isNotEmpty())
+   Box(Modifier.weight(1f).clipToBounds()){if(visible.isEmpty())Welcome(input.isNotEmpty())
     AndroidView({c->RecyclerView(c).apply{layoutManager=LinearLayoutManager(c).apply{stackFromEnd=true};adapter=chatAdapter}},Modifier.fillMaxSize()){rv->chatAdapter.submitList(visible){if(visible.isNotEmpty()&&chatAdapter.itemCount>0)rv.post{rv.scrollToPosition(chatAdapter.itemCount-1)}}}}
    if(files.isNotEmpty())AndroidView({c->RecyclerView(c).apply{layoutManager=LinearLayoutManager(c,LinearLayoutManager.HORIZONTAL,false);adapter=selAdapter}},Modifier.fillMaxWidth().height(72.dp)){selAdapter.updateFiles(files)}
    if(extra)Row(Modifier.padding(horizontal=16.dp)){IconBtn(com.lobito.core.ui.R.drawable.ic_camera){extra=false;onCamera()};IconBtn(com.lobito.core.ui.R.drawable.ic_gallery){extra=false;onGallery()};IconBtn(com.lobito.core.ui.R.drawable.ic_attach_file){extra=false;onDoc()}}
-   Row(Modifier.fillMaxWidth().padding(10.dp),verticalAlignment=Alignment.CenterVertically){
+   Row(Modifier.fillMaxWidth().zIndex(2f).background(Color.White).padding(10.dp),verticalAlignment=Alignment.CenterVertically){
     IconBtn(com.lobito.core.ui.R.drawable.ic_add){extra=!extra}
     OutlinedTextField(input,onInput,placeholder={Text("Escribe a Lobito…",color=Color.Gray)},modifier=Modifier.weight(1f),shape=RoundedCornerShape(24.dp),maxLines=4,colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Color.Black,unfocusedTextColor=Color.Black,focusedContainerColor=Color.White,unfocusedContainerColor=Color.White,cursorColor=Purple,focusedBorderColor=Purple,unfocusedBorderColor=Color.Gray))
     IconBtn(R.drawable.ic_mic,Purple,onMic)
