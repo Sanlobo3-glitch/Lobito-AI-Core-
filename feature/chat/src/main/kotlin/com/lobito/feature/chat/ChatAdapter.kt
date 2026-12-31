@@ -121,7 +121,7 @@ private fun BotItem(msg: ChatMessage, markwon: Markwon, tts: TextToSpeech?) {
     }
     Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 10.dp)) {
-            Box(Modifier.size(36.dp).background(Color(0xFFEDE7FF), CircleShape), contentAlignment = Alignment.Center) { Image(painterResource(CoreR.drawable.lobito_logo_final), null, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) }
+            LobitoOrb(active = false, modifier = Modifier.size(42.dp))
             Text("LOBITO AI", color = Color(0xFF6A3DF0), fontSize = 11.sp, letterSpacing = 1.2.sp,
                 fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 10.dp))
         }
