@@ -229,6 +229,7 @@ open class AIChatViewModel @Inject constructor(
     ): Boolean {
         var botMessageId = -1L
         var fullResponse = ""
+        val t0 = System.currentTimeMillis()
         return try {
             aiOperations.process(
                 userText   = lastUserMessage,
@@ -237,30 +238,10 @@ open class AIChatViewModel @Inject constructor(
                 model      = model,
                 isOnline   = isNetworkAvailable()
             ).collect { event ->
-                if (event is CoreEvent.Partial) {
-                    val chunk = event.chunk
-                    if (botMessageId == -1L) {
-                        botMessageId = repository.saveMessage(sessionId, chunk, false, null)
-                        fullResponse = chunk
-                    } else {
-                        fullResponse += chunk
-                    }
-                    repository.updateStreamingText(botMessageId, fullResponse)
-                    val tempMsg = ChatMessage(
-                        id = botMessageId,
-                        sessionId = sessionId,
-                        text = fullResponse,
-                        isUser = false,
-                        timestamp = System.currentTimeMillis()
-                    )
-                    withContext(Dispatchers.Main) {
-                        val current = _messages.value.toMutableList()
-                        val idx = current.indexOfFirst { it.id == botMessageId }
-                        if (idx >= 0) current[idx] = tempMsg else current.add(tempMsg)
-                        _messages.value = current
-                    }
-                }
+                if (event is CoreEvent.Partial) { fullResponse += event.chunk }
             }
+            val espera = 1200L - (System.currentTimeMillis() - t0); if (espera > 0) delay(espera)
+            if (fullResponse.isNotBlank()) repository.saveMessage(sessionId, fullResponse, false, null)
             // Descarga manual: el usuario toca el boton en la tarjeta del archivo
             true
         } catch (e: Exception) {

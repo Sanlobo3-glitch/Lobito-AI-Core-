@@ -64,14 +64,14 @@ class ChatHistoryAdapter(
                 }.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(if (s.title.isNullOrBlank()) "Conversación nueva" else s.title,
-                            color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(dateFormat.format(Date(s.lastTimestamp)), color = Color(0xFFBBBBBB), fontSize = 11.sp)
+                            color = Color(0xFF1A1A22), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(dateFormat.format(Date(s.lastTimestamp)), color = Color(0xFF9999A3), fontSize = 11.sp)
                     }
                     IconButton(onClick = {
                         compose.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                         onDeleteClick(s)
                     }, Modifier.size(32.dp)) {
-                        Icon(painterResource(android.R.drawable.ic_menu_delete), null, tint = Color(0xFFBBBBBB))
+                        Icon(painterResource(android.R.drawable.ic_menu_delete), null, tint = Color(0xFF9999A3))
                     }
                 }
             }

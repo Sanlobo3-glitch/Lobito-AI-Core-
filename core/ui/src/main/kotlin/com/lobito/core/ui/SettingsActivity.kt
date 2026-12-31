@@ -131,7 +131,7 @@ private fun SettingsScreen(onFinish: () -> Unit) {
                         focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
                 Button(onClick = {
                     ProfileManager.saveProfile(context, nombre, bio, ProfileManager.getUserPhoto(context))
-                    haptic(HapticFeedbackConstants.CONFIRM); toast("✅ Sincronizado"); onFinish()
+                    haptic(HapticFeedbackConstants.CONFIRM); toast("Sincronizado"); onFinish()
                 }, modifier = Modifier.padding(top = 12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Violeta),
                     shape = RoundedCornerShape(24.dp)) { Text("Guardar Perfil") }
@@ -143,7 +143,7 @@ private fun SettingsScreen(onFinish: () -> Unit) {
                 haptic(HapticFeedbackConstants.LONG_PRESS)
                 try {
                     context.startActivity(Intent(context, Class.forName("com.lobito.feature.chat.AIEngineerActivity")))
-                } catch (e: Exception) { toast("⚠️ Consola no disponible") }
+                } catch (e: Exception) { toast("Consola no disponible") }
             }, modifier = Modifier.fillMaxWidth().padding(16.dp), shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = Color(0xFF0A191E))) {
                 Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -172,28 +172,28 @@ private fun SettingsScreen(onFinish: () -> Unit) {
                     LobitoPrefs.saveBoolean(context, "adblock_enabled", it, LobitoPrefs.SETTINGS)
                     toast(if (it) "Activado" else "Desactivado")
                 }
-                Fila("🛡️ Ver Dominios Bloqueados") {
+                Fila("Ver Dominios Bloqueados") {
                     haptic(HapticFeedbackConstants.VIRTUAL_KEY)
                     try {
                         context.startActivity(Intent().setClassName(
                             context.packageName, "com.lobito.feature.web.ProtectionManagerActivity"))
-                    } catch (e: Exception) { toast("⚠️ No disponible") }
+                    } catch (e: Exception) { toast("No disponible") }
                 }
-                Fila("🧹 Limpiar Caché") {
+                Fila("Limpiar Caché") {
                     haptic(HapticFeedbackConstants.CONFIRM)
                     WebView(context).clearCache(true); WebStorage.getInstance().deleteAllData()
-                    toast("🧹 Datos purgados")
+                    toast("Datos purgados")
                 }
-                Fila("🚀 Exportar Auditoría") {
+                Fila("Exportar Auditoría") {
                     haptic(HapticFeedbackConstants.CONFIRM)
                     try {
                         val clase = Class.forName("com.lobito.feature.chat.LobitoReportExporter")
                         val metodo = clase.getMethod("saveReportToPublicDownloads", Context::class.java)
                         toast(metodo.invoke(null, context) as String, largo = true)
-                    } catch (e: Exception) { toast("⚠️ Exportador no disponible") }
+                    } catch (e: Exception) { toast("Exportador no disponible") }
                 }
-                Fila("🗑️ Limpiar Historial", colorTitulo = Color(0xFFFF4444)) {
-                    haptic(HapticFeedbackConstants.VIRTUAL_KEY); toast("🗑️ Registros de rendimiento borrados")
+                Fila("Limpiar Historial", colorTitulo = Color(0xFFFF4444)) {
+                    haptic(HapticFeedbackConstants.VIRTUAL_KEY); toast("Registros de rendimiento borrados")
                 }
             }
         }
@@ -215,7 +215,7 @@ private fun SettingsScreen(onFinish: () -> Unit) {
         val langs = LocaleHelper.SUPPORTED_LANGUAGES
         val actual = LocaleHelper.getLanguage(context)
         AlertDialog(onDismissRequest = { dialogoIdioma = false },
-            title = { Text("🌍 Selector de Idioma") },
+            title = { Text("Selector de Idioma") },
             text = { Column { langs.forEach { l ->
                 Row(Modifier.fillMaxWidth().clickable {
                     LocaleHelper.setLocale(context, l.code); dialogoIdioma = false

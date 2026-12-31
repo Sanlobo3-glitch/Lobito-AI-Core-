@@ -101,13 +101,13 @@ private fun AboutScreen(onBack: () -> Unit, onOption: (String) -> Unit) {
                 .background(LobitoColors.Gray1E)
                 .padding(4.dp)
         ) {
-            AboutOption("📋  Acuerdo de Usuario", Color.White, false) { onOption("AGREEMENT") }
+            AboutOption("Acuerdo de Usuario", Color.White, false) { onOption("AGREEMENT") }
             HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
-            AboutOption("👤  Política de Privacidad", Color.White, false) { onOption("PRIVACY") }
+            AboutOption("Política de Privacidad", Color.White, false) { onOption("PRIVACY") }
             HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
-            AboutOption("📝  Descargo de Responsabilidad", Color.White, false) { onOption("DISCLAIMER") }
+            AboutOption("Descargo de Responsabilidad", Color.White, false) { onOption("DISCLAIMER") }
             HorizontalDivider(color = LobitoColors.GrayDark, thickness = 1.dp)
-            AboutOption("📅  Buscar Actualizaciones", LobitoColors.BlueBootstrap, true) { onOption("UPDATES") }
+            AboutOption("Buscar Actualizaciones", LobitoColors.BlueBootstrap, true) { onOption("UPDATES") }
         }
     }
 }

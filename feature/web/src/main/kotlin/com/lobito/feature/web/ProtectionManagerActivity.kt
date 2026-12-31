@@ -38,7 +38,7 @@ class ProtectionManagerActivity:BaseActivity(){
     Box(Modifier.fillMaxWidth().height(56.dp).background(panel).padding(horizontal=16.dp)){
      Text("←",color=Color.White,fontSize=24.sp,modifier=Modifier.align(Alignment.CenterStart).clickable{finish()}.padding(8.dp))
      Text("ESCUDO DE LOBITO",color=accent,fontSize=18.sp,fontWeight=FontWeight.Bold,modifier=Modifier.align(Alignment.Center))
-     Text("🗑",fontSize=20.sp,modifier=Modifier.align(Alignment.CenterEnd).clickable{viewModel.clearAll();Toast.makeText(this@ProtectionManagerActivity,"Memoria de protección purgada",Toast.LENGTH_SHORT).show()}.padding(8.dp))}
+     Text("Limpiar",fontSize=20.sp,modifier=Modifier.align(Alignment.CenterEnd).clickable{viewModel.clearAll();Toast.makeText(this@ProtectionManagerActivity,"Memoria de protección purgada",Toast.LENGTH_SHORT).show()}.padding(8.dp))}
     Column(Modifier.fillMaxWidth().padding(horizontal=16.dp).padding(top=16.dp).background(panel,RoundedCornerShape(12.dp)).padding(40.dp),horizontalAlignment=Alignment.CenterHorizontally){
      Text(count.toString(),color=Color.White,fontSize=90.sp,fontWeight=FontWeight.Bold)
      Text("AMENAZAS NEUTRALIZADAS",color=accent,fontSize=14.sp,fontWeight=FontWeight.Bold)}
@@ -46,7 +46,7 @@ class ProtectionManagerActivity:BaseActivity(){
     else LazyColumn(Modifier.fillMaxSize().padding(top=16.dp),contentPadding=PaddingValues(4.dp)){
      items(domains,key={it.domain}){item->
       Row(Modifier.fillMaxWidth().padding(4.dp).background(Color(0xFF112240),RoundedCornerShape(12.dp)).padding(16.dp),verticalAlignment=Alignment.CenterVertically){
-       Text("🛡",color=accent,fontSize=24.sp)
+       Text("",color=accent,fontSize=24.sp)
        Column(Modifier.weight(1f).padding(start=16.dp)){
         Text(item.domain,color=Color(0xFFCCD6F6),fontSize=16.sp,fontWeight=FontWeight.Bold)
         Text("Bloqueado ${item.blockCount} veces",color=Color(0xFF8892B0),fontSize=12.sp)}

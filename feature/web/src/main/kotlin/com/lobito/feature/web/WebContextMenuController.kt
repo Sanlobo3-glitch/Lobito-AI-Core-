@@ -44,14 +44,14 @@ class WebContextMenuController(
 
     fun showImageActionSheet(imageUrl: String, userAgent: String) {
         val dialog = BottomSheetDialog(activity, R.style.BottomSheetDialogTheme)
-        val root   = buildRoot("🖼️ Imagen detectada")
+        val root   = buildRoot("Imagen detectada")
         addOption(root, "⬇️", "Descargar imagen") {
             LobitoOverlayManager.showTimedMessage(activity, "⬇️ Descargando imagen...", 2000)
             activity.lifecycleScope.launch {
                 val r = LobitoImageDownloader.downloadImage(activity, imageUrl, userAgent)
                 withContext(Dispatchers.Main) {
                     if (r.success) {
-                        LobitoOverlayManager.showTimedMessage(activity, "✅ Imagen guardada en Descargas/Lobito", 3000)
+                        LobitoOverlayManager.showTimedMessage(activity, "Imagen guardada en Descargas/Lobito", 3000)
                         DownloadHistory.notifyStatusChange()
                     } else DownloadFacade.start(activity, imageUrl, userAgent, "", "image/*")
                 }
@@ -84,14 +84,14 @@ class WebContextMenuController(
         }
         addOption(root, "📋", "Copiar enlace de imagen") {
             clip().setPrimaryClip(ClipData.newPlainText("URL imagen", imageUrl))
-            LobitoOverlayManager.showTimedMessage(activity, "📋 Enlace copiado", 1500)
+            LobitoOverlayManager.showTimedMessage(activity, "Enlace copiado", 1500)
         }
         dialog.setContentView(root); dialog.show()
     }
 
     fun showLinkActionSheet(linkUrl: String, userAgent: String) {
         val dialog = BottomSheetDialog(activity, R.style.BottomSheetDialogTheme)
-        val root   = buildRoot("📥 ${linkUrl.substringAfterLast("/").substringBefore("?").take(40)}")
+        val root   = buildRoot("${linkUrl.substringAfterLast("/").substringBefore("?").take(40)}")
         addOption(root, "⬇️", "Descargar archivo")      { DownloadFacade.start(activity, linkUrl, userAgent, "", "") }
         addOption(root, "🔗", "Abrir en nueva pestaña") { tabViewModel.addNewTab(linkUrl, isIncognito()) }
         addOption(root, "↗️", "Compartir enlace") {
@@ -100,7 +100,7 @@ class WebContextMenuController(
         }
         addOption(root, "📋", "Copiar enlace") {
             clip().setPrimaryClip(ClipData.newPlainText("URL", linkUrl))
-            LobitoOverlayManager.showTimedMessage(activity, "📋 Enlace copiado", 1500)
+            LobitoOverlayManager.showTimedMessage(activity, "Enlace copiado", 1500)
         }
         dialog.setContentView(root); dialog.show()
     }
@@ -124,7 +124,7 @@ class WebContextMenuController(
                 activity.theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true)
             }.resourceId.let { id -> if (id != 0) activity.getDrawable(id) else null }
             addView(TextView(activity).apply {
-                text = "$emoji  $label"; textSize = 15f; setTextColor(Color.WHITE) })
+                text = label; textSize = 15f; setTextColor(Color.WHITE) })
             setOnClickListener { action() }
         })
     }

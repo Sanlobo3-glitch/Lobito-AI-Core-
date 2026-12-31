@@ -34,10 +34,10 @@ fun ResolvRCaseCard(
         else      -> LobitoColors.GreenSoft
     }
     val severityIcon = when (case.riskLevel) {
-        "Crítico" -> "🚨"
-        "Alto"    -> "⚖️"
-        "Medio"   -> "💰"
-        else      -> "🛡️"
+        "Crítico" -> "●"
+        "Alto"    -> "●"
+        "Medio"   -> "●"
+        else      -> "●"
     }
 
     Card(

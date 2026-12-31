@@ -1,5 +1,9 @@
 
 package com.lobito.feature.web
+import com.lobito.core.ui.R as CoreR
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -38,7 +42,7 @@ class ControlCenterActivity:BaseActivity(){
    val purple=Color(0xFFA070FF)
    Column(Modifier.fillMaxSize().background(Color(0xFF0D0D1A)).systemBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp)){
     Row(Modifier.fillMaxWidth().padding(bottom=24.dp),verticalAlignment=Alignment.CenterVertically){
-     Text("🐺 LOBITO OS",color=purple,fontSize=22.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
+     Text("LOBITO OS",color=purple,fontSize=22.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
      val active=cortexActive()
      Text(if(active)"● ACTIVO" else "● INACTIVO",color=if(active)Color(0xFF00FF88) else Color(0xFFFF6B6B),fontSize=13.sp)}
     Row(Modifier.fillMaxWidth().padding(bottom=24.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -47,17 +51,17 @@ class ControlCenterActivity:BaseActivity(){
        Text(pair.first,color=color,fontSize=24.sp,fontWeight=FontWeight.Bold)
        Text(pair.second,color=Color(0xFF888888),fontSize=11.sp)}}}
     Text("ACCIONES",color=Color(0xFF555555),fontSize=11.sp,modifier=Modifier.padding(bottom=12.dp))
-    @Composable fun Action(icon:String,title:String,sub:String?=null,onClick:()->Unit){
+    @Composable fun Action(icon:Int,title:String,sub:String?=null,onClick:()->Unit){
      Row(Modifier.fillMaxWidth().height(56.dp).clickable{onClick()}.padding(12.dp),verticalAlignment=Alignment.CenterVertically){
-      Text(icon,fontSize=20.sp,modifier=Modifier.width(32.dp))
+      Icon(painterResource(icon),null,Modifier.size(24.dp),tint=Color.White)
       Column(Modifier.weight(1f).padding(start=16.dp)){
        Text(title,color=Color.White,fontSize=15.sp)
        if(sub!=null)Text(sub,color=Color(0xFF888888),fontSize=12.sp)}}}
-    Action("🧠","Analizar página"){finish()}
-    Action("💬","Chat con Lobito"){startActivity(Intent().setClassName(packageName,"com.lobito.feature.chat.AIChatActivity"));finish()}
-    Action("🎙️","Modo voz"){startActivity(Intent(this@ControlCenterActivity,VoiceCallActivity::class.java));finish()}
-    Action("🛡️","Seguridad","$blockedCount dominios bloqueados"){startActivity(Intent(this@ControlCenterActivity,ProtectionManagerActivity::class.java));finish()}
-    Action("🧬","Memoria cognitiva","Sistema activo"){scope.launch{val blocked=withContext(Dispatchers.IO){try{LobitoDatabase.getDatabase(this@ControlCenterActivity).blockedDomainDao().getAll()}catch(e:Exception){emptyList()}}
+    Action(CoreR.drawable.ic_ai_brain,"Analizar página"){finish()}
+    Action(CoreR.drawable.ic_ai_chat,"Chat con Lobito"){startActivity(Intent().setClassName(packageName,"com.lobito.feature.chat.AIChatActivity"));finish()}
+    Action(CoreR.drawable.ic_mic,"Modo voz"){startActivity(Intent(this@ControlCenterActivity,VoiceCallActivity::class.java));finish()}
+    Action(CoreR.drawable.ic_shield,"Seguridad","$blockedCount dominios bloqueados"){startActivity(Intent(this@ControlCenterActivity,ProtectionManagerActivity::class.java));finish()}
+    Action(CoreR.drawable.ic_brain,"Memoria cognitiva","Sistema activo"){scope.launch{val blocked=withContext(Dispatchers.IO){try{LobitoDatabase.getDatabase(this@ControlCenterActivity).blockedDomainDao().getAll()}catch(e:Exception){emptyList()}}
      dialog="Memoria" to if(blocked.isEmpty())"Sin dominios bloqueados aún" else blocked.joinToString(", "){it.domain}}}
-    Action("📊","Reporte del Cortex"){dialog="Reporte" to cortexReport()}}
+    Action(CoreR.drawable.ic_trends,"Reporte del Cortex"){dialog="Reporte" to cortexReport()}}
    dialog?.let{(t,m)->AlertDialog(onDismissRequest={dialog=null},title={Text(t)},text={Text(m)},confirmButton={TextButton(onClick={dialog=null}){Text("OK")}})}}}}

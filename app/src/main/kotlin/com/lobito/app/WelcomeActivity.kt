@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -74,7 +75,7 @@ class WelcomeActivity : BaseActivity() {
     private val getContent = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let {
             selectedPhotoUri = it
-            try { contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (e: Exception) { android.util.Log.w("Lobito", "Error no critico", e) }
+            try { contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (e: Exception) { android.util.Log.w("Lobito","Error no critico", e) }
         }
     }
 
@@ -120,7 +121,7 @@ class WelcomeActivity : BaseActivity() {
                 if (showApiKey) ApiKeyDialog(
                     onSave = { key ->
                         ProfileManager.saveGeminiApiKey(this, key)
-                        Toast.makeText(this, "¡Motor LobitoCortex Vinculado!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this,"¡Motor LobitoCortex Vinculado!", Toast.LENGTH_SHORT).show()
                         showApiKey = false
                         goToMain()
                     },
@@ -150,8 +151,8 @@ private fun Typewriter(text: String, startDelay: Long, color: ComposeColor, font
         done = true
     }
     val alpha = if (blinkAfter && done) {
-        val t = rememberInfiniteTransition(label = "blink")
-        t.animateFloat(1f, 0.25f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "a").value
+        val t = rememberInfiniteTransition(label ="blink")
+        t.animateFloat(1f, 0.25f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label ="a").value
     } else 1f
     Text(shown, color = color, fontSize = fontSize.sp, fontFamily = FontFamily.Monospace,
         letterSpacing = 0.7.sp, modifier = Modifier.alpha(alpha))
@@ -169,12 +170,12 @@ private fun LogoWithRing(size: Int, logoSize: Int, pulse: Boolean = false) {
     var scale by remember { mutableStateOf(0.6f) }
     LaunchedEffect(Unit) { animate(0.6f, 1f, animationSpec = tween(700)) { v, _ -> scale = v } }
     val pulseScale = if (pulse) {
-        val t = rememberInfiniteTransition(label = "pulse")
-        t.animateFloat(1f, 1.05f, infiniteRepeatable(tween(1200), RepeatMode.Reverse), label = "p").value
+        val t = rememberInfiniteTransition(label ="pulse")
+        t.animateFloat(1f, 1.05f, infiniteRepeatable(tween(1200), RepeatMode.Reverse), label ="p").value
     } else 1f
     Box(Modifier.size(size.dp).scale(scale * pulseScale), contentAlignment = Alignment.Center) {
         AndroidView(factory = { GoldenRingView(it) }, modifier = Modifier.fillMaxSize())
-        Image(painterResource(R.drawable.lobito_central), null, Modifier.size(logoSize.dp))
+        Image(painterResource(R.drawable.lobito_central), null, Modifier.size((logoSize*1.12f).dp).clip(CircleShape), contentScale = ContentScale.Crop)
     }
 }
 
@@ -230,10 +231,10 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
         when {
             n.isEmpty() -> { error = errEmpty; shake++ }
             n.length < 2 -> error = errShort
-            else -> { error = null; onSave(n); savedLabel = "$welcomePrefix, ${n.split(" ").first()}! 🐺" }
+            else -> { error = null; onSave(n); savedLabel ="$welcomePrefix, ${n.split("").first()}!"}
         }
     }
-    LaunchedEffect(savedLabel) { if (savedLabel != null) { delay(900); onGoMain() } }
+    LaunchedEffect(savedLabel) { if (savedLabel!= null) { delay(900); onGoMain() } }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(64.dp))
@@ -248,12 +249,12 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                 val code = LocaleHelper.getLanguage(context)
                 val info = LocaleHelper.getSupportedLanguage(code)
                 Row(Modifier.fillMaxWidth().height(52.dp)
-                    .background(LobitoColors.Gray1A, RoundedCornerShape(26.dp))
-                    .clickable { showLang = true }.padding(horizontal = 16.dp),
+.background(LobitoColors.Gray1A, RoundedCornerShape(26.dp))
+.clickable { showLang = true }.padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(CoreR.string.settings_language), color = LobitoColors.GrayAAA,
                         fontSize = 14.sp, modifier = Modifier.weight(1f))
-                    Text("${info?.flag ?: "🌐"} ${info?.nativeName ?: code}", color = Purple,
+                    Text("${info?.flag?:""} ${info?.nativeName?: code}", color = Purple,
                         fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.width(8.dp))
                     Icon(painterResource(R.drawable.ic_settings), null, tint = LobitoColors.Gray555,
@@ -261,7 +262,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                 }
                 Spacer(Modifier.height(16.dp))
                 Box(Modifier.size(120.dp).clip(CircleShape).border(3.dp, Purple, CircleShape)
-                    .clickable { haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+.clickable { haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                         photoHint = changing; onPickPhoto() }, contentAlignment = Alignment.Center) {
                     if (photoUri == null) Image(painterResource(R.drawable.ic_user), null, Modifier.fillMaxSize())
                     else AndroidView(factory = { ImageView(it).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },
@@ -273,7 +274,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
                 OutlinedTextField(
                     value = name, onValueChange = { name = it; error = null },
                     placeholder = { Text("¿Cómo te llamas, Alfa?", color = LobitoColors.White33) },
-                    isError = error != null,
+                    isError = error!= null,
                     supportingText = error?.let { { Text(it) } },
                     singleLine = true, shape = RoundedCornerShape(28.dp),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
@@ -289,7 +290,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
             Button(onClick = { save() }, enabled = savedLabel == null,
                 colors = ButtonDefaults.buttonColors(containerColor = Purple),
                 modifier = Modifier.fillMaxWidth().height(56.dp)) {
-                Text(savedLabel ?: "Comenzar Aventura 🐺", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(savedLabel?:"Comenzar", fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -298,7 +299,7 @@ private fun Register(photoUri: Uri?, onPickPhoto: () -> Unit, onSave: (String) -
         val langs = LocaleHelper.SUPPORTED_LANGUAGES
         val current = LocaleHelper.getLanguage(context)
         AlertDialog(onDismissRequest = { showLang = false },
-            title = { Text("🌍 ${stringResource(CoreR.string.language_select_title)}") },
+            title = { Text("${stringResource(CoreR.string.language_select_title)}") },
             text = { LazyColumn(Modifier.heightIn(max = 400.dp)) {
                 items(langs) { lang ->
                     Row(Modifier.fillMaxWidth().clickable {
@@ -323,7 +324,7 @@ private fun ApiKeyDialog(onSave: (String) -> Unit, onExit: () -> Unit) {
     var key by remember { mutableStateOf("") }
     var invalid by remember { mutableStateOf(false) }
     AlertDialog(onDismissRequest = {},
-        title = { Text("🔑 Configuración de IA") },
+        title = { Text("Configuración de IA") },
         text = { Column {
             Text("Para activar los motores cognitivos de LobitoAI, por favor introduce tu Gemini API Key:")
             Spacer(Modifier.height(12.dp))
@@ -334,16 +335,16 @@ private fun ApiKeyDialog(onSave: (String) -> Unit, onExit: () -> Unit) {
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
-            Text("¿No tienes una clave? Consíguela gratis aquí 🌐",
+            Text("¿No tienes una clave? Consíguela gratis aquí",
                 color = LobitoColors.BlueGoogle, textDecoration = TextDecoration.Underline,
                 modifier = Modifier.clickable {
                     try { context.startActivity(Intent(Intent.ACTION_VIEW,
                         Uri.parse("https://aistudio.google.com/app/apikey?hl=es-419"))) }
-                    catch (e: Exception) { Toast.makeText(context, "No se pudo abrir el navegador", Toast.LENGTH_SHORT).show() }
+                    catch (e: Exception) { Toast.makeText(context,"No se pudo abrir el navegador", Toast.LENGTH_SHORT).show() }
                 })
         } },
         confirmButton = { TextButton(onClick = {
             val k = key.trim(); if (k.length < 20) invalid = true else onSave(k)
-        }) { Text("Activar 🐺") } },
+        }) { Text("Activar") } },
         dismissButton = { TextButton(onClick = onExit) { Text("Salir") } })
 }

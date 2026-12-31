@@ -228,7 +228,7 @@ Versión 2.0.1 | Fecha de vigencia: Mayo 2025
 
 LÉALO COMPLETAMENTE ANTES DE USAR LA APLICACIÓN.
 
-1. ⚠️  ADVERTENCIA SOBRE RESPUESTAS DE IA
+1. ADVERTENCIA SOBRE RESPUESTAS DE IA
 ───────────────────────────────────────────
 Todas las respuestas generadas por los motores de IA
 integrados (Gemini, Puter.js, motor cognitivo local) son:
@@ -285,7 +285,7 @@ Las estimaciones de riesgo del SICP son ORIENTATIVAS.
     y Puter.js. El desarrollador no garantiza disponibilidad
     continua del servicio.
 
-7. ⚠️  CLAVES DE API
+7. CLAVES DE API
 ─────────────────────
 Las claves de API integradas tienen cuotas limitadas.
 Se recomienda configurar su propia clave de Gemini API
@@ -319,18 +319,18 @@ Versión del Código Base: 2
   Entorno: Termux / Android SDK 34 / Gradle 8.9
 
 [CAMBIOS EN VERSIÓN 2.0.1]
-  ✓ Interfaz oscura premium nativa integrada
-  ✓ Logo oficial con aura de luna actualizado
-  ✓ Enrutamiento dinámico para documentos legales
-  ✓ Remoción de módulo de alertas emergentes heredadas
-  ✓ Motor híbrido SICP: Puter.js + Gemini (paralelo,
+  Interfaz oscura premium nativa integrada
+  Logo oficial con aura de luna actualizado
+  Enrutamiento dinámico para documentos legales
+  Remoción de módulo de alertas emergentes heredadas
+  Motor híbrido SICP: Puter.js + Gemini (paralelo,
     cascada y solo-Gemini)
-  ✓ SicpWatchdogService con 4 canales de notificación
-  ✓ Geocodificación Nominatim con fallback de elevación
-  ✓ Fix: geocoding hardcodeado "Bogotá" eliminado
-  ✓ Fix: URL duplicada /v1beta/ en Gemini corregida
-  ✓ Fix: locale TTS lee configuración del usuario
-  ✓ Políticas expandidas con cobertura real de módulos
+  SicpWatchdogService con 4 canales de notificación
+  Geocodificación Nominatim con fallback de elevación
+  Fix: geocoding hardcodeado "Bogotá" eliminado
+  Fix: URL duplicada /v1beta/ en Gemini corregida
+  Fix: locale TTS lee configuración del usuario
+  Políticas expandidas con cobertura real de módulos
 
 [MODELOS DE IA AUTORIZADOS]
   gemini-2.5-flash  — Chat principal y análisis

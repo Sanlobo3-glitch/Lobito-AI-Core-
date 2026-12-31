@@ -80,8 +80,8 @@ import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity() {
-    private val PREFS_NAME = "LobitoPrefs"
-    private val WALLPAPER_INDEX_KEY = "WP_Index"
+    private val PREFS_NAME ="LobitoPrefs"
+    private val WALLPAPER_INDEX_KEY ="WP_Index"
     private val LOCATION_PERMISSION_CODE = 1001
     private val TIEMPO_ROTACION = 15 * 60 * 1000L
     private var isGhostMode by mutableStateOf(false)
@@ -109,16 +109,16 @@ class MainActivity : BaseActivity() {
             LobitoMessage("Soy Lobito AI, más que un asistente, soy tu compañero.") { openChat() },
             LobitoMessage("¡Hola $name! ¿En qué puedo ayudarte hoy?") { openChat() },
             LobitoMessage("¿Rastreamos algo en la web? Toca aquí y vamos.") { openWeb(null) },
-            LobitoMessage("🎙️ ¿Cansado de escribir? ¡Hablemos por voz!") { openVoice() },
-            LobitoMessage("📸 ¿Quieres que analice una imagen? Cámara lista.") { openCamera() },
-            LobitoMessage("📰 Tus noticias del día están esperando.") { openNews() },
-            LobitoMessage("✨ ¿Cambiamos el fondo de pantalla?") { cycleWallpaper() },
-            LobitoMessage("🕵️ Modo incógnito: navega sin dejar rastro.") { activateGhostMode() },
-            LobitoMessage("🛡️ ¿Sabes cuántos rastreadores he bloqueado hoy?") { openProtection() },
-            LobitoMessage("⚖️ ¿Problemas legales o financieros? ResolvR ayuda.") { openResolvR() },
-            LobitoMessage("📂 Aquí están tus archivos descargados.") { openDownloads() },
+            LobitoMessage("¿Cansado de escribir? ¡Hablemos por voz!") { openVoice() },
+            LobitoMessage("¿Quieres que analice una imagen? Cámara lista.") { openCamera() },
+            LobitoMessage("Tus noticias del día están esperando.") { openNews() },
+            LobitoMessage("¿Cambiamos el fondo de pantalla?") { cycleWallpaper() },
+            LobitoMessage("Modo incógnito: navega sin dejar rastro.") { activateGhostMode() },
+            LobitoMessage("¿Sabes cuántos rastreadores he bloqueado hoy?") { openProtection() },
+            LobitoMessage("¿Problemas legales o financieros? ResolvR ayuda.") { openResolvR() },
+            LobitoMessage("Aquí están tus archivos descargados.") { openDownloads() },
             LobitoMessage("⭐ Aquí están tus favoritos guardados.") { openBookmarks() },
-            LobitoMessage("🕐 Tu historial de navegación, ordenado y listo.") { openHistory() }
+            LobitoMessage("Tu historial de navegación, ordenado y listo.") { openHistory() }
         )
     }
     private val wallpapers = intArrayOf(CoreR.drawable.bg_bosque_profundo, CoreR.drawable.bg_bosque_lobito,
@@ -155,10 +155,10 @@ class MainActivity : BaseActivity() {
         var now by remember { mutableStateOf(Date()) }
         LaunchedEffect(Unit) { while (true) { now = Date(); delay(1000) } }
         val clockText = remember(now, clockMode) {
-            SimpleDateFormat(when (clockMode) { 1 -> "HH:mm"; 2 -> "E, d MMM"; else -> "hh:mm" },
+            SimpleDateFormat(when (clockMode) { 1 ->"HH:mm"; 2 ->"E, d MMM"; else ->"hh:mm"},
                 Locale.getDefault()).format(now)
         }
-        val alpha by animateFloatAsState(bubbleAlpha, tween(400), label = "bubble")
+        val alpha by animateFloatAsState(bubbleAlpha, tween(400), label ="bubble")
         Box(Modifier.fillMaxSize().background(ComposeColor.Black)) {
             Image(painterResource(wallpaperRes), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             Column(Modifier.padding(start = 28.dp, top = 80.dp, end = 100.dp)) {
@@ -184,15 +184,15 @@ class MainActivity : BaseActivity() {
                 IslandButton(android.R.drawable.ic_menu_day) { openClima() }
                 Spacer(Modifier.height(16.dp))
                 IslandButton(android.R.drawable.ic_dialog_dialer) {
-                    LobitoHubDialog().show(supportFragmentManager, "LobitoHub")
+                    LobitoHubDialog().show(supportFragmentManager,"LobitoHub")
                 }
             }
             Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                .padding(horizontal = 20.dp).padding(bottom = 40.dp).height(60.dp),
+.padding(horizontal = 20.dp).padding(bottom = 40.dp).height(60.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f).height(55.dp)
-                    .background(LobitoColors.White90, RoundedCornerShape(28.dp))
-                    .padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+.background(LobitoColors.White90, RoundedCornerShape(28.dp))
+.padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         if (searchText.isEmpty()) Text(searchHint, color = LobitoColors.GrayMid, fontSize = 16.sp)
                         BasicTextField(searchText, { searchText = it }, singleLine = true,
@@ -207,7 +207,7 @@ class MainActivity : BaseActivity() {
                 }
                 Spacer(Modifier.width(12.dp))
                 Box(Modifier.size(55.dp).clip(CircleShape).border(2.dp, ComposeColor.White, CircleShape)
-                    .clickable {
+.clickable {
                         haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                         startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
                     }, contentAlignment = Alignment.Center) {
@@ -224,7 +224,7 @@ class MainActivity : BaseActivity() {
     @Composable
     private fun IslandButton(iconRes: Int, onClick: () -> Unit) {
         Box(Modifier.size(65.dp).shadow(8.dp, CircleShape)
-            .background(LobitoColors.Black60, CircleShape).clickable { onClick() },
+.background(LobitoColors.Black60, CircleShape).clickable { onClick() },
             contentAlignment = Alignment.Center) {
             Icon(painterResource(iconRes), null, tint = ComposeColor.White, modifier = Modifier.size(30.dp))
         }
@@ -234,10 +234,10 @@ class MainActivity : BaseActivity() {
         val locManager = getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
         val currentLoc = try {
             locManager.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
-                ?: locManager.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
+?: locManager.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
         } catch (e: SecurityException) { null }
         currentLoc?.let { lastLat = it.latitude; lastLon = it.longitude }
-        ClimaLauncher.abrirDashboard(this, lastLat ?: 4.6097, lastLon ?: -74.0817)
+        ClimaLauncher.abrirDashboard(this, lastLat?: 4.6097, lastLon?: -74.0817)
     }
 
     private fun initGPS() {
@@ -256,7 +256,7 @@ class MainActivity : BaseActivity() {
             sensorManager.startLocationUpdates()
             val locManager = getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
             val lastKnown = locManager.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
-                ?: locManager.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
+?: locManager.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
             lastKnown?.let { lastLat = it.latitude; lastLon = it.longitude }
             locManager.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, 5000L, 10f, locationListener)
         } else requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_CODE)
@@ -279,15 +279,15 @@ class MainActivity : BaseActivity() {
 
     private fun openWeb(url: String?) {
         startActivity(Intent(this, WebViewActivity::class.java).apply {
-            val targetUrl = url ?: if (isGhostMode) "file:///android_asset/pages/incognito.html" else null
+            val targetUrl = url?: if (isGhostMode)"file:///android_asset/pages/incognito.html" else null
             targetUrl?.let { putExtra("EXTRA_URL", it) }
             putExtra("EXTRA_INCOGNITO", isGhostMode)
         })
     }
     private fun activateGhostMode() {
-        isGhostMode = true; searchHint = "Rastreo privado activo..."
+        isGhostMode = true; searchHint ="Rastreo privado activo..."
         startActivity(Intent(this, WebViewActivity::class.java).apply {
-            putExtra("EXTRA_URL", "file:///android_asset/pages/incognito.html")
+            putExtra("EXTRA_URL","file:///android_asset/pages/incognito.html")
             putExtra("EXTRA_INCOGNITO", true)
         })
     }
@@ -295,22 +295,22 @@ class MainActivity : BaseActivity() {
         currentWallpaperIndex = (currentWallpaperIndex + 1) % wallpapers.size
         wallpaperRes = wallpapers[currentWallpaperIndex]
         getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
-            .putInt(WALLPAPER_INDEX_KEY, currentWallpaperIndex).apply()
+.putInt(WALLPAPER_INDEX_KEY, currentWallpaperIndex).apply()
     }
     fun openCamera() {
         try {
             val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            photoFile = File.createTempFile("lobito_vision_", ".jpg",
+            photoFile = File.createTempFile("lobito_vision_",".jpg",
                 getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES))
-            val uri = FileProvider.getUriForFile(this, "${packageName}.provider", photoFile!!)
+            val uri = FileProvider.getUriForFile(this,"${packageName}.provider", photoFile!!)
             intent.putExtra(MediaStore.EXTRA_OUTPUT, uri)
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
             cameraLauncher.launch(intent)
-        } catch (e: Exception) { Toast.makeText(this, "Error al abrir cámara: ${e.message}", Toast.LENGTH_LONG).show() }
+        } catch (e: Exception) { Toast.makeText(this,"Error al abrir cámara: ${e.message}", Toast.LENGTH_LONG).show() }
     }
     private fun performSearch(query: String) {
         if (query.isNotBlank()) {
-            val url = if (query.contains(".") && !query.contains(" ")) {
+            val url = if (query.contains(".") &&!query.contains("")) {
                 if (query.startsWith("http")) query else "https://$query"
             } else "https://www.google.com/search?q=${Uri.encode(query)}"
             openWeb(url)
@@ -320,12 +320,12 @@ class MainActivity : BaseActivity() {
         if (!SpeechRecognizer.isRecognitionAvailable(this)) return
         speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this)
         speechRecognizer?.setRecognitionListener(object : RecognitionListener {
-            override fun onReadyForSpeech(p: Bundle?) { isListening = true; searchHint = "Escuchando al lobo..." }
+            override fun onReadyForSpeech(p: Bundle?) { isListening = true; searchHint ="Escuchando al lobo..."}
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(r: Float) {}
             override fun onBufferReceived(b: ByteArray?) {}
             override fun onEndOfSpeech() { isListening = false
-                searchHint = if (isGhostMode) "Rastreo privado activo..." else "Rastrear en el bosque..." }
+                searchHint = if (isGhostMode)"Rastreo privado activo..." else "Rastrear en el bosque..."}
             override fun onError(e: Int) { isListening = false }
             override fun onResults(r: Bundle?) { isListening = false
                 r?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let { searchText = it } }
@@ -341,24 +341,24 @@ class MainActivity : BaseActivity() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         })
-        searchText = ""
+        searchText =""
     }
     private fun loadMiniProfile() {
         val firstName = ProfileManager.getUserFirstName(this)
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         greeting = when (hour) {
-            in 5..11 -> "Buen día, $firstName"
-            in 12..18 -> "Buenas tardes, $firstName"
-            else -> "Buenas noches, $firstName"
+            in 5..11 ->"Buen día, $firstName"
+            in 12..18 ->"Buenas tardes, $firstName"
+            else ->"Buenas noches, $firstName"
         }
         avatarUri = ProfileManager.getUserPhoto(this)
     }
     fun actualizarFondoPantalla() {
         val customRes = getSharedPreferences("lobito_prefs", Context.MODE_PRIVATE).getInt("saved_custom_res", -1)
-        if (customRes != -1) wallpaperRes = customRes
+        if (customRes!= -1) wallpaperRes = customRes
         else {
             currentWallpaperIndex = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .getInt(WALLPAPER_INDEX_KEY, 0)
+.getInt(WALLPAPER_INDEX_KEY, 0)
             wallpaperRes = wallpapers[currentWallpaperIndex]
         }
     }
@@ -377,7 +377,7 @@ class MainActivity : BaseActivity() {
                 while (true) {
                     bubbleAlpha = 0f; delay(400)
                     val msg = lobitoMessages[messageIndex % lobitoMessages.size]; messageIndex++
-                    bubbleAlpha = 1f; bubbleText = ""
+                    bubbleAlpha = 1f; bubbleText =""
                     for (i in 0..msg.messageText.length) {
                         bubbleText = msg.messageText.substring(0, i); delay(38)
                     }
@@ -397,14 +397,14 @@ class MainActivity : BaseActivity() {
         super.onDestroy()
     }
     private fun startAnalysis(uri: Uri) {
-        val mimeType = contentResolver.getType(uri) ?: ""
+        val mimeType = contentResolver.getType(uri)?:""
         if (mimeType.startsWith("image/") || uri.toString().contains("lobito_vision_")) {
             startActivity(Intent(this, ImageAnalysisActivity::class.java).apply {
                 putExtra("image_uri", uri.toString()) })
         } else {
             startActivity(Intent(this, AIChatActivity::class.java).apply {
                 putExtra("file_uri", uri.toString()); putExtra("file_mime", mimeType) })
-            Toast.makeText(this, "Procesando documento en Chat...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this,"Procesando documento en Chat...", Toast.LENGTH_SHORT).show()
         }
     }
     private fun initSensorsWithConsent() {

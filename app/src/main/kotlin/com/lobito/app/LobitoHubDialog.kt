@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.lobito.core.ui.SettingsActivity
+import com.lobito.core.ui.R as CoreR
 import com.lobito.core.ui.theme.LobitoTheme
 import com.lobito.feature.chat.AIChatActivity
 import com.lobito.feature.chat.VoiceCallActivity
@@ -36,7 +37,7 @@ import com.lobito.feature.clima.ClimaLauncher
 import com.lobito.feature.resolvr.ResolvRActivity
 import com.lobito.feature.web.*
 
-private data class HubItem(val emoji: String, val titulo: String, val color: Color, val accion: () -> Unit)
+private data class HubItem(val icono: Int, val titulo: String, val color: Color, val accion: () -> Unit)
 
 class LobitoHubDialog : BottomSheetDialogFragment() {
 
@@ -75,23 +76,23 @@ class LobitoHubDialog : BottomSheetDialogFragment() {
     @Composable
     private fun Contenido() {
         val items = listOf(
-        HubItem("🐺", "Lobito AI Chat", Color(0xFF3A2A4A)) { ir(AIChatActivity::class.java) },
-        HubItem("🌐", "Navegador Web", Color(0xFF1A365D)) { ir(WebViewActivity::class.java) },
-        HubItem("📞", "Llamada de Voz", Color(0xFF1E3A24)) { ir(VoiceCallActivity::class.java) },
-        HubItem("👁️", "Analizar Imagen", Color(0xFF4A3B2C)) { camara() },
-        HubItem("☁️", "Clima", Color(0xFF2B4C7E)) { clima() },
-        HubItem("📰", "Noticias", Color(0xFF9B1C31)) { ir(NewsActivity::class.java) },
-        HubItem("🖼️", "Análisis de Galería", Color(0xFF1D63B8)) { galeria() },
-        HubItem("🎨", "Fondos de Pantalla", Color(0xFFB8860B)) { ir(WallpaperGalleryActivity::class.java) },
-        HubItem("📑", "Gestor Pestañas", Color(0xFFD35400)) { ir(TabManagerActivity::class.java) },
-        HubItem("📥", "Descargas", Color(0xFF0E6655)) { ir(DownloadActivity::class.java) },
-        HubItem("🛡️", "Bloqueador", Color(0xFF27AE60)) { ir(ProtectionManagerActivity::class.java) },
-        HubItem("👻", "Modo Fantasma", Color(0xFF6C3483)) { fantasma() },
-        HubItem("⭐", "Favoritos", Color(0xFFD4AC0D)) { ir(BookmarkActivity::class.java) },
-        HubItem("🕒", "Historial", Color(0xFF2980B9)) { ir(HistoryActivity::class.java) },
-        HubItem("⚙️", "Ajustes", Color(0xFF922B21)) { ir(SettingsActivity::class.java) },
-        HubItem("⚖️", "ResolvR", Color(0xFFA04000)) { ir(ResolvRActivity::class.java) },
-        HubItem("ℹ️", "Acerca de", Color(0xFF7B241C)) { ir(AboutActivity::class.java) }
+        HubItem(CoreR.drawable.ic_ai_chat, "Lobito AI Chat", Color(0xFF3A2A4A)) { ir(AIChatActivity::class.java) },
+        HubItem(CoreR.drawable.ic_globe, "Navegador Web", Color(0xFF1A365D)) { ir(WebViewActivity::class.java) },
+        HubItem(CoreR.drawable.ic_call, "Llamada de Voz", Color(0xFF1E3A24)) { ir(VoiceCallActivity::class.java) },
+        HubItem(CoreR.drawable.ic_camera, "Analizar Imagen", Color(0xFF4A3B2C)) { camara() },
+        HubItem(CoreR.drawable.ic_sun, "Clima", Color(0xFF2B4C7E)) { clima() },
+        HubItem(CoreR.drawable.ic_news_paper, "Noticias", Color(0xFF9B1C31)) { ir(NewsActivity::class.java) },
+        HubItem(CoreR.drawable.ic_gallery, "Análisis de Galería", Color(0xFF1D63B8)) { galeria() },
+        HubItem(CoreR.drawable.ic_palette, "Fondos de Pantalla", Color(0xFFB8860B)) { ir(WallpaperGalleryActivity::class.java) },
+        HubItem(CoreR.drawable.ic_tabs, "Gestor Pestañas", Color(0xFFD35400)) { ir(TabManagerActivity::class.java) },
+        HubItem(CoreR.drawable.ic_download, "Descargas", Color(0xFF0E6655)) { ir(DownloadActivity::class.java) },
+        HubItem(CoreR.drawable.ic_shield, "Bloqueador", Color(0xFF27AE60)) { ir(ProtectionManagerActivity::class.java) },
+        HubItem(CoreR.drawable.ic_incognito_overlay, "Modo Fantasma", Color(0xFF6C3483)) { fantasma() },
+        HubItem(CoreR.drawable.ic_star, "Favoritos", Color(0xFFD4AC0D)) { ir(BookmarkActivity::class.java) },
+        HubItem(CoreR.drawable.ic_history, "Historial", Color(0xFF2980B9)) { ir(HistoryActivity::class.java) },
+        HubItem(CoreR.drawable.ic_settings, "Ajustes", Color(0xFF922B21)) { ir(SettingsActivity::class.java) },
+        HubItem(CoreR.drawable.ic_security, "ResolvR", Color(0xFFA04000)) { ir(ResolvRActivity::class.java) },
+        HubItem(CoreR.drawable.ic_check_circle, "Acerca de", Color(0xFF7B241C)) { ir(AboutActivity::class.java) }
         )
         Column(Modifier.fillMaxWidth().background(Color(0xFF121212)).padding(16.dp)) {
             Box(Modifier.size(40.dp, 4.dp).align(Alignment.CenterHorizontally)
@@ -113,7 +114,7 @@ class LobitoHubDialog : BottomSheetDialogFragment() {
                     Surface(Modifier.fillMaxWidth().clickable { item.accion() },
                         shape = RoundedCornerShape(16.dp), color = item.color) {
                         Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(item.emoji, fontSize = 32.sp)
+                            Icon(painterResource(item.icono), null, Modifier.size(34.dp), tint = Color.White)
                             Spacer(Modifier.height(8.dp))
                             Text(item.titulo, color = Color.White, fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp, textAlign = TextAlign.Center)
