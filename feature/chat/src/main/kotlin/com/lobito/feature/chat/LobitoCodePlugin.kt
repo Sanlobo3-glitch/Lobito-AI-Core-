@@ -15,6 +15,10 @@ import android.widget.Toast
 import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.MarkwonSpansFactory
 import io.noties.markwon.MarkwonVisitor
+import io.noties.markwon.core.MarkwonTheme
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.text.style.LineBackgroundSpan
 import io.noties.markwon.RenderProps
 import io.noties.markwon.SpannableBuilder
 import org.commonmark.node.Code
@@ -26,6 +30,22 @@ import org.commonmark.node.IndentedCodeBlock
  * Se integra en Markwon como plugin personalizado
  */
 class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
+    class FullWidthBg(private val color: Int) : LineBackgroundSpan {
+        override fun drawBackground(c: Canvas, p: Paint, left: Int, right: Int, top: Int, baseline: Int, bottom: Int, text: CharSequence, start: Int, end: Int, lnum: Int) {
+            val old = p.color; p.color = color
+            c.drawRect(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat(), p)
+            p.color = old
+        }
+    }
+    override fun configureTheme(builder: MarkwonTheme.Builder) {
+        builder.headingTextSizeMultipliers(floatArrayOf(1.35f, 1.25f, 1.15f, 1.05f, 1f, 1f))
+            .headingBreakHeight(0)
+            .codeTextColor(Color.parseColor("#80DEEA"))
+            .codeBackgroundColor(Color.parseColor("#1E1E2E"))
+            .blockQuoteColor(Color.parseColor("#6A3DF0"))
+            .linkColor(Color.parseColor("#6A3DF0"))
+    }
+
 
     // Span visual para inline code: fuente monospace + fondo
     class InlineCodeSpan : BackgroundColorSpan(Color.parseColor("#1E1E2E"))
@@ -62,7 +82,7 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
 
             // Estilo del header
             sb.setSpan(
-                BackgroundColorSpan(Color.parseColor("#2D2D3F")),
+                FullWidthBg(Color.parseColor("#2D2D3F")),
                 headerStart, headerEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             sb.setSpan(
@@ -100,7 +120,7 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
             val codeEnd = sb.length
 
             sb.setSpan(
-                BackgroundColorSpan(Color.parseColor("#12121F")),
+                FullWidthBg(Color.parseColor("#12121F")),
                 codeStart, codeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             sb.setSpan(
@@ -127,7 +147,7 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
             val start = sb.length
             sb.append(code)
             val end = sb.length
-            sb.setSpan(BackgroundColorSpan(Color.parseColor("#12121F")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(FullWidthBg(Color.parseColor("#12121F")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.setSpan(ForegroundColorSpan(Color.parseColor("#E0E0E0")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.setSpan(TypefaceSpan("monospace"), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.setSpan(RelativeSizeSpan(0.88f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
