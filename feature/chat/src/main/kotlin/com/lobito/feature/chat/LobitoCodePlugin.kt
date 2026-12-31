@@ -40,22 +40,22 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
     override fun configureTheme(builder: MarkwonTheme.Builder) {
         builder.headingTextSizeMultipliers(floatArrayOf(1.35f, 1.25f, 1.15f, 1.05f, 1f, 1f))
             .headingBreakHeight(0)
-            .codeTextColor(Color.parseColor("#80DEEA"))
-            .codeBackgroundColor(Color.parseColor("#1E1E2E"))
+            .codeTextColor(Color.parseColor("#6A3DF0"))
+            .codeBackgroundColor(Color.parseColor("#EDE7FF"))
             .blockQuoteColor(Color.parseColor("#6A3DF0"))
             .linkColor(Color.parseColor("#6A3DF0"))
     }
 
 
     // Span visual para inline code: fuente monospace + fondo
-    class InlineCodeSpan : BackgroundColorSpan(Color.parseColor("#1E1E2E"))
+    class InlineCodeSpan : BackgroundColorSpan(Color.parseColor("#EDE7FF"))
 
     override fun configureSpansFactory(builder: MarkwonSpansFactory.Builder) {
         // Inline code: fondo oscuro + texto cyan + monospace
         builder.setFactory(Code::class.java) { _, _ ->
             arrayOf(
-                BackgroundColorSpan(Color.parseColor("#1E1E2E")),
-                ForegroundColorSpan(Color.parseColor("#80DEEA")),
+                BackgroundColorSpan(Color.parseColor("#EDE7FF")),
+                ForegroundColorSpan(Color.parseColor("#6A3DF0")),
                 TypefaceSpan("monospace"),
                 RelativeSizeSpan(0.9f)
             )
@@ -72,9 +72,16 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
             sb.append("\n")
 
             // Header: lenguaje + botón copiar como texto clicable
-            val header = if (language.isNotBlank()) "  $language  " else "  código  "
-            val copyLabel = "  📋 Copiar  "
-            val fullHeader = "[$header]$copyLabel\n"
+            val displayLang = when {
+                language == "csv" -> "📗 Excel"
+                language in listOf("documento","document","doc","docx","word","pdf","markdown","md","texto") -> "📘 Documento"
+                language.startsWith("archivo:") -> "🗜 ZIP · " + language.removePrefix("archivo:")
+                language.isBlank() -> "código"
+                else -> language
+            }
+            val header = "  $displayLang  "
+            val copyLabel = "  📋  "
+            val fullHeader = "$header   $copyLabel\n"
 
             val headerStart = sb.length
             sb.append(fullHeader)
@@ -82,16 +89,16 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
 
             // Estilo del header
             sb.setSpan(
-                FullWidthBg(Color.parseColor("#2D2D3F")),
+                FullWidthBg(Color.parseColor("#E6E1F5")),
                 headerStart, headerEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             sb.setSpan(
-                ForegroundColorSpan(Color.parseColor("#BB86FC")),
+                ForegroundColorSpan(Color.parseColor("#6A3DF0")),
                 headerStart, headerEnd - copyLabel.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             // Botón copiar — ForegroundColor diferente
             sb.setSpan(
-                ForegroundColorSpan(Color.parseColor("#03DAC6")),
+                ForegroundColorSpan(Color.parseColor("#0E7C86")),
                 headerEnd - copyLabel.length, headerEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             sb.setSpan(
@@ -107,7 +114,7 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
                         copyToClipboard(code)
                     }
                     override fun updateDrawState(ds: android.text.TextPaint) {
-                        ds.color = Color.parseColor("#03DAC6")
+                        ds.color = Color.parseColor("#0E7C86")
                         ds.isUnderlineText = false
                     }
                 },
@@ -120,11 +127,11 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
             val codeEnd = sb.length
 
             sb.setSpan(
-                FullWidthBg(Color.parseColor("#12121F")),
+                FullWidthBg(Color.parseColor("#F1EFF7")),
                 codeStart, codeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             sb.setSpan(
-                ForegroundColorSpan(Color.parseColor("#E0E0E0")),
+                ForegroundColorSpan(Color.parseColor("#2B2B33")),
                 codeStart, codeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             sb.setSpan(
@@ -147,8 +154,8 @@ class LobitoCodePlugin(private val context: Context) : AbstractMarkwonPlugin() {
             val start = sb.length
             sb.append(code)
             val end = sb.length
-            sb.setSpan(FullWidthBg(Color.parseColor("#12121F")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            sb.setSpan(ForegroundColorSpan(Color.parseColor("#E0E0E0")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(FullWidthBg(Color.parseColor("#F1EFF7")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(ForegroundColorSpan(Color.parseColor("#2B2B33")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.setSpan(TypefaceSpan("monospace"), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.setSpan(RelativeSizeSpan(0.88f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.append("\n\n")

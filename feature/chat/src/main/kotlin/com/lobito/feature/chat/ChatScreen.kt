@@ -60,22 +60,22 @@ val Purple=Color(0xFFA070FF);val Orange=Color(0xFFFF6D00);val Bg=Color(0xFF12101
    Row(verticalAlignment=Alignment.CenterVertically){Text("Tema",color=Color.White,modifier=Modifier.weight(1f));IconBtn(com.lobito.core.ui.R.drawable.ic_sun){androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO)};IconBtn(com.lobito.core.ui.R.drawable.ic_moon){androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES)}}
    Row(Modifier.fillMaxWidth().clickable{showLang=true}.padding(vertical=10.dp)){Text("Idioma",color=Color.White,modifier=Modifier.weight(1f));Text(LocaleHelper.getLanguage(ctx).uppercase(),color=Purple)}
   }}}){
-  Column(Modifier.fillMaxSize().background(Color.White).statusBarsPadding()){
-   Row(Modifier.fillMaxWidth().zIndex(2f).background(Color.White).padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically){
+  Column(Modifier.fillMaxSize().background(Color(0xFFFAFAFC)).statusBarsPadding()){
+   Row(Modifier.fillMaxWidth().zIndex(2f).background(Color(0xFFFAFAFC)).padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
     Box(Modifier.size(44.dp).background(Color(0xFFEDE7FF),CircleShape).clickable{scope.launch{drawer.open()}},contentAlignment=Alignment.Center){Icon(painterResource(com.lobito.core.ui.R.drawable.ic_hamburguesa),null,tint=Color(0xFF6A3DF0),modifier=Modifier.size(26.dp))}
-    Text("Lobito AI",color=Color(0xFF6A3DF0),fontWeight=FontWeight.Bold,fontSize=18.sp,modifier=Modifier.weight(1f))
-    Button(onToggleModel,colors=ButtonDefaults.buttonColors(containerColor=if(gemini3)Orange else Purple),contentPadding=PaddingValues(horizontal=14.dp,vertical=4.dp)){Text(if(gemini3)"Gemini 3" else "Adaptativo",fontSize=13.sp)}}
+    Text("Lobito AI",color=Color(0xFF1C1C1E),fontWeight=FontWeight.Bold,fontSize=19.sp,letterSpacing=0.2.sp,modifier=Modifier.weight(1f).padding(start=12.dp))
+    Button(onToggleModel,shape=RoundedCornerShape(50),colors=ButtonDefaults.buttonColors(containerColor=if(gemini3)Orange else Color(0xFFEDE7FF),contentColor=if(gemini3)Color.White else Color(0xFF6A3DF0)),contentPadding=PaddingValues(horizontal=14.dp,vertical=6.dp)){Text(if(gemini3)"Gemini 3" else "Adaptativo",fontSize=13.sp)}}
    if(monitor)Card(Modifier.fillMaxWidth().padding(10.dp),colors=CardDefaults.cardColors(containerColor=CardC)){Column(Modifier.padding(10.dp)){Text("🌐 Buscando en la web…",color=Color.White);if(loading)LinearProgressIndicator(Modifier.fillMaxWidth(),color=Purple)}}
    AndroidView({ghostWebView},Modifier.size(1.dp))
    Box(Modifier.weight(1f).clipToBounds()){if(visible.isEmpty())Welcome(input.isNotEmpty())
     AndroidView({c->RecyclerView(c).apply{layoutManager=LinearLayoutManager(c).apply{stackFromEnd=true};adapter=chatAdapter}},Modifier.fillMaxSize()){rv->chatAdapter.submitList(visible){if(visible.isNotEmpty()&&chatAdapter.itemCount>0)rv.post{rv.scrollToPosition(chatAdapter.itemCount-1)}}}}
    if(files.isNotEmpty())AndroidView({c->RecyclerView(c).apply{layoutManager=LinearLayoutManager(c,LinearLayoutManager.HORIZONTAL,false);adapter=selAdapter}},Modifier.fillMaxWidth().height(72.dp)){selAdapter.updateFiles(files)}
-   if(extra)Row(Modifier.padding(horizontal=16.dp)){IconBtn(com.lobito.core.ui.R.drawable.ic_camera){extra=false;onCamera()};IconBtn(com.lobito.core.ui.R.drawable.ic_gallery){extra=false;onGallery()};IconBtn(com.lobito.core.ui.R.drawable.ic_attach_file){extra=false;onDoc()}}
-   Row(Modifier.fillMaxWidth().zIndex(2f).background(Color.White).padding(10.dp),verticalAlignment=Alignment.CenterVertically){
-    IconBtn(com.lobito.core.ui.R.drawable.ic_add){extra=!extra}
-    OutlinedTextField(input,onInput,placeholder={Text("Escribe a Lobito…",color=Color.Gray)},modifier=Modifier.weight(1f),shape=RoundedCornerShape(24.dp),maxLines=4,colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Color.Black,unfocusedTextColor=Color.Black,focusedContainerColor=Color.White,unfocusedContainerColor=Color.White,cursorColor=Purple,focusedBorderColor=Purple,unfocusedBorderColor=Color.Gray))
+   if(extra)Row(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=4.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFFF1EFF7)).padding(4.dp),horizontalArrangement=Arrangement.SpaceEvenly){IconBtn(com.lobito.core.ui.R.drawable.ic_camera){extra=false;onCamera()};IconBtn(com.lobito.core.ui.R.drawable.ic_gallery){extra=false;onGallery()};IconBtn(com.lobito.core.ui.R.drawable.ic_attach_file){extra=false;onDoc()}}
+   Row(Modifier.fillMaxWidth().zIndex(2f).background(Color(0xFFFAFAFC)).navigationBarsPadding().padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
+    Box(Modifier.size(44.dp).background(Color(0xFFF1EFF7),CircleShape).clickable{extra=!extra},contentAlignment=Alignment.Center){Icon(painterResource(com.lobito.core.ui.R.drawable.ic_add),null,tint=Color(0xFF6A3DF0))}
+    OutlinedTextField(input,onInput,placeholder={Text("Escribe a Lobito…",color=Color.Gray)},modifier=Modifier.weight(1f),shape=RoundedCornerShape(24.dp),maxLines=4,colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Color.Black,unfocusedTextColor=Color.Black,focusedContainerColor=Color(0xFFF1EFF7),unfocusedContainerColor=Color(0xFFF1EFF7),cursorColor=Purple,focusedBorderColor=Color(0xFFD9D2F5),unfocusedBorderColor=Color.Transparent))
     IconBtn(R.drawable.ic_mic,Purple,onMic)
-    IconButton(onSend,Modifier.background(Purple,CircleShape)){Icon(painterResource(com.lobito.core.ui.R.drawable.ic_send),null,tint=Color.White)}}}}
+    IconButton(onSend,Modifier.size(48.dp).background(if(input.isNotBlank()||files.isNotEmpty())Purple else Color(0xFFD9D2F5),CircleShape),enabled=input.isNotBlank()||files.isNotEmpty()){Icon(painterResource(com.lobito.core.ui.R.drawable.ic_send),null,tint=Color.White)}}}}
     if(showProject){var name by remember{mutableStateOf("")};AlertDialog(onDismissRequest={showProject=false},title={Text("📁 Nuevo Proyecto")},text={OutlinedTextField(name,{name=it},placeholder={Text("Nombre del proyecto")})},confirmButton={TextButton({if(name.isNotBlank())ProjectStore.save(ctx,name.trim());projects=ProjectStore.getAll(ctx);showProject=false}){Text("Crear")}},dismissButton={TextButton({showProject=false}){Text("Cancelar")}})}
  if(showLang)AlertDialog(onDismissRequest={showLang=false},title={Text("Idioma")},text={Column{LocaleHelper.SUPPORTED_LANGUAGES.forEach{l->Text(l.nativeName,Modifier.fillMaxWidth().clickable{LocaleHelper.setLocale(ctx,l.code);showLang=false;(ctx as? android.app.Activity)?.let{it.finish();it.startActivity(it.intent)}}.padding(12.dp))}}},confirmButton={})
 }
@@ -83,5 +83,5 @@ val Purple=Color(0xFFA070FF);val Orange=Color(0xFFFF6D00);val Bg=Color(0xFF12101
  val scale by rememberInfiniteTransition(label="").animateFloat(1f,1.06f,infiniteRepeatable(tween(1600),RepeatMode.Reverse),label="")
  Column(Modifier.fillMaxSize().padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
   Box(contentAlignment=Alignment.Center){Box(Modifier.size(190.dp).scale(scale).background(Purple.copy(alpha=.18f),CircleShape));Image(painterResource(com.lobito.core.ui.R.drawable.lobito_logo_final),null,Modifier.size(150.dp).clip(CircleShape),contentScale=ContentScale.Crop)}
-  Spacer(Modifier.height(20.dp));Text("Hola, ${ProfileManager.getUserFirstName(ctx)?:"Richard"}",color=Color.White,fontSize=28.sp,fontWeight=FontWeight.Bold)
+  Spacer(Modifier.height(20.dp));Text("Hola, ${ProfileManager.getUserFirstName(ctx)?:"Richard"}",color=Color(0xFF1C1C1E),fontSize=28.sp,fontWeight=FontWeight.Bold)
   if(!hideHint){Spacer(Modifier.height(10.dp));Text(hints[i],color=Color.Gray)}}}

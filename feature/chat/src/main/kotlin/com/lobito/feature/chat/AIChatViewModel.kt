@@ -160,7 +160,7 @@ open class AIChatViewModel @Inject constructor(
                     ""
                 }
 
-                val prompt = "${LobitoConfig.SYSTEM_INSTRUCTION}\n\n$userContextBlock\n\n$memoryContext\n\n$webContextBlock\n\n[HISTORIAL]:\n$masterContext\n\n[ARCHIVOS]: Si el usuario pide un archivo Excel, CSV o tabla descargable, entrega los datos en un bloque de codigo csv con encabezados; la app lo guarda automaticamente en Descargas. Si pide Word o PDF, entrega el contenido completo en un bloque de codigo con la etiqueta exacta documento, con titulos usando # y ##. Si pide un proyecto o varios archivos de codigo, entrega cada archivo en un bloque con etiqueta archivo:ruta/nombre.ext. Nunca digas que no puedes generar archivos.\n\n[PREGUNTA]: $text"
+                val prompt = "${LobitoConfig.SYSTEM_INSTRUCTION}\n\n$userContextBlock\n\n$memoryContext\n\n$webContextBlock\n\n[HISTORIAL]:\n$masterContext\n\n[ARCHIVOS]: Si el usuario pide un archivo Excel, CSV o tabla descargable, entrega los datos en un bloque de codigo csv con encabezados; la app muestra una tarjeta con boton para descargarlo, no se descarga solo. Si pide Word o PDF, entrega el contenido completo en un bloque de codigo con la etiqueta exacta documento, con titulos usando # y ##. Si pide un proyecto o varios archivos de codigo, entrega cada archivo en un bloque con etiqueta archivo:ruta/nombre.ext. Nunca digas que no puedes generar archivos.\n\n[PREGUNTA]: $text"
                 val modelToUse = if (isGemini3) LobitoConfig.MODEL_CHAT else LobitoConfig.MODEL_CHAT
 
                 if (isNetworkAvailable()) {
@@ -261,7 +261,7 @@ open class AIChatViewModel @Inject constructor(
                     }
                 }
             }
-            ZipWriter.saveFromResponse(getApplication(), fullResponse)?.let { _overlayStatus.value = "ZIP guardado en Descargas: " + it }; DocWriter.saveFromResponse(getApplication(), fullResponse)?.let { _overlayStatus.value = "Guardado en Descargas: " + it }; XlsxWriter.saveFromResponse(getApplication(), fullResponse)?.let { _overlayStatus.value = "Excel guardado en Descargas: " + it }
+            // Descarga manual: el usuario toca el boton en la tarjeta del archivo
             true
         } catch (e: Exception) {
             false

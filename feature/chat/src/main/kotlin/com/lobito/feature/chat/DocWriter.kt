@@ -17,6 +17,12 @@ object DocWriter {
         save(app, "lobito_$ts.pdf", "application/pdf", pdf(lines))
         return "lobito_$ts.docx y .pdf"
     }
+    fun saveOne(app: Application, resp: String, pdf: Boolean): String? {
+        val doc = Regex("```(?:documento|document|doc|docx|word|pdf|markdown|md|texto)\\s*(.*?)```", RegexOption.DOT_MATCHES_ALL).find(resp)?.groupValues?.get(1)?.trim() ?: return null
+        val ts = System.currentTimeMillis()
+        return if (pdf) { save(app, "lobito_$ts.pdf", "application/pdf", pdf(doc.lines())); "lobito_$ts.pdf" }
+        else { save(app, "lobito_$ts.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", docx(doc.lines())); "lobito_$ts.docx" }
+    }
     private fun save(app: Application, name: String, mime: String, bytes: ByteArray) {
         val v = ContentValues().apply { put(MediaStore.Downloads.DISPLAY_NAME, name); put(MediaStore.Downloads.MIME_TYPE, mime) }
         val uri = app.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: return

@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -118,16 +119,17 @@ private fun BotItem(msg: ChatMessage, markwon: Markwon, tts: TextToSpeech?) {
     val plainText = remember(msg.text) {
         if (chartData != null) LobitoChartParser.stripChartBlock(msg.text) else msg.text
     }
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 10.dp)) {
-            Image(painterResource(CoreR.drawable.lobito_logo_final), null, Modifier.size(24.dp))
-            Text("LOBITO AI", color = Color(0xFFBB86FC), fontSize = 11.sp,
+            Box(Modifier.size(36.dp).background(Color(0xFFEDE7FF), CircleShape), contentAlignment = Alignment.Center) { Image(painterResource(CoreR.drawable.lobito_logo_final), null, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) }
+            Text("LOBITO AI", color = Color(0xFF6A3DF0), fontSize = 11.sp, letterSpacing = 1.2.sp,
                 fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 10.dp))
         }
         if (plainText.isNotBlank()) {
             AndroidView(factory = { c ->
                 TextView(c).apply {
-                    textSize = 15f
+                    textSize = 15.5f
+                    setLineSpacing(4f, 1.18f)
                     movementMethod = LinkMovementMethod.getInstance()
                     highlightColor = AndroidColor.parseColor("#33BB86FC")
                 }
@@ -142,27 +144,28 @@ private fun BotItem(msg: ChatMessage, markwon: Markwon, tts: TextToSpeech?) {
                 if (chart.tag != msg.text) { chart.tag = msg.text; renderPieChart(chart, chartData) }
             }, modifier = Modifier.fillMaxWidth().height(260.dp).padding(top = 12.dp))
         }
-        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.End) {
+        FileCards(msg.text)
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.Start) {
             IconButton(onClick = {
                 if (tts?.isSpeaking == true) tts.stop()
                 else tts?.speak(IntelligenceParser.cleanForSpeech(plainText), TextToSpeech.QUEUE_FLUSH, null, "LOBITO_TTS_ID")
-            }, Modifier.size(32.dp)) {
-                Icon(painterResource(CoreR.drawable.ic_volume_up), null, tint = Color(0xFFBBBBBB), modifier = Modifier.padding(4.dp))
+            }, Modifier.size(44.dp).background(Color(0xFFF1EFF7), CircleShape)) {
+                Icon(painterResource(CoreR.drawable.ic_volume_up), null, tint = Color(0xFF7A6AA0), modifier = Modifier.size(20.dp))
             }
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(8.dp))
             IconButton(onClick = {
                 (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
                     .setPrimaryClip(ClipData.newPlainText("Lobito", plainText))
                 Toast.makeText(ctx, "Copiado", Toast.LENGTH_SHORT).show()
-            }, Modifier.size(32.dp)) {
-                Icon(painterResource(CoreR.drawable.ic_copy), null, tint = Color(0xFFBBBBBB), modifier = Modifier.padding(4.dp))
+            }, Modifier.size(44.dp).background(Color(0xFFF1EFF7), CircleShape)) {
+                Icon(painterResource(CoreR.drawable.ic_copy), null, tint = Color(0xFF7A6AA0), modifier = Modifier.size(20.dp))
             }
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(8.dp))
             IconButton(onClick = {
                 ctx.startActivity(Intent.createChooser(
                     Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, plainText) }, "Compartir"))
-            }, Modifier.size(32.dp)) {
-                Icon(painterResource(CoreR.drawable.ic_share), null, tint = Color(0xFFBBBBBB), modifier = Modifier.padding(4.dp))
+            }, Modifier.size(44.dp).background(Color(0xFFF1EFF7), CircleShape)) {
+                Icon(painterResource(CoreR.drawable.ic_share), null, tint = Color(0xFF7A6AA0), modifier = Modifier.size(20.dp))
             }
         }
     }
@@ -219,13 +222,13 @@ private fun UserItem(msg: ChatMessage, perfil: Pair<String?, Long>, onLong: () -
     }
     var zoomIndex by remember { mutableStateOf<Int?>(null) }
 
-    Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 16.dp, top = 15.dp, bottom = 10.dp),
+    Row(Modifier.fillMaxWidth().padding(start = 64.dp, end = 16.dp, top = 12.dp, bottom = 6.dp),
         horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.Top) {
         Column(
             Modifier.weight(1f, fill = false).padding(end = 10.dp)
-                .clip(RoundedCornerShape(18.dp)).background(Color(0xFFA070FF))
+                .clip(RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp)).background(Brush.linearGradient(listOf(Color(0xFF7C4DFF), Color(0xFF9D6BFF))))
                 .combinedClickable(onClick = {}, onLongClick = onLong)
-                .padding(14.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
             val fileName = msg.fileName
             val mime = msg.fileMimeType ?: ""
@@ -254,7 +257,7 @@ private fun UserItem(msg: ChatMessage, perfil: Pair<String?, Long>, onLong: () -
                 Spacer(Modifier.height(6.dp))
             }
             if (displayText.isNotBlank())
-                Text(displayText, color = Color.White, fontSize = 16.sp)
+                Text(displayText, color = Color.White, fontSize = 15.5.sp, lineHeight = 22.sp)
         }
         AndroidView(factory = { c -> ImageView(c).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },
             update = { iv ->
@@ -311,4 +314,32 @@ private fun emojiForMime(mime: String, name: String) = when {
     mime.contains("audio") -> "🎵"
     mime.contains("video") -> "🎬"
     else -> "📎"
+}
+
+@Composable
+private fun FileCard(emoji: String, title: String, subtitle: String, color: Color, onDownload: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFFF1EFF7)).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(44.dp).background(color, CircleShape), contentAlignment = Alignment.Center) { Text(emoji, fontSize = 20.sp) }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(title, color = Color(0xFF1C1C1E), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(subtitle, color = Color(0xFF8A8A93), fontSize = 12.sp)
+        }
+        IconButton(onClick = onDownload, Modifier.size(44.dp).background(color, CircleShape)) {
+            Icon(painterResource(CoreR.drawable.ic_download), null, tint = Color.White, modifier = Modifier.padding(6.dp))
+        }
+    }
+}
+
+@Composable
+private fun FileCards(text: String) {
+    val ctx = LocalContext.current
+    val app = ctx.applicationContext as android.app.Application
+    fun toast(name: String?) { Toast.makeText(ctx, if (name != null) "Guardado en Descargas: $name" else "No se pudo guardar", Toast.LENGTH_LONG).show() }
+    if (text.contains("```csv")) FileCard("📗", "Excel", "Tabla lista para descargar", Color(0xFF1D7A3A)) { toast(XlsxWriter.saveFromResponse(app, text)) }
+    if (Regex("```(documento|document|doc|docx|word|pdf|markdown|md|texto)").containsMatchIn(text)) {
+        FileCard("📘", "Word", "Documento editable .docx", Color(0xFF2B579A)) { toast(DocWriter.saveOne(app, text, false)) }
+        FileCard("📕", "PDF", "Documento listo para compartir", Color(0xFFC62828)) { toast(DocWriter.saveOne(app, text, true)) }
+    }
+    val zipCount = Regex("```archivo:").findAll(text).count()
+    if (zipCount > 0) FileCard("🗜", "ZIP", "$zipCount archivo(s) en un paquete", Color(0xFF8E6D00)) { toast(ZipWriter.saveFromResponse(app, text)) }
 }
